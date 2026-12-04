@@ -31,7 +31,10 @@
     <meta name="description" content="{{ $metaDescription }}">
     <meta name="robots" content="{{ $metaRobots }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
-    <meta name="theme-color" content="#12202E">
+    {{-- The site has a light and a dark theme that follow the system setting. --}}
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#FAFBFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11142A" media="(prefers-color-scheme: dark)">
 
     {{-- Open Graph --}}
     <meta property="og:type" content="website">
@@ -50,16 +53,16 @@
 
     <link rel="icon" href="{{ asset('storage/img/logo.png') }}">
 
-    {{-- Fonts: preconnect first so the stylesheet request starts sooner. --}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+    {{-- Fonts are self-hosted (public/fonts, declared in coursesStyle.css).
+         Preload only the latin subsets of the two faces in the first view:
+         Lexend for the interface text, Literata for the page title. --}}
+    <link rel="preload" href="{{ asset('fonts/lexend-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/literata-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="{{ asset('css/bootstrap.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/coursesStyle.css') }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <script defer src="{{ asset('js/bootstrap.bundle.js') }}"></script>
+    <script defer src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
 
     {{-- Structured data. Views pass a single schema array or a list of them.
 
@@ -71,5 +74,5 @@
             <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
         @endforeach
     @endisset
-    <script src="/a11y/a11y-panel.js" data-accent="#12202e" defer></script>
+    <script src="/a11y/a11y-panel.js" data-accent="#2f3fbf" defer></script>
 </head>

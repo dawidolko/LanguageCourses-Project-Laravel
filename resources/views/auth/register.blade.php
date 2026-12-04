@@ -14,7 +14,7 @@
         <div class="lc-auth">
             <div class="lc-auth-card">
                 <div class="lc-auth-head">
-                    <img src="{{ asset('storage/img/logo.png') }}" alt="Logo languageCourses">
+                    <span class="lc-logo-tile" aria-hidden="true"><i class="bi bi-translate"></i></span>
                     <h1>Zarejestruj się</h1>
                     <p>Załóż konto, aby zapisywać się na kursy i wybierać terminy zajęć.</p>
                 </div>

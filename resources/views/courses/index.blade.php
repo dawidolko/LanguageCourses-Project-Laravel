@@ -87,7 +87,7 @@
                     </div>
 
                     @if ($hasFilters)
-                        <p class="mt-3 mb-0">
+                        <p class="lc-filter-clear">
                             <a href="{{ route('courses.index') }}">Wyczyść filtry</a>
                         </p>
                     @endif
@@ -107,7 +107,7 @@
                     @endif
                 </p>
 
-                <div class="product-grid">
+                <div class="product-grid lc-grid-list">
                     @forelse ($courses as $course)
                         <article class="showcase">
                             <div class="showcase-banner">

@@ -23,7 +23,7 @@
 
         {{-- Table of contents: lets keyboard and screen reader users jump
              straight to a clause instead of walking the whole document. --}}
-        <nav class="lc-form-card mb-5" aria-labelledby="toc-heading">
+        <nav class="lc-form-card lc-toc mb-5" aria-labelledby="toc-heading">
             <h2 id="toc-heading">Spis treści</h2>
             <ol class="lc-meta-list">
                 <li><a href="#rozdzial-1">1. Rejestracja</a></li>

@@ -22,7 +22,7 @@
             @include('layouts.session-error')
             @include('layouts.validation-error')
 
-            <div class="lc-stack" style="max-width: 40rem;">
+            <div class="lc-stack lc-narrow">
                 {{-- NAME ---------------------------------------------------- --}}
                 <section class="lc-form-card" aria-labelledby="name-heading">
                     <h2 id="name-heading">Dane osobowe</h2>
