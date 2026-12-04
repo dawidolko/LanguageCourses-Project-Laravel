@@ -7,9 +7,10 @@
 --}}
 <a class="lc-skip-link" href="#main-content">Przejdź do treści głównej</a>
 
-<header class="lc-header navbar navbar-expand-lg sticky-top" role="banner">
-    <div class="container-fluid">
+<header class="lc-header navbar navbar-expand-xl sticky-top" role="banner">
+    <div class="container-fluid lc-header-inner">
         <a class="navbar-brand" href="{{ route('home') }}">
+            <span class="lc-logo-tile" aria-hidden="true"><i class="bi bi-translate"></i></span>
             <b>language<span class="lc-brand-mark">Courses</span></b>
         </a>
 
@@ -70,13 +71,16 @@
             <a class="lc-user-menu dropdown-toggle" href="#" id="navbarDropdownMenuAvatar" role="button"
                data-bs-toggle="dropdown" aria-expanded="false">
                 <img src="{{ url(Auth::user() ? Auth::user()->avatar : 'storage/img/user.png') }}"
-                     class="rounded-circle" width="30" height="30"
+                     class="rounded-circle" width="34" height="34"
                      alt="{{ Auth::check() ? 'Awatar użytkownika ' . Auth::user()->name : 'Awatar niezalogowanego użytkownika' }}"
                      loading="lazy">
                 @if (Auth::check())
                     <span class="d-none d-sm-inline">{{ Auth::user()->name }}</span>
                 @else
-                    <span class="lc-visually-hidden">Menu konta</span>
+                    {{-- Visible label from 576px up; below that the avatar alone
+                         keeps the brand, account and menu button on one row. --}}
+                    <span class="d-none d-sm-inline">Konto<span class="lc-visually-hidden">: zaloguj się lub zarejestruj</span></span>
+                    <span class="lc-visually-hidden d-sm-none">Konto: zaloguj się lub zarejestruj</span>
                 @endif
             </a>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuAvatar">

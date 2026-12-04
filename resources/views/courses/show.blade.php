@@ -110,7 +110,7 @@
                 </div>
 
                 {{-- SIDEBAR: enrolment + facts ------------------------------- --}}
-                <div>
+                <div class="lc-sidebar">
                     <div class="lc-sidecard">
                         <h2>Zapisz się na kurs</h2>
 
@@ -155,7 +155,7 @@
                     </div>
 
                     @if ($teacher)
-                        <div class="lc-sidecard mt-4">
+                        <div class="lc-sidecard">
                             <h2>Prowadzący</h2>
                             <div class="lc-teacher">
                                 <div>

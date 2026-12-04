@@ -75,7 +75,7 @@
                         <a href="{{ route('courses.index') }}" class="btn custom-btn">Przeglądaj kursy</a>
                     </div>
                 @else
-                    <div class="table-responsive">
+                    <div class="table-responsive" tabindex="0" role="region" aria-label="Tabela, przewiń w poziomie, aby zobaczyć wszystkie kolumny">
                         <table class="table table-striped">
                             <caption>Kursy, na które jesteś zapisany, wraz z datą zajęć i statusem zapisu.</caption>
                             <thead>

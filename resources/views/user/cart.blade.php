@@ -25,7 +25,7 @@
                     <a href="{{ route('courses.index') }}" class="btn custom-btn">Przeglądaj kursy</a>
                 </div>
             @else
-                <div class="table-responsive">
+                <div class="table-responsive" tabindex="0" role="region" aria-label="Tabela, przewiń w poziomie, aby zobaczyć wszystkie kolumny">
                     <table class="table">
                         <caption>
                             Kursy w koszyku ({{ count($cartItems) }}).
@@ -91,7 +91,7 @@
                     </table>
                 </div>
 
-                <form id="checkout-form" action="{{ route('cart.checkout') }}" method="POST">
+                <form id="checkout-form" class="lc-checkout" action="{{ route('cart.checkout') }}" method="POST">
                     @csrf
                     {{-- The reason the button is disabled is stated in text, and
                          the live region announces the change (WCAG 3.3.1). --}}

@@ -25,7 +25,7 @@
                 <a href="{{ route('admin.courses') }}" class="btn custom-btn">Przejdź do kursów</a>
             </div>
         @else
-            <div class="table-responsive">
+            <div class="table-responsive" tabindex="0" role="region" aria-label="Tabela, przewiń w poziomie, aby zobaczyć wszystkie kolumny">
                 <table class="table">
                     <caption>Wszystkie zapisy na kursy wraz z datą zajęć i statusem.</caption>
                     <thead>

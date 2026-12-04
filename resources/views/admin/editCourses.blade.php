@@ -25,7 +25,7 @@
              Each panel had duplicated element ids in the previous version
              (three separate "name" / "description" inputs on one page), which
              broke every <label for>. Ids are now namespaced per panel. --}}
-        <div class="lc-row-actions mb-4">
+        <div class="lc-admin-toolbar">
             <button type="button" class="btn custom-btn" aria-expanded="false"
                     aria-controls="add-panel-course" onclick="toggleAddPanel('course', this)">
                 Dodaj kurs
@@ -148,7 +148,7 @@
                 <p>Nie dodano jeszcze żadnego kursu. Użyj przycisku „Dodaj kurs” powyżej.</p>
             </div>
         @else
-            <div class="table-responsive">
+            <div class="table-responsive" tabindex="0" role="region" aria-label="Tabela, przewiń w poziomie, aby zobaczyć wszystkie kolumny">
                 <table class="table table-striped">
                     <caption>Wszystkie kursy w systemie. Użyj przycisku „Edytuj”, aby rozwinąć formularz.</caption>
                     <thead>

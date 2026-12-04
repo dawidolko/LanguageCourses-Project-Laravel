@@ -22,7 +22,7 @@
         @include('layouts.session-error')
         @include('layouts.validation-error')
 
-        <div class="lc-form-card" style="max-width: 34rem;">
+        <div class="lc-form-card lc-narrow-sm">
             <form action="{{ route('admin.enrollments.update', $enrollment->id) }}" method="POST">
                 @csrf
                 @method('PUT')

@@ -63,8 +63,10 @@
     @include('layouts.navbar')
 
     <main id="main-content">
-        {{-- HERO ------------------------------------------------------------ --}}
-        <section class="lc-hero">
+        {{-- HERO ------------------------------------------------------------
+             Squared notebook paper with a red margin line, and a stack of
+             flashcards in place of a stock photo. --}}
+        <section class="lc-hero lc-paper-grid">
             <div class="lc-shell">
                 <div class="lc-hero-inner">
                     <div>
@@ -84,9 +86,11 @@
                             </a>
                         </div>
 
+                        {{-- $navCourses is the full course list shared with every
+                             view; $courses here is only the six-course sample. --}}
                         <dl class="lc-hero-stats">
                             <div>
-                                <dd>{{ $courses->count() > 0 ? $courses->count() : '—' }}</dd>
+                                <dd>{{ $navCourses->count() > 0 ? $navCourses->count() : '—' }}</dd>
                                 <dt>kursów w ofercie</dt>
                             </div>
                             <div>
@@ -100,9 +104,23 @@
                         </dl>
                     </div>
 
-                    <div class="lc-hero-media">
-                        {{-- Decorative: the surrounding copy already says what this is. --}}
-                        <img src="{{ asset('img/carousel3.jpg') }}" alt="" width="800" height="600">
+                    {{-- Decorative: the copy beside it already says what this is. --}}
+                    <div class="lc-flashcards" aria-hidden="true">
+                        <div class="lc-flash">
+                            <span class="lc-flash-lang">hiszpański</span>
+                            <span class="lc-flash-word" lang="es">Buenos días</span>
+                            <span class="lc-flash-meaning">dzień dobry</span>
+                        </div>
+                        <div class="lc-flash">
+                            <span class="lc-flash-lang">niemiecki</span>
+                            <span class="lc-flash-word" lang="de">Guten Morgen</span>
+                            <span class="lc-flash-meaning">dzień dobry</span>
+                        </div>
+                        <div class="lc-flash">
+                            <span class="lc-flash-lang">angielski, lekcja 1</span>
+                            <span class="lc-flash-word" lang="en">Nice to meet you</span>
+                            <span class="lc-flash-meaning">miło cię poznać</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -118,14 +136,17 @@
 
                 <ul class="lc-feature-grid">
                     <li class="lc-feature">
+                        <span class="lc-feature-icon" aria-hidden="true"><i class="bi bi-person-video3"></i></span>
                         <h3>Zajęcia z lektorem</h3>
                         <p>Każdy kurs prowadzi konkretna osoba, której dane kontaktowe znajdziesz na stronie kursu.</p>
                     </li>
                     <li class="lc-feature">
+                        <span class="lc-feature-icon" aria-hidden="true"><i class="bi bi-calendar2-check"></i></span>
                         <h3>Ty wybierasz termin</h3>
                         <p>Datę rozpoczęcia ustalasz sam w koszyku, w oknie do sześciu miesięcy od zapisu.</p>
                     </li>
                     <li class="lc-feature">
+                        <span class="lc-feature-icon" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
                         <h3>Jasny plan lekcji</h3>
                         <p>Pełna lista lekcji wraz z opisami jest widoczna zanim zdecydujesz się na zapis.</p>
                     </li>
@@ -141,7 +162,7 @@
                     <p>Wybrane kursy z naszej oferty. Pełną listę znajdziesz w zakładce Kursy.</p>
                 </div>
 
-                <div class="product-grid">
+                <div class="product-grid lc-grid-home">
                     @forelse ($courses as $course)
                         <article class="showcase">
                             <div class="showcase-banner">
@@ -180,7 +201,7 @@
                 </div>
 
                 @if ($courses->isNotEmpty())
-                    <p><a href="{{ route('courses.index') }}">Zobacz wszystkie kursy</a></p>
+                    <p><a href="{{ route('courses.index') }}" class="btn lc-btn-secondary">Zobacz wszystkie kursy</a></p>
                 @endif
             </div>
         </section>
