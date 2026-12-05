@@ -34,27 +34,24 @@
                     </li>
                 </ul>
 
-                <h2 class="mt-4">Social media</h2>
-                {{-- Icon-only links: the icon is decorative, the accessible name
-                     comes from the visually hidden text. --}}
-                <div class="lc-social">
-                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-                        <i class="bi bi-facebook" aria-hidden="true"></i>
-                        <span class="lc-visually-hidden">Facebook (otwiera się w nowej karcie)</span>
-                    </a>
-                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
-                        <i class="bi bi-twitter" aria-hidden="true"></i>
-                        <span class="lc-visually-hidden">Twitter (otwiera się w nowej karcie)</span>
-                    </a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                        <i class="bi bi-instagram" aria-hidden="true"></i>
-                        <span class="lc-visually-hidden">Instagram (otwiera się w nowej karcie)</span>
-                    </a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                        <i class="bi bi-linkedin" aria-hidden="true"></i>
-                        <span class="lc-visually-hidden">LinkedIn (otwiera się w nowej karcie)</span>
-                    </a>
-                </div>
+                @php
+                    // Only profiles with an address set in the environment
+                    // (config/social.php); no placeholder links.
+                    $socialLinks = array_filter(config('social.links', []), fn ($link) => filled($link['url'] ?? null));
+                @endphp
+                @if (count($socialLinks) > 0)
+                    <h2 class="mt-4">Social media</h2>
+                    {{-- Icon-only links: the icon is decorative, the accessible name
+                         comes from the visually hidden text. --}}
+                    <div class="lc-social">
+                        @foreach ($socialLinks as $link)
+                            <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer">
+                                <i class="bi {{ $link['icon'] }}" aria-hidden="true"></i>
+                                <span class="lc-visually-hidden">{{ $link['label'] }} (otwiera się w nowej karcie)</span>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </div>
 
