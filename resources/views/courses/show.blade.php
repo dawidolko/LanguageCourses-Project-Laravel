@@ -11,7 +11,6 @@
             'description' => $course->description,
             'url' => $courseUrl,
             'image' => asset('storage/img/' . $course->path),
-            'inLanguage' => $course->language,
             'teaches' => $course->language,
             'provider' => [
                 '@type' => 'EducationalOrganization',
@@ -45,14 +44,23 @@
         ],
     ];
 
-    // Trim the description into a meta-length summary without cutting mid-word.
-    $courseSummary = $course->description
-        ? Str::limit(strip_tags($course->description), 155)
-        : 'Kurs ' . $course->name . ' (' . $course->language . ') w languageCourses. Sprawdź plan lekcji, poznaj lektora i zapisz się online.';
+    // The facts printed in the sign-up card fill out a short description.
+    $courseFacts = 'Język: ' . $course->language . ', ' . $lessons->count() . ' '
+        . ($lessons->count() === 1 ? 'lekcja' : 'lekcji') . ', zajęcia online, dostęp do 6 miesięcy.';
+    $courseSummary = \App\Support\Seo::description(
+        $course->description ?: 'Kurs ' . $course->name . ' (' . $course->language . ') w languageCourses.',
+        $courseFacts,
+        ['Zapisz się online.', 'Sprawdź plan lekcji i zapisz się.']
+    );
+    $courseTitle = \App\Support\Seo::title($course->name, ['kurs online z lektorem', 'kurs online', 'kurs']);
+
+    // Intrinsic size of the course photo, so the page reserves its space.
+    $courseImage = storage_path('app/public/img/' . $course->path);
+    [$courseImageWidth, $courseImageHeight] = (is_file($courseImage) ? @getimagesize($courseImage) : null) ?: [null, null];
 @endphp
 
 @include('layouts.head', [
-    'pageTitle' => $course->name . ' - kurs ' . $course->language . ' | languageCourses',
+    'pageTitle' => $courseTitle,
     'metaDescription' => $courseSummary,
     'metaImage' => 'storage/img/' . $course->path,
     'jsonLd' => $showJsonLd,
@@ -78,7 +86,9 @@
 
                     <figure class="lc-course-figure">
                         <img src="{{ asset('storage/img/' . $course->path) }}"
-                             alt="Materiały kursu {{ $course->name }}">
+                             alt="Materiały kursu {{ $course->name }}"
+                             @if ($courseImageWidth) width="{{ $courseImageWidth }}" height="{{ $courseImageHeight }}" @endif
+                             fetchpriority="high">
                     </figure>
 
                     <div class="lc-prose">

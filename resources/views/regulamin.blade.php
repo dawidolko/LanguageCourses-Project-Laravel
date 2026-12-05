@@ -1,8 +1,20 @@
 @include('layouts.html')
 
 @include('layouts.head', [
-    'pageTitle' => 'Regulamin serwisu - languageCourses',
-    'metaDescription' => 'Regulamin languageCourses: zasady rejestracji, zapisu na kursy, dostępu do materiałów oraz zakończenia uczestnictwa w zajęciach.',
+    'pageTitle' => \App\Support\Seo::title('Regulamin serwisu', ['zasady zapisu na kursy językowe', 'zasady zapisu na kursy']),
+    'metaDescription' => \App\Support\Seo::description(
+        'Regulamin languageCourses: zasady rejestracji, zapisu na kursy, dostępu do materiałów oraz zakończenia uczestnictwa w zajęciach.',
+        '',
+        ['Przeczytaj przed zapisem.']
+    ),
+    'jsonLd' => [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Strona główna', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Regulamin', 'item' => route('regulamin')],
+        ],
+    ],
 ])
 
 <body>

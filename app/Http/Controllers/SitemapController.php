@@ -12,33 +12,41 @@ use Illuminate\Http\Response;
  */
 class SitemapController extends Controller
 {
+    /** Keep in step with the "Ostatnia aktualizacja" date in regulamin.blade.php. */
+    private const TERMS_UPDATED = '2024-01-01';
+
     /**
      * XML sitemap covering the public pages plus every course detail page.
      */
     public function index(): Response
     {
+        $courses = Course::all();
+        /* The home page and the list change whenever a course does; the terms
+           carry the date printed on the page itself. */
+        $catalogueUpdated = optional($courses->max('updated_at'))->toAtomString();
+
         $urls = [
             [
                 'loc' => route('home'),
                 'changefreq' => 'weekly',
                 'priority' => '1.0',
-                'lastmod' => null,
+                'lastmod' => $catalogueUpdated,
             ],
             [
                 'loc' => route('courses.index'),
                 'changefreq' => 'daily',
                 'priority' => '0.9',
-                'lastmod' => null,
+                'lastmod' => $catalogueUpdated,
             ],
             [
                 'loc' => route('regulamin'),
                 'changefreq' => 'yearly',
                 'priority' => '0.3',
-                'lastmod' => null,
+                'lastmod' => self::TERMS_UPDATED,
             ],
         ];
 
-        foreach (Course::all() as $course) {
+        foreach ($courses as $course) {
             $urls[] = [
                 'loc' => route('courses.show', ['id' => $course->id]),
                 'changefreq' => 'weekly',

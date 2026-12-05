@@ -28,8 +28,12 @@
 @endphp
 
 @include('layouts.head', [
-    'pageTitle' => 'Kursy językowe - languageCourses',
-    'metaDescription' => 'Pełna lista kursów językowych w languageCourses. Filtruj po nazwie i języku, sprawdź plan lekcji i lektora, a następnie zapisz się online.',
+    'pageTitle' => \App\Support\Seo::title('Kursy językowe online', ['lista kursów z lektorem', 'lista kursów']),
+    'metaDescription' => \App\Support\Seo::description(
+        'Pełna lista kursów językowych w languageCourses. Filtruj po nazwie i języku, sprawdź plan lekcji i lektora.',
+        '',
+        ['Wybierz kurs i zapisz się online.']
+    ),
     'jsonLd' => $indexJsonLd,
     // Filtered result pages are near-duplicates of the base listing, so keep
     // the canonical pointed at the unfiltered URL.
