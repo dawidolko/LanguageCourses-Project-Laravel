@@ -11,7 +11,7 @@
 
 <main id="main-content">
     <div class="lc-shell">
-        @include('layouts.breadcrumbs', ['crumbs' => [['label' => 'Panel administratora'], ['label' => 'Zapisy']]])
+        @include('layouts.breadcrumbs', ['crumbs' => [['label' => 'Panel administratora', 'url' => route('admin.index')], ['label' => 'Zapisy']]])
 
         <h1>Zapisy na kursy</h1>
 

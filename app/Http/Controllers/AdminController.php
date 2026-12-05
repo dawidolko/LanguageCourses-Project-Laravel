@@ -13,8 +13,24 @@ use Storage;
 
 class AdminController extends Controller
 {
+    /**
+     * Admin dashboard: totals for the three managed areas and links to them.
+     */
     public function index() {
-        return view('admin.index');
+        $stats = [
+            'courses' => Course::count(),
+            'users' => User::count(),
+            'enrollments' => Enrollment::count(),
+            'pending' => Enrollment::where('status', Enrollment::STATUSES[0])->count(),
+            'teachers' => Teacher::count(),
+        ];
+
+        $latestEnrollments = Enrollment::with(['user', 'lessons.course'])
+            ->latest('id')
+            ->take(5)
+            ->get();
+
+        return view('admin.index', compact('stats', 'latestEnrollments'));
     }
 
     public function users() {
