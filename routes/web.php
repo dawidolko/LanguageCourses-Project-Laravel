@@ -26,12 +26,13 @@ Route::middleware([ShareDataToViews::class])->group(function () {
 
     Route::get('/courses', [CoursesController::class, 'index'])->name('courses.index');
     Route::get('/courses/{id}', [CoursesController::class, 'show'])->name('courses.show');
-    Route::post('/cart/add', [UsersController::class, 'add'])->name('cart.add');
+
+    /* One logout address: the older /auth/logout link now points to /logout. */
+    Route::permanentRedirect('/auth/logout', '/logout');
 
     Route::controller(AuthController::class)->group(function () {
         Route::get('/auth/login', 'login')->name('login');
         Route::post('/auth/login', 'authenticate')->name('login.authenticate');
-        Route::get('/auth/logout', 'logout')->name('logout');
         Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
         Route::post('/register', [AuthController::class, 'register']);
         Route::get('/logout', [AuthController::class, 'logout'])->name('logout');

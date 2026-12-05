@@ -12,7 +12,7 @@
 <main id="main-content">
     <div class="lc-shell">
         @include('layouts.breadcrumbs', ['crumbs' => [
-            ['label' => 'Panel administratora'],
+            ['label' => 'Panel administratora', 'url' => route('admin.index')],
             ['label' => 'Użytkownicy'],
         ]])
 

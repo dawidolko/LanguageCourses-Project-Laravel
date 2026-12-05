@@ -51,6 +51,10 @@
             @can('is-admin')
                 <ul class="navbar-nav admin-nav ms-auto" aria-label="Nawigacja administratora">
                     <li class="nav-item">
+                        <a class="nav-link" href="{{ route('admin.index') }}"
+                           @if (request()->routeIs('admin.index')) aria-current="page" @endif>Panel</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="{{ route('admin.enrollment') }}"
                            @if (request()->routeIs('admin.enrollment')) aria-current="page" @endif>Zapisy</a>
                     </li>
@@ -70,7 +74,7 @@
         <div class="dropdown" id="navbar-user">
             <a class="lc-user-menu dropdown-toggle" href="#" id="navbarDropdownMenuAvatar" role="button"
                data-bs-toggle="dropdown" aria-expanded="false">
-                <img src="{{ url(Auth::user() ? Auth::user()->avatar : 'storage/img/user.png') }}"
+                <img src="{{ url(Auth::user()?->avatar ?: 'storage/img/user.png') }}"
                      class="rounded-circle" width="34" height="34"
                      alt="{{ Auth::check() ? 'Awatar użytkownika ' . Auth::user()->name : 'Awatar niezalogowanego użytkownika' }}"
                      loading="lazy">

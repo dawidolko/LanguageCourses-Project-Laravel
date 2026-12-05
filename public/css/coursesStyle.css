@@ -1990,6 +1990,90 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin-bottom: var(--lc-space-5);
 }
 
+/* Admin dashboard (/admin): three totals, then a card per admin section. */
+.lc-admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: var(--lc-space-4);
+  margin: 0;
+}
+
+.lc-admin-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lc-space-1);
+  padding: var(--lc-space-5);
+  background: var(--lc-surface);
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-lg);
+  box-shadow: var(--lc-shadow-sm);
+}
+
+.lc-admin-stat dt {
+  color: var(--lc-muted);
+  font-size: var(--lc-fs-sm);
+  font-weight: var(--lc-fw-medium);
+}
+
+.lc-admin-stat dd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lc-space-1);
+  margin: 0;
+}
+
+.lc-admin-stat-value {
+  color: var(--lc-ink);
+  font-family: var(--lc-font-display);
+  font-size: var(--lc-fs-2xl);
+  font-weight: var(--lc-fw-bold);
+  line-height: 1;
+}
+
+.lc-admin-stat .lc-hint { margin: 0; }
+
+.lc-admin-block { margin-top: var(--lc-space-7); }
+
+.lc-admin-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--lc-space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lc-admin-link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--lc-space-4);
+  align-items: start;
+  height: 100%;
+  padding: var(--lc-space-5);
+  background: var(--lc-surface);
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-lg);
+  color: var(--lc-text);
+  text-decoration: none;
+  transition: border-color var(--lc-transition), box-shadow var(--lc-transition);
+}
+
+.lc-admin-link:hover {
+  border-color: var(--lc-pen);
+  box-shadow: var(--lc-shadow-md);
+}
+
+.lc-admin-link strong {
+  display: block;
+  color: var(--lc-pen);
+  font-size: var(--lc-fs-md);
+  margin-bottom: var(--lc-space-1);
+}
+
+.lc-admin-link:hover strong { text-decoration: underline; }
+
+.lc-admin-link span span { color: var(--lc-muted); font-size: var(--lc-fs-sm); }
+
 /*-----------------------------------*\
   #PAGINATION
 \*-----------------------------------*/

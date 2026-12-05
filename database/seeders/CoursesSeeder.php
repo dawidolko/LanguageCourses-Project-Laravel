@@ -19,7 +19,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Angielski dla Początkujących',
                 'description' => 'Podstawowy kurs języka angielskiego dla osób, które chcą zacząć naukę od podstaw.',
-                'language' => 'English',
+                'language' => 'Angielski',
                 'teacher_id' => 1,
                 'path' => 'courses/english.jpg',
                 'created_at' => now(),
@@ -28,7 +28,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Niemiecki dla Zaawansowanych',
                 'description' => 'Zaawansowany kurs języka niemieckiego dla osób chcących pogłębić swoją znajomość języka.',
-                'language' => 'German',
+                'language' => 'Niemiecki',
                 'teacher_id' => 2,
                 'path' => 'courses/german.jpg',
                 'created_at' => now(),
@@ -37,7 +37,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Francuski Konwersacyjny',
                 'description' => 'Kurs języka francuskiego skoncentrowany na praktycznych umiejętnościach konwersacji.',
-                'language' => 'French',
+                'language' => 'Francuski',
                 'teacher_id' => 3,
                 'path' => 'courses/french.jpg',
                 'created_at' => now(),
@@ -46,7 +46,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Hiszpański dla Podróżników',
                 'description' => 'Kurs języka hiszpańskiego dla osób chcących nauczyć się przydatnych zwrotów na wakacje.',
-                'language' => 'Spanish',
+                'language' => 'Hiszpański',
                 'teacher_id' => 4,
                 'path' => 'courses/spanish.jpg',
                 'created_at' => now(),
@@ -55,7 +55,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Włoski w Biznesie',
                 'description' => 'Kurs języka włoskiego dla osób pracujących w środowisku biznesowym.',
-                'language' => 'Italian',
+                'language' => 'Włoski',
                 'teacher_id' => 5,
                 'path' => 'courses/italian.jpg',
                 'created_at' => now(),
@@ -64,7 +64,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Rosyjski dla Początkujących',
                 'description' => 'Podstawowy kurs języka rosyjskiego dla osób chcących nauczyć się podstawowych zwrotów.',
-                'language' => 'Russian',
+                'language' => 'Rosyjski',
                 'teacher_id' => 1,
                 'path' => 'courses/russian.jpg',
                 'created_at' => now(),
@@ -73,7 +73,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Mandaryński dla Średniozaawansowanych',
                 'description' => 'Kurs języka mandaryńskiego dla osób chcących pogłębić swoje umiejętności językowe.',
-                'language' => 'Mandarin',
+                'language' => 'Chiński',
                 'teacher_id' => 2,
                 'path' => 'courses/mandarin.jpg',
                 'created_at' => now(),
@@ -82,7 +82,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Japoński dla Biznesu',
                 'description' => 'Kurs języka japońskiego dla osób pracujących w środowisku biznesowym.',
-                'language' => 'Japanese',
+                'language' => 'Japoński',
                 'teacher_id' => 3,
                 'path' => 'courses/japanese.jpg',
                 'created_at' => now(),
@@ -91,7 +91,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Portugalski dla Podróżników',
                 'description' => 'Podstawowy kurs języka portugalskiego dla osób planujących podróże do krajów portugalskojęzycznych.',
-                'language' => 'Portuguese',
+                'language' => 'Portugalski',
                 'teacher_id' => 4,
                 'path' => 'courses/portuguese.jpg',
                 'created_at' => now(),
@@ -100,7 +100,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Koreański dla Początkujących',
                 'description' => 'Podstawowy kurs języka koreańskiego dla osób zaczynających naukę.',
-                'language' => 'Korean',
+                'language' => 'Koreański',
                 'teacher_id' => 5,
                 'path' => 'courses/korean.jpg',
                 'created_at' => now(),
@@ -109,7 +109,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Arabski dla Podróżników',
                 'description' => 'Kurs języka arabskiego skoncentrowany na podstawowych zwrotach przydatnych podczas podróży.',
-                'language' => 'Arabic',
+                'language' => 'Arabski',
                 'teacher_id' => 1,
                 'path' => 'courses/arabic.jpg',
                 'created_at' => now(),
@@ -118,7 +118,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Grecki dla Początkujących',
                 'description' => 'Podstawowy kurs języka greckiego dla osób chcących nauczyć się podstawowych zwrotów.',
-                'language' => 'Greek',
+                'language' => 'Grecki',
                 'teacher_id' => 2,
                 'path' => 'courses/greek.jpg',
                 'created_at' => now(),
@@ -127,7 +127,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Szwedzki dla Zaawansowanych',
                 'description' => 'Zaawansowany kurs języka szwedzkiego dla osób chcących pogłębić swoje umiejętności.',
-                'language' => 'Swedish',
+                'language' => 'Szwedzki',
                 'teacher_id' => 3,
                 'path' => 'courses/swedish.jpg',
                 'created_at' => now(),
@@ -136,7 +136,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Holenderski dla Średniozaawansowanych',
                 'description' => 'Kurs języka holenderskiego dla osób chcących podnieść swoje umiejętności językowe.',
-                'language' => 'Dutch',
+                'language' => 'Niderlandzki',
                 'teacher_id' => 4,
                 'path' => 'courses/dutch.jpg',
                 'created_at' => now(),
@@ -145,7 +145,7 @@ class CoursesSeeder extends Seeder
             [
                 'name' => 'Turecki dla Biznesu',
                 'description' => 'Kurs języka tureckiego dla osób pracujących w środowisku biznesowym.',
-                'language' => 'Turkish',
+                'language' => 'Turecki',
                 'teacher_id' => 5,
                 'path' => 'courses/turkish.jpg',
                 'created_at' => now(),

@@ -18,6 +18,13 @@
             @include('layouts.session-error')
             @include('layouts.validation-error')
 
+            @php
+                // The booking window comes from the server, the same rule the
+                // checkout enforces, so the picker and the validation agree.
+                $earliestDate = \App\Models\Enrollment::earliestLessonDate()->toDateString();
+                $latestDate = \App\Models\Enrollment::latestLessonDate()->toDateString();
+            @endphp
+
             @if (empty($cartItems))
                 <div class="lc-empty">
                     <h2>Twój koszyk jest pusty</h2>
@@ -65,6 +72,8 @@
                                                 <input type="date" id="date-{{ $courseId }}" name="selected_date"
                                                        class="form-control date-input"
                                                        value="{{ $item['selected_date'] }}"
+                                                       min="{{ $earliestDate }}" max="{{ $latestDate }}"
+                                                       @error('date-' . $courseId) aria-invalid="true" @enderror
                                                        aria-describedby="date-hint-{{ $courseId }}">
                                                 <span class="lc-hint" id="date-hint-{{ $courseId }}">
                                                     Do 6 miesięcy od dziś.
@@ -119,24 +128,6 @@
             if (!checkoutButton || dateInputs.length === 0) {
                 return;
             }
-
-            var today = new Date();
-            var maxDate = new Date();
-            maxDate.setMonth(today.getMonth() + 6);
-
-            function formatDateString(date) {
-                var month = String(date.getMonth() + 1).padStart(2, '0');
-                var day = String(date.getDate()).padStart(2, '0');
-                return date.getFullYear() + '-' + month + '-' + day;
-            }
-
-            var minDateString = formatDateString(today);
-            var maxDateString = formatDateString(maxDate);
-
-            dateInputs.forEach(function (input) {
-                input.setAttribute('min', minDateString);
-                input.setAttribute('max', maxDateString);
-            });
 
             function updateCheckoutButtonState() {
                 var allDatesSet = Array.prototype.every.call(dateInputs, function (input) {
