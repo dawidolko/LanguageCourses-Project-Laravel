@@ -28,7 +28,7 @@ class SeoTest extends TestCase
         return Course::query()->create(array_merge([
             'name' => 'Angielski testowy',
             'description' => 'Kurs testowy dla początkujących.',
-            'language' => 'English',
+            'language' => 'Angielski',
             'teacher_id' => $teacher->id,
         ], $overrides));
     }
