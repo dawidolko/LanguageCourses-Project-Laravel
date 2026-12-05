@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware([ShareDataToViews::class])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
-    Route::get('/home', [HomeController::class, 'index'])->name('home');
+    /* One address for the home page: /home used to serve the same page. */
+    Route::permanentRedirect('/home', '/');
     Route::get('/regulamin', [HomeController::class, 'regulamin'])->name('regulamin');
 
     // SEO endpoints. Kept outside the ShareDataToViews-dependent views because

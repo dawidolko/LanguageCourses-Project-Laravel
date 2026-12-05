@@ -51,7 +51,9 @@
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $metaImageUrl }}">
 
-    <link rel="icon" href="{{ asset('storage/img/logo.png') }}">
+    {{-- A 64 px copy of the logo: the original is 1024 px and about 700 kB,
+         which every page downloaded just for the tab icon. --}}
+    <link rel="icon" href="{{ asset('storage/img/logo-64.png') }}" type="image/png" sizes="64x64">
 
     {{-- Fonts are self-hosted (public/fonts, declared in coursesStyle.css).
          Preload only the latin subsets of the two faces in the first view:
@@ -66,12 +68,13 @@
 
     {{-- Structured data. Views pass a single schema array or a list of them.
 
-         JSON_HEX_TAG is essential here: the payload is printed unescaped, and
-         admin-editable content (course names, descriptions) flows into it, so
-         a literal "</script>" in the data must not be able to close the tag. --}}
+         Seo::jsonLd sets JSON_HEX_TAG and its siblings: the payload is printed
+         unescaped, and admin-editable content (course names, descriptions)
+         flows into it, so a literal "</script>" must not be able to close the
+         tag. tests/Feature/SeoTest.php holds that line. --}}
     @isset($jsonLd)
         @foreach ((array_is_list($jsonLd) ? $jsonLd : [$jsonLd]) as $schema)
-            <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
+            <script type="application/ld+json">{!! \App\Support\Seo::jsonLd($schema) !!}</script>
         @endforeach
     @endisset
     <script src="/a11y/a11y-panel.js" data-accent="#2f3fbf" defer></script>

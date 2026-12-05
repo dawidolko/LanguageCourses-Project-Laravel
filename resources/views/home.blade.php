@@ -11,12 +11,6 @@
             'url' => route('home'),
             'logo' => asset('storage/img/logo.png'),
             'email' => 'languageCourses@contact.com',
-            'sameAs' => [
-                'https://facebook.com',
-                'https://twitter.com',
-                'https://instagram.com',
-                'https://linkedin.com',
-            ],
         ],
         [
             '@context' => 'https://schema.org',
@@ -54,8 +48,12 @@
 @endphp
 
 @include('layouts.head', [
-    'pageTitle' => 'languageCourses - kursy językowe online z lektorem',
-    'metaDescription' => 'Ucz się angielskiego, niemieckiego i innych języków online. Małe grupy, doświadczeni lektorzy, elastyczne terminy zajęć. Sprawdź ofertę kursów i zapisz się przez internet.',
+    'pageTitle' => 'Kursy językowe online z lektorem - szkoła | languageCourses',
+    'metaDescription' => \App\Support\Seo::description(
+        'Ucz się angielskiego, niemieckiego i innych języków online. Małe grupy, doświadczeni lektorzy, elastyczne terminy zajęć.',
+        '',
+        ['Sprawdź ofertę kursów i zapisz się.']
+    ),
     'jsonLd' => $homeJsonLd,
 ])
 
