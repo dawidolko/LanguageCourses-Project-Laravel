@@ -95,11 +95,14 @@
                     <li><a class="dropdown-item" href="{{ route('logout') }}">Wyloguj się</a></li>
                 @else
                     <li><a class="dropdown-item" href="{{ route('login') }}">Zaloguj się</a></li>
-                    <li><a class="dropdown-item" href="{{ route('register') }}">Zarejestruj się</a></li>
+                    @unless (config('demo.enabled'))
+                        <li><a class="dropdown-item" href="{{ route('register') }}">Zarejestruj się</a></li>
+                    @endunless
                 @endif
             </ul>
         </div>
     </div>
 </header>
 
+@include('layouts.demo-notice')
 @include('layouts.success-toast')

@@ -19,7 +19,7 @@
         ?? 'languageCourses - szkoła językowa online. Kursy angielskiego, niemieckiego i innych języków prowadzone przez doświadczonych lektorów. Zapisz się online.';
     $metaImageUrl = isset($metaImage) ? url($metaImage) : asset('storage/img/logo.png');
     $canonicalUrl = $canonical ?? url()->current();
-    $metaRobots = $robots ?? 'index, follow';
+    $metaRobots = config('demo.enabled') && ! config('demo.index') ? 'noindex, nofollow' : ($robots ?? 'index, follow');
 @endphp
 <head>
     <meta charset="utf-8">

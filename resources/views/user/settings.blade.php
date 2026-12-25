@@ -22,6 +22,10 @@
             @include('layouts.session-error')
             @include('layouts.validation-error')
 
+            @if (config('demo.enabled'))
+                <div class="alert alert-info lc-narrow">{{ __('demo_settings') }}</div>
+            @endif
+
             <div class="lc-stack lc-narrow">
                 {{-- NAME ---------------------------------------------------- --}}
                 <section class="lc-form-card" aria-labelledby="name-heading">
@@ -33,7 +37,7 @@
 
                         <div class="lc-field">
                             <label for="name">Imię i nazwisko</label>
-                            <input id="name" name="name" type="text" autocomplete="name"
+                            <input @disabled(config('demo.enabled')) id="name" name="name" type="text" autocomplete="name"
                                    class="form-control @error('name') is-invalid @enderror"
                                    value="{{ old('name', Auth::user()->name) }}" required
                                    aria-describedby="name-hint @error('name') name-error @enderror">
@@ -43,7 +47,7 @@
                             @enderror
                         </div>
 
-                        <button type="submit" class="btn custom-btn">Zapisz zmiany</button>
+                        <button @disabled(config('demo.enabled')) type="submit" class="btn custom-btn">Zapisz zmiany</button>
                     </form>
                 </section>
 
@@ -58,7 +62,7 @@
 
                         <div class="lc-field">
                             <label for="avatar">Nowy awatar</label>
-                            <input id="avatar" name="avatar" type="file" accept="image/*"
+                            <input @disabled(config('demo.enabled')) id="avatar" name="avatar" type="file" accept="image/*"
                                    class="form-control @error('avatar') is-invalid @enderror" required
                                    aria-describedby="avatar-hint @error('avatar') avatar-error @enderror">
                             <span class="lc-hint" id="avatar-hint">
@@ -69,7 +73,7 @@
                             @enderror
                         </div>
 
-                        <button type="submit" class="btn custom-btn">Zaktualizuj awatar</button>
+                        <button @disabled(config('demo.enabled')) type="submit" class="btn custom-btn">Zaktualizuj awatar</button>
                     </form>
                 </section>
 
@@ -83,7 +87,7 @@
 
                         <div class="lc-field">
                             <label for="current_password">Obecne hasło</label>
-                            <input id="current_password" name="current_password" type="password"
+                            <input @disabled(config('demo.enabled')) id="current_password" name="current_password" type="password"
                                    autocomplete="current-password"
                                    class="form-control @error('current_password') is-invalid @enderror" required
                                    @error('current_password') aria-invalid="true" aria-describedby="current-password-error" @enderror>
@@ -94,7 +98,7 @@
 
                         <div class="lc-field">
                             <label for="new_password">Nowe hasło</label>
-                            <input id="new_password" name="new_password" type="password"
+                            <input @disabled(config('demo.enabled')) id="new_password" name="new_password" type="password"
                                    autocomplete="new-password"
                                    class="form-control @error('new_password') is-invalid @enderror" required
                                    aria-describedby="new-password-hint @error('new_password') new-password-error @enderror">
@@ -108,7 +112,7 @@
 
                         <div class="lc-field">
                             <label for="new_password_confirmation">Potwierdzenie nowego hasła</label>
-                            <input id="new_password_confirmation" name="new_password_confirmation" type="password"
+                            <input @disabled(config('demo.enabled')) id="new_password_confirmation" name="new_password_confirmation" type="password"
                                    autocomplete="new-password" class="form-control" required
                                    aria-describedby="new-password-confirmation-hint">
                             <span class="lc-hint" id="new-password-confirmation-hint">
@@ -116,7 +120,7 @@
                             </span>
                         </div>
 
-                        <button type="submit" class="btn custom-btn">Zmień hasło</button>
+                        <button @disabled(config('demo.enabled')) type="submit" class="btn custom-btn">Zmień hasło</button>
                     </form>
                 </section>
             </div>

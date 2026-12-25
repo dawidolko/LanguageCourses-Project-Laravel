@@ -10,7 +10,7 @@
             'description' => 'Szkoła językowa online oferująca kursy prowadzone przez doświadczonych lektorów.',
             'url' => route('home'),
             'logo' => asset('storage/img/logo.png'),
-            'email' => 'languageCourses@contact.com',
+            ...(config('demo.enabled') ? [] : ['email' => 'languageCourses@contact.com']),
         ],
         [
             '@context' => 'https://schema.org',
@@ -88,7 +88,7 @@
                              view; $courses here is only the six-course sample. --}}
                         <dl class="lc-hero-stats">
                             <div>
-                                <dd>{{ $navCourses->count() > 0 ? $navCourses->count() : '—' }}</dd>
+                                <dd>{{ $navCourses->count() > 0 ? $navCourses->count() : 'brak' }}</dd>
                                 <dt>kursów w ofercie</dt>
                             </div>
                             <div>

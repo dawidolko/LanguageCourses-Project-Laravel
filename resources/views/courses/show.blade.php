@@ -157,10 +157,12 @@
                                 Zaloguj się, aby się zapisać
                                 <span class="lc-visually-hidden">na kurs {{ $course->name }}</span>
                             </a>
+                            @unless (config('demo.enabled'))
                             <p class="lc-hint">
                                 Nie masz jeszcze konta?
                                 <a href="{{ route('register') }}">Zarejestruj się</a>.
                             </p>
+                            @endunless
                         @endif
                     </div>
 
@@ -172,7 +174,7 @@
                                     <p class="lc-teacher-name">{{ $teacher->name }}</p>
                                     <p class="lc-meta-list mb-0">
                                         <a href="mailto:{{ $teacher->email }}">{{ $teacher->email }}</a><br>
-                                        <a href="tel:{{ preg_replace('/\s+/', '', $teacher->phone) }}">{{ $teacher->phone }}</a>
+                                        <span>{{ $teacher->phone }}</span>
                                     </p>
                                 </div>
                             </div>

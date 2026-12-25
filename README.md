@@ -30,6 +30,8 @@ The easiest way to run this project is using Docker. Everything is automated!
 - Docker Desktop or Docker Engine
 - Docker Compose
 
+The public demo, one small container with SQLite that is reset every night, is described in [deploy](deploy/README.md).
+
 ### One-Command Setup
 
 ```bash

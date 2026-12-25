@@ -24,6 +24,7 @@
             </div>
 
             <div>
+                @unless (config('demo.enabled'))
                 <h2>Kontakt</h2>
                 <ul>
                     <li>
@@ -33,6 +34,7 @@
                         </a>
                     </li>
                 </ul>
+                @endunless
 
                 @php
                     // Only profiles with an address set in the environment

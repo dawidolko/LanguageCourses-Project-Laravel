@@ -51,7 +51,7 @@ class UsersSeeder extends Seeder
                 'role_id' => $userRoleId
             ],
             [
-                'name' => 'Robert Lewandowski',
+                'name' => 'Rafał Lewandowski',
                 'email' => 'lewandowski@example.com',
                 'password' => Hash::make('password12345%A'),
                 'email_verified_at' => now(),

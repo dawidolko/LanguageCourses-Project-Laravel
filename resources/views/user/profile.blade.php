@@ -43,6 +43,7 @@
                 </div>
             </section>
 
+            @unless (config('demo.enabled'))
             <section aria-labelledby="avatar-heading" class="lc-form-card mb-4">
                 <h2 id="avatar-heading">Zmień awatar</h2>
                 <form method="POST" action="{{ route('user.update_avatar') }}"
@@ -64,6 +65,7 @@
                     <button type="submit" class="btn custom-btn">Zaktualizuj awatar</button>
                 </form>
             </section>
+            @endunless
 
             <section aria-labelledby="enrollments-heading">
                 <h2 id="enrollments-heading">Zapisane kursy</h2>
@@ -116,7 +118,7 @@
                                                 Brak terminu
                                             @endif
                                         </td>
-                                        <td><span class="lc-status">{{ ucfirst($enrollment->status) }}</span></td>
+                                        <td><span class="lc-status">{{ __('status_'.$enrollment->status) }}</span></td>
                                     </tr>
                                 @endforeach
                             </tbody>

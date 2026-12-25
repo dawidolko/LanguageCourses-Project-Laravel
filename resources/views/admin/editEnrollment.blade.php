@@ -34,7 +34,7 @@
                             aria-describedby="status-hint @error('status') status-error @enderror">
                         @foreach ($statuses as $status)
                             <option value="{{ $status }}" @selected($enrollment->status === $status)>
-                                {{ ucfirst($status) }}
+                                {{ __('status_'.$status) }}
                             </option>
                         @endforeach
                     </select>

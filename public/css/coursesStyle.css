@@ -1868,6 +1868,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 \*-----------------------------------*/
 
 .table-responsive {
+  position: relative;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin-bottom: var(--lc-space-5);
@@ -1904,6 +1905,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: var(--lc-muted);
   font-size: var(--lc-fs-sm);
   border-bottom: 1px solid var(--lc-border);
+}
+
+@media (max-width: 767.98px) {
+  .table caption { max-width: calc(100vw - 2 * var(--lc-space-4)); }
 }
 
 .table thead th {
@@ -2642,4 +2647,22 @@ footer.lc-footer {
   }
 
   @page { margin: 1.6cm; }
+}
+
+/* The public demo: one quiet line under the header and the one-click sign-in. */
+.lc-demo-notice {
+  margin: 0;
+  max-width: none;
+  padding: var(--lc-space-2) var(--lc-space-4);
+  background: var(--lc-info-bg);
+  color: var(--lc-info);
+  font-size: 0.875rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.lc-demo-login {
+  margin-bottom: var(--lc-space-6);
+  padding-bottom: var(--lc-space-6);
+  border-bottom: 1px solid var(--lc-border);
 }

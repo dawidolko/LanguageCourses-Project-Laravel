@@ -20,6 +20,14 @@
                     <p>Wpisz dane swojego konta, aby kontynuować.</p>
                 </div>
 
+                @if (config('demo.enabled'))
+                    <form method="POST" action="{{ route('demo.login') }}" class="lc-demo-login">
+                        @csrf
+                        <p>{{ __('demo_login_text') }}</p>
+                        <button class="btn custom-btn" type="submit">{{ __('demo_login_button') }}</button>
+                    </form>
+                @endif
+
                 @include('layouts.session-error')
                 @include('layouts.validation-error')
 
@@ -30,7 +38,7 @@
                         <label for="email">Adres e-mail</label>
                         <input id="email" name="email" type="email" autocomplete="email"
                                class="form-control @error('email') is-invalid @enderror"
-                               value="{{ old('email') }}" required autofocus
+                               value="{{ old('email') }}" required {{ config('demo.enabled') ? '' : 'autofocus' }}
                                @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
                         @error('email')
                             <span class="invalid-feedback" id="email-error">{{ $message }}</span>
@@ -56,9 +64,11 @@
                     <button class="btn custom-btn" type="submit">Zaloguj się</button>
                 </form>
 
-                <p class="lc-auth-foot">
-                    Nie masz konta? <a href="{{ route('register') }}">Zarejestruj się</a>
-                </p>
+                @unless (config('demo.enabled'))
+                    <p class="lc-auth-foot">
+                        Nie masz konta? <a href="{{ route('register') }}">Zarejestruj się</a>
+                    </p>
+                @endunless
             </div>
         </div>
     </div>

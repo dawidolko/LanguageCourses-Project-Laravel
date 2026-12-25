@@ -59,7 +59,7 @@
                                         Brak terminu
                                     @endif
                                 </td>
-                                <td><span class="lc-status">{{ ucfirst($enrollment->status) }}</span></td>
+                                <td><span class="lc-status">{{ __('status_'.$enrollment->status) }}</span></td>
                                 <td>
                                     <div class="lc-row-actions">
                                         <a href="{{ route('admin.enrollments.edit', $enrollment->id) }}"

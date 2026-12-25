@@ -4,6 +4,19 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+### Added
+- `deploy/`: a public demo in one small container with SQLite, reset to the sample data every night.
+- Demo mode: a one-click sample account, no registration, and no visitor's text or file is stored.
+- Sign-in is limited to five tries a minute for one account.
+
+### Changed
+- With SQLite, search ignores the case of Polish letters, as it does with MySQL.
+- Sample teachers have phone numbers that cannot belong to anybody, and they are no longer links.
+- Enrolment statuses are shown in Polish.
+
+### Fixed
+- The cart no longer makes the whole page scroll sideways on a phone, and table captions are not cut off.
+
 ## 1.1 (2026-12-07)
 
 The language course site gets a notebook-style redesign, an admin dashboard and a working cart, and moves to Laravel 12.

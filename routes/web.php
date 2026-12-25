@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CoursesController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\UsersController;
@@ -32,11 +33,13 @@ Route::middleware([ShareDataToViews::class])->group(function () {
 
     Route::controller(AuthController::class)->group(function () {
         Route::get('/auth/login', 'login')->name('login');
-        Route::post('/auth/login', 'authenticate')->name('login.authenticate');
+        Route::post('/auth/login', 'authenticate')->middleware('throttle:login')->name('login.authenticate');
         Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
         Route::post('/register', [AuthController::class, 'register']);
         Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
     });
+
+    Route::post('/demo/login', [DemoController::class, 'login'])->name('demo.login');
 
     Route::middleware(['auth'])->group(function () {
         Route::get('/user/settings', [UsersController::class, 'showSettings'])->name('user.settings');

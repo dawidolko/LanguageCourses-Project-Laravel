@@ -6,7 +6,11 @@ use App\Http\View\Composers\CategoryComposer;
 use App\Models\Category;
 use App\Models\Course;
 use App\Models\User;
+use App\Support\SqliteConnector;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -20,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind('db.connector.sqlite', SqliteConnector::class);
     }
 
     /**
@@ -50,6 +54,16 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('is-admin', function ($user) {
             return $user->role_id == 1;
+        });
+
+        /* Five tries a minute for one account and twenty for one address; the form says so instead of a bare 429 page. */
+        RateLimiter::for('login', function (Request $request) {
+            $refuse = fn () => back()->withErrors(['email' => __('login_throttled')])->onlyInput('email');
+
+            return [
+                Limit::perMinute(5)->by('login:'.mb_strtolower((string) $request->input('email')).'|'.$request->ip())->response($refuse),
+                Limit::perMinute(20)->by('login:'.$request->ip())->response($refuse),
+            ];
         });
 
         /*
