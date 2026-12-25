@@ -21,9 +21,8 @@
         @include('layouts.breadcrumbs', ['crumbs' => [['label' => 'Panel administratora']]])
 
         <div class="lc-section-head">
-            <p class="lc-eyebrow">Panel administratora</p>
-            <h1>Podsumowanie</h1>
-            <p>Stan serwisu w liczbach i skróty do zarządzania kursami, użytkownikami i zapisami.</p>
+            <h1>Panel administratora</h1>
+            <p>Kursy, użytkownicy i zapisy w liczbach.</p>
         </div>
 
         @include('layouts.session-error')
@@ -62,16 +61,16 @@
                     <a href="{{ route('admin.courses') }}" class="lc-admin-link">
                         <span class="lc-feature-icon" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
                         <span>
-                            <strong>Edycja kursów</strong>
+                            <strong>Oferta</strong>
                             <span>Dodawaj kursy, lekcje i lektorów, zmieniaj opisy i zdjęcia.</span>
                         </span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('admin.users') }}" class="lc-admin-link">
-                        <span class="lc-feature-icon" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
+                        <span class="lc-feature-icon" aria-hidden="true"><i class="bi bi-person"></i></span>
                         <span>
-                            <strong>Edycja użytkowników</strong>
+                            <strong>Użytkownicy</strong>
                             <span>Zmieniaj dane kont i nadawaj uprawnienia administratora.</span>
                         </span>
                     </a>
@@ -96,12 +95,12 @@
                     <p>Nikt nie zapisał się jeszcze na żaden kurs.</p>
                 </div>
             @else
-                <div class="table-responsive" tabindex="0" role="region" aria-label="Najnowsze zapisy, przewiń w poziomie, aby zobaczyć wszystkie kolumny">
+                <div class="table-responsive lc-table-stack">
                     <table class="table">
                         <caption>Pięć ostatnio utworzonych zapisów na kursy.</caption>
                         <thead>
                             <tr>
-                                <th scope="col">ID</th>
+                                <th scope="col">Zapis</th>
                                 <th scope="col">Użytkownik</th>
                                 <th scope="col">Kurs</th>
                                 <th scope="col">Data rozpoczęcia</th>
@@ -117,22 +116,22 @@
                                         : null;
                                 @endphp
                                 <tr>
-                                    <th scope="row">
+                                    <th scope="row" class="lc-row-title">
                                         <a href="{{ route('admin.enrollments.edit', $enrollment->id) }}">
-                                            #{{ $enrollment->id }}
+                                            Zapis #{{ $enrollment->id }}
                                             <span class="lc-visually-hidden">(edytuj zapis)</span>
                                         </a>
                                     </th>
-                                    <td>{{ $enrollment->user->name ?? 'Brak danych' }}</td>
-                                    <td>{{ $course->name ?? 'Kurs niedostępny' }}</td>
-                                    <td>
+                                    <td data-label="Użytkownik"><span class="lc-who"><x-avatar :user="$enrollment->user" /><span>{{ $enrollment->user->name ?? 'Konto usunięte' }}</span></span></td>
+                                    <td data-label="Kurs">{{ $course->name ?? 'Kurs niedostępny' }}</td>
+                                    <td data-label="Data rozpoczęcia">
                                         @if ($lessonDate)
                                             <time datetime="{{ $lessonDate->toDateString() }}">{{ $lessonDate->format('d.m.Y') }}</time>
                                         @else
                                             Brak terminu
                                         @endif
                                     </td>
-                                    <td><span class="lc-status">{{ __('status_'.$enrollment->status) }}</span></td>
+                                    <td data-label="Status"><span class="lc-status">{{ __('status_'.$enrollment->status) }}</span></td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -144,6 +143,6 @@
     </div>
 </main>
 
-@include('layouts.footer', ['fixedBottom' => false])
+@include('layouts.footer')
 </body>
 </html>

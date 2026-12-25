@@ -12,7 +12,7 @@ services:
             - ../../:/var/www/html
             - ./php.ini:/usr/local/etc/php/conf.d/custom.ini
         ports:
-            - "8001:80"
+            - "127.0.0.1:8001:80"
         networks:
             - languagecourses
         depends_on:
@@ -35,7 +35,7 @@ services:
         container_name: languagecourses_db
         restart: unless-stopped
         ports:
-            - "3308:3306"
+            - "127.0.0.1:3308:3306"
         environment:
             MYSQL_DATABASE: languagecourses
             MYSQL_USER: languagecourses
@@ -51,7 +51,7 @@ services:
         container_name: languagecourses_redis
         restart: unless-stopped
         ports:
-            - "6380:6379"
+            - "127.0.0.1:6380:6379"
         networks:
             - languagecourses
 
@@ -60,7 +60,7 @@ services:
         container_name: languagecourses_phpmyadmin
         restart: unless-stopped
         ports:
-            - "8081:80"
+            - "127.0.0.1:8081:80"
         environment:
             PMA_HOST: db
             PMA_PORT: 3306

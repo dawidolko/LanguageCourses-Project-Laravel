@@ -80,7 +80,7 @@
   line-gap-override: 0%;
 }
 
-/* Bootstrap Icons, subset to the 17 glyphs the views use (2 kB instead of
+/* Bootstrap Icons, subset to the 20 glyphs the views use (2 kB instead of
    the 130 kB font plus 85 kB stylesheet from a CDN). */
 @font-face {
   font-family: "bootstrap-icons";
@@ -103,23 +103,26 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.bi-arrow-right::before { content: "\f138"; }
+.bi-bag::before { content: "\f179"; }
+.bi-box-arrow-in-right::before { content: "\f1be"; }
+.bi-box-arrow-right::before { content: "\f1c3"; }
+.bi-calendar2-check::before { content: "\f1f8"; }
 .bi-check-circle-fill::before { content: "\f26a"; }
-.bi-envelope-fill::before { content: "\f32c"; }
+.bi-envelope::before { content: "\f32f"; }
 .bi-exclamation-octagon-fill::before { content: "\f336"; }
 .bi-exclamation-triangle-fill::before { content: "\f33a"; }
 .bi-facebook::before { content: "\f344"; }
+.bi-gear::before { content: "\f3e5"; }
 .bi-info-circle-fill::before { content: "\f430"; }
 .bi-instagram::before { content: "\f437"; }
-.bi-linkedin::before { content: "\f472"; }
-.bi-person-fill::before { content: "\f4da"; }
-.bi-twitter::before { content: "\f5ef"; }
-.bi-person-video3::before { content: "\f679"; }
-.bi-calendar2-check::before { content: "\f1f8"; }
 .bi-journal-text::before { content: "\f444"; }
+.bi-linkedin::before { content: "\f472"; }
+.bi-person::before { content: "\f4e1"; }
+.bi-person-badge::before { content: "\f4d3"; }
+.bi-person-video3::before { content: "\f679"; }
 .bi-translate::before { content: "\f658"; }
-.bi-clock::before { content: "\f293"; }
-.bi-laptop::before { content: "\f456"; }
-.bi-chat-dots::before { content: "\f24a"; }
+.bi-twitter::before { content: "\f5ef"; }
 
 /*-----------------------------------*\
   #TOKENS
@@ -193,6 +196,8 @@
   --lc-space-6: 2rem;
   --lc-space-7: 3rem;
   --lc-space-8: 4.5rem;
+  /* The one gap between two sections of a page, and before the footer. */
+  --lc-gap-section: clamp(2.5rem, 1.75rem + 2.5vw, 4.5rem);
 
   /* Radii: controls are tighter than containers. */
   --lc-radius-sm: 6px;
@@ -312,7 +317,9 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 0;
   text-wrap: balance;
   overflow-wrap: break-word;
+  /* Only a word as long as "Średniozaawansowanych" may be split. */
   hyphens: auto;
+  hyphenate-limit-chars: 16 6 5;
 }
 
 h1 { font-size: var(--lc-fs-2xl); margin-bottom: var(--lc-space-4); letter-spacing: -0.02em; }
@@ -420,12 +427,10 @@ summary:focus-visible,
   .lc-shell { padding-inline: var(--lc-space-6); }
 }
 
-main > .lc-shell { padding-bottom: var(--lc-space-7); }
-
-.lc-section { padding-block: var(--lc-space-8) 0; }
+.lc-section { padding-block: var(--lc-gap-section) 0; }
 
 .lc-section-head {
-  margin-bottom: var(--lc-space-6);
+  margin-bottom: var(--lc-space-5);
   max-width: 62ch;
 }
 
@@ -438,22 +443,22 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
 .lc-section-head h1 + p,
 .lc-section-head h2 + p { margin-top: calc(-1 * var(--lc-space-2)); }
 
-/* Small kicker above a page title. Sentence case, in pen blue. */
-.lc-eyebrow,
-.lc-section-head .lc-eyebrow {
-  display: inline-block;
-  font-family: var(--lc-font-body);
-  font-size: var(--lc-fs-sm);
-  font-weight: var(--lc-fw-medium);
-  color: var(--lc-pen);
-  margin-bottom: var(--lc-space-2);
+/* Cards inside keep one gap, whatever their number. */
+.lc-stack { display: grid; gap: var(--lc-space-5); align-content: start; }
+
+.lc-prose.lc-stack { gap: var(--lc-space-6); }
+
+/* A short heading or a list of contents beside a long column. */
+.lc-split { display: grid; gap: 0 var(--lc-space-7); }
+
+/* Two form cards side by side, one under the other on a phone. */
+.lc-columns { display: grid; gap: var(--lc-space-5); align-items: start; }
+
+@media (min-width: 900px) {
+  .lc-split { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .lc-split--toc { grid-template-columns: 19rem minmax(0, 1fr); }
+  .lc-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.lc-stack > * + * { margin-top: var(--lc-space-5); }
-
-/* Narrow form columns (settings, single-record edit). */
-.lc-narrow { max-width: 40rem; }
-.lc-narrow-sm { max-width: 34rem; }
 
 /*-----------------------------------*\
   #HEADER
@@ -465,9 +470,7 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   --bs-navbar-hover-color: var(--lc-ink);
   --bs-navbar-active-color: var(--lc-ink);
   --bs-navbar-toggler-border-color: var(--lc-border-strong);
-  background-color: color-mix(in srgb, var(--lc-paper) 92%, transparent);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px);
-  backdrop-filter: saturate(1.4) blur(10px);
+  background-color: var(--lc-paper);
   border-bottom: 1px solid var(--lc-border);
   min-height: var(--lc-header-h);
 }
@@ -495,6 +498,8 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   font-size: var(--lc-fs-md);
   font-weight: var(--lc-fw-bold);
   letter-spacing: -0.015em;
+  line-height: 1.05;
+  white-space: normal;
   text-decoration: none;
 }
 
@@ -520,6 +525,7 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
 .lc-header .nav-link {
   display: inline-flex;
   align-items: center;
+  border: 0;
   min-height: var(--lc-control-h);
   padding: var(--lc-space-2) 0.625rem !important;
   color: var(--lc-text);
@@ -590,6 +596,10 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   white-space: normal;
 }
 
+.dropdown-item .bi { margin-right: var(--lc-space-3); font-size: 1.125rem; color: var(--lc-muted); }
+
+.dropdown-divider { margin: var(--lc-space-2) 0; border-color: var(--lc-border); }
+
 .dropdown-item:hover,
 .dropdown-item:focus {
   background-color: var(--lc-surface-2);
@@ -631,36 +641,82 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   .lc-header .navbar-toggler-icon { filter: invert(1) brightness(1.4); }
 }
 
+/* Account control: a sign-in link for a guest, the avatar with the name and
+   the menu for a signed-in person. Both keep one height and one shape. */
 .lc-user-menu {
   display: inline-flex;
   align-items: center;
   gap: var(--lc-space-2);
   min-height: var(--lc-control-h);
-  padding: var(--lc-space-1) var(--lc-space-3) var(--lc-space-1) var(--lc-space-1);
+  padding: var(--lc-space-1) var(--lc-space-3) var(--lc-space-1) 0.3125rem;
   color: var(--lc-ink);
   font-size: var(--lc-fs-sm);
   font-weight: var(--lc-fw-medium);
   text-decoration: none;
   white-space: nowrap;
-  border: 1px solid var(--lc-border);
+  border: 1px solid var(--lc-border-strong);
   border-radius: var(--lc-radius-pill);
   background: var(--lc-surface);
   transition: border-color var(--lc-transition), background-color var(--lc-transition);
 }
 
+.lc-user-menu--guest { padding-inline: var(--lc-space-4); font-weight: var(--lc-fw-semibold); }
+
+.lc-user-menu--guest .bi { font-size: 1.125rem; color: var(--lc-pen); }
+
+.lc-user-name { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; }
+
 .lc-user-menu:hover,
 .lc-user-menu:focus-visible,
 .lc-user-menu.show {
   color: var(--lc-ink);
-  border-color: var(--lc-border-strong);
+  border-color: var(--lc-pen);
   background: var(--lc-surface-2);
 }
 
-.lc-user-menu img {
-  width: 34px;
-  height: 34px;
+/* The avatar of a person: a picture or initials on the colour of the name
+   (App\Support\Avatar). White on every colour is 4.5:1 or more. */
+.lc-avatar {
+  --size: 2.125rem;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
   object-fit: cover;
   background: var(--lc-surface-2);
+  color: #fff;
+  font-family: var(--lc-font-body);
+  font-size: var(--lc-fs-sm);
+  font-weight: var(--lc-fw-semibold);
+  line-height: 1;
+}
+
+.lc-avatar--lg { --size: 5rem; font-size: 1.75rem; }
+
+/* A picture or an avatar with the words that belong to it. */
+.lc-who { display: flex; align-items: center; gap: var(--lc-space-3); min-width: 0; }
+
+.lc-who > :last-child { min-width: 0; overflow-wrap: break-word; }
+
+.lc-who-note {
+  display: block;
+  color: var(--lc-muted);
+  font-size: var(--lc-fs-sm);
+  font-weight: var(--lc-fw-normal);
+}
+
+p.lc-who { margin-bottom: var(--lc-space-5); }
+
+/* The picture of a course in a table: a small whole flag. */
+.lc-flag {
+  flex: none;
+  width: 4.5rem;
+  height: 3rem;
+  object-fit: cover;
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-sm);
 }
 
 /* Collapsed menu (below 1200px, where the admin links would not fit on one
@@ -688,19 +744,29 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
     background-position: 0.25rem center;
   }
 
-  /* Account menu stays on the brand row, before the menu button. */
-  #navbar-user { order: 1; margin-left: auto; }
+  /* The account control stays on the brand row, before the menu button. */
+  #navbar-user,
+  .lc-user-menu--guest { order: 1; margin-left: auto; }
   .lc-header .navbar-toggler { order: 2; }
 }
 
 @media (max-width: 575.98px) {
   .lc-header .lc-header-inner { gap: var(--lc-space-2); }
   .lc-header .navbar-brand { margin-right: 0; }
-  .lc-user-menu { padding-right: var(--lc-space-2); }
+  .lc-header .navbar-toggler { margin-left: 0; }
+  .lc-user-name { display: none; }
+  .lc-user-menu:not(.lc-user-menu--guest) { padding-right: var(--lc-space-2); }
 }
 
-@media (max-width: 389.98px) {
-  .lc-header .navbar-brand b { font-size: var(--lc-fs-base); }
+/* On the narrowest screens the name of the site takes two lines, so the
+   words of the account control stay. */
+@media (max-width: 419.98px) {
+  .lc-header .navbar-brand b { width: min-content; font-size: var(--lc-fs-base); }
+}
+
+@media (max-width: 359.98px) {
+  .lc-user-menu--guest { padding-inline: var(--lc-space-3); }
+  .lc-user-menu--guest .bi { display: none; }
   .lc-header .lc-logo-tile { width: 2rem; height: 2rem; font-size: 1rem; }
 }
 
@@ -792,7 +858,7 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   display: grid;
   gap: var(--lc-space-7);
   align-items: center;
-  padding-block: var(--lc-space-7) var(--lc-space-8);
+  padding-block: var(--lc-space-7);
   padding-left: var(--lc-space-5);
 }
 
@@ -811,7 +877,7 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   .lc-hero-inner {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     padding-left: var(--lc-space-7);
-    padding-block: var(--lc-space-8);
+    padding-block: var(--lc-gap-section);
   }
 }
 
@@ -823,8 +889,6 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   max-width: 14ch;
   margin-bottom: var(--lc-space-5);
 }
-
-.lc-hero .lc-eyebrow { margin-bottom: var(--lc-space-3); }
 
 .lc-hero-lead {
   color: var(--lc-text);
@@ -838,6 +902,13 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   flex-wrap: wrap;
   gap: var(--lc-space-3);
   margin-bottom: var(--lc-space-6);
+}
+
+@media (max-width: 479.98px) {
+  .lc-hero-actions .btn,
+  .lc-checkout .btn { flex: 1 1 auto; padding-inline: var(--lc-space-4); }
+
+  .lc-checkout .lc-row-actions { width: 100%; }
 }
 
 /* Course facts: a quiet row of margin notes, not a stat banner. */
@@ -863,6 +934,7 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   font-family: var(--lc-font-display);
   font-size: var(--lc-fs-lg);
   font-weight: var(--lc-fw-bold);
+  font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
@@ -1127,8 +1199,7 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
 }
 
 .lc-feature p {
-  color: var(--lc-muted);
-  font-size: var(--lc-fs-sm);
+  color: var(--lc-text);
   margin: 0;
 }
 
@@ -1139,8 +1210,7 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
 .lc-courses-intro { max-width: 60ch; }
 
 .lc-result-count {
-  color: var(--lc-muted);
-  font-size: var(--lc-fs-sm);
+  color: var(--lc-text);
   margin-bottom: var(--lc-space-4);
 }
 
@@ -1148,7 +1218,7 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
   gap: var(--lc-space-5);
-  margin: 0 0 var(--lc-space-6);
+  margin: 0 0 var(--lc-space-5);
   padding: 0;
   list-style: none;
 }
@@ -1178,9 +1248,25 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
 
 .product-grid .showcase:focus-within { border-color: var(--lc-pen); }
 
+/* The whole card is the link of the title. */
+.showcase-title a { color: inherit; text-decoration: none; }
+
+.showcase-title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+.showcase-title a:focus-visible { outline: 0; }
+
+.product-grid .showcase:has(a:focus-visible) { outline: 3px solid var(--lc-focus); outline-offset: 2px; }
+
+.showcase:hover .showcase-title a {
+  color: var(--lc-pen);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
 .product-grid .showcase-banner {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   background: var(--lc-surface-2);
   border-bottom: 1px solid var(--lc-border);
   overflow: hidden;
@@ -1193,37 +1279,14 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   object-fit: cover;
 }
 
-/* The markup carries a second, identical "hover" image from the old swap
-   effect. It adds nothing, so it stays hidden (and, being lazy, unloaded). */
-.product-grid .product-img.hover { display: none; }
+.showcase-head { padding: var(--lc-space-5) var(--lc-space-5) 0; }
 
-.product-grid .showcase-content {
+.showcase-body {
   display: flex;
   flex-direction: column;
-  gap: var(--lc-space-2);
   flex: 1;
-  padding: var(--lc-space-5);
-}
-
-/* Language chip. */
-.product-grid .showcase-category,
-.lc-chip {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--lc-space-1);
-  margin: 0;
-  padding: 0.15rem var(--lc-space-3);
-  background: var(--lc-pen-soft);
-  color: var(--lc-pen-soft-ink);
-  font-size: var(--lc-fs-sm);
-  font-weight: var(--lc-fw-medium);
-  border-radius: var(--lc-radius-pill);
-}
-
-.product-grid .showcase-content > a {
-  color: inherit;
-  text-decoration: none;
+  gap: var(--lc-space-3);
+  padding: var(--lc-space-3) var(--lc-space-5) var(--lc-space-5);
 }
 
 .product-grid .showcase-title {
@@ -1236,17 +1299,23 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   transition: color var(--lc-transition);
 }
 
-.product-grid .showcase-content > a:hover .showcase-title {
-  color: var(--lc-pen);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
+/* What the course is made of: language, then the number of lessons. */
+.lc-card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--lc-space-3);
+  margin: var(--lc-space-2) 0 0;
+  color: var(--lc-ink);
+  font-size: var(--lc-fs-sm);
+  font-weight: var(--lc-fw-medium);
 }
+
+.lc-card-facts span + span { padding-left: var(--lc-space-3); border-left: 1px solid var(--lc-border-strong); }
 
 .lc-card-excerpt {
   margin: 0;
-  color: var(--lc-muted);
-  font-size: var(--lc-fs-sm);
+  color: var(--lc-text);
+  font-size: 0.9375rem;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   line-clamp: 3;
@@ -1254,82 +1323,72 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   overflow: hidden;
 }
 
-.lc-card-meta {
+/* The last line sits at the bottom of every card, so a row of cards with
+   different text lengths still ends on one line. */
+.lc-card-foot {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--lc-space-3);
-  margin: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lc-space-1) var(--lc-space-4);
+  margin: auto 0 0;
+  max-width: none;
   color: var(--lc-muted);
   font-size: var(--lc-fs-sm);
 }
 
-.lc-card-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--lc-space-2);
-}
+.lc-card-more { color: var(--lc-pen); font-weight: var(--lc-fw-semibold); }
 
-/* The action row sits at the bottom of every card, so a row of cards with
-   different text lengths still ends on one line. Bootstrap's .card-body
-   grows by default; here it must not. */
-.product-grid .card-body {
-  flex: 0 0 auto;
-  display: flex;
-  margin-top: auto;
-  padding: var(--lc-space-4) 0 0;
-}
+.lc-card-more .bi { display: inline-block; transition: transform var(--lc-transition); }
 
-.product-grid .card-body .btn { width: 100%; }
+.showcase:hover .lc-card-more .bi { transform: translateX(3px); }
 
-/* Cards repeat their action; one solid button per card would make the grid
-   a wall of colour, so the card buttons are outlined. */
-.product-grid .card-body .custom-btn {
-  background-color: var(--lc-surface);
-  border-color: var(--lc-border-strong);
-  color: var(--lc-ink);
-  box-shadow: none;
-}
-
-.product-grid .card-body .custom-btn:hover,
-.product-grid .card-body .custom-btn:focus-visible,
-.product-grid .showcase:hover .card-body .custom-btn {
-  background-color: var(--lc-pen);
-  border-color: var(--lc-pen);
-  color: var(--lc-pen-ink);
-}
-
-/* Course index: horizontal list cards, image beside the text. */
+/* Course index: a small whole flag beside the title, so no flag is cut to an
+   unreadable strip. On a phone the text runs under both. */
 .lc-grid-list { grid-template-columns: 1fr; }
-
-@media (min-width: 992px) {
-  .lc-grid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 .lc-grid-list .showcase {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-}
-
-@media (min-width: 600px) {
-  .lc-grid-list .showcase { grid-template-columns: 11rem minmax(0, 1fr); }
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--lc-space-3) var(--lc-space-4);
+  padding: var(--lc-space-4);
 }
 
 .lc-grid-list .showcase-banner {
-  aspect-ratio: auto;
-  height: 100%;
-  min-height: 100%;
-  border-bottom: 0;
-  border-right: 1px solid var(--lc-border);
+  align-self: start;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-sm);
 }
 
-.lc-grid-list .product-img.default {
-  position: absolute;
-  inset: 0;
-}
+.lc-grid-list .showcase-head,
+.lc-grid-list .showcase-body { padding: 0; }
+
+.lc-grid-list .showcase-body { grid-column: 1 / -1; }
 
 @media (max-width: 599.98px) {
-  .lc-grid-list .showcase-content { padding: var(--lc-space-4); }
   .lc-grid-list .showcase-title { font-size: var(--lc-fs-md); }
+}
+
+@media (max-width: 359.98px) {
+  .lc-grid-list .showcase-title { font-size: var(--lc-fs-base); }
+}
+
+@media (min-width: 600px) {
+  .lc-grid-list .showcase {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: var(--lc-space-2) var(--lc-space-5);
+    padding: var(--lc-space-5);
+  }
+
+  .lc-grid-list .showcase-banner { grid-row: 1 / span 2; }
+
+  .lc-grid-list .showcase-body { grid-column: 2; }
+}
+
+@media (min-width: 992px) {
+  .lc-grid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Generic Bootstrap card, re-themed. */
@@ -1348,21 +1407,23 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   display: grid;
   gap: var(--lc-space-6);
   align-items: start;
-  padding-block: var(--lc-space-2) var(--lc-space-4);
 }
 
 @media (min-width: 900px) {
   .lc-course-layout {
     grid-template-columns: minmax(0, 1.65fr) minmax(18rem, 0.85fr);
-    gap: var(--lc-space-7);
+    grid-template-rows: auto 1fr;
+    gap: var(--lc-space-6) var(--lc-space-7);
   }
+
+  .lc-course-layout > .lc-sidebar { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 .lc-course-layout h1 { margin-bottom: var(--lc-space-5); }
 
 .lc-course-figure {
-  margin: 0 0 var(--lc-space-6);
-  aspect-ratio: 2 / 1;
+  margin: 0;
+  aspect-ratio: 11 / 5;
   border: 1px solid var(--lc-border);
   border-radius: var(--lc-radius-lg);
   background: var(--lc-surface-2);
@@ -1383,7 +1444,7 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
 
 .lc-prose h2 {
   font-size: var(--lc-fs-xl);
-  margin-top: var(--lc-space-7);
+  margin-top: var(--lc-space-6);
 }
 
 .lc-prose h2:first-child { margin-top: 0; }
@@ -1453,8 +1514,7 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
 
 .lc-lesson-list p {
   margin: var(--lc-space-1) 0 0;
-  color: var(--lc-muted);
-  font-size: var(--lc-fs-sm);
+  color: var(--lc-text);
 }
 
 .lc-sidecard {
@@ -1468,8 +1528,6 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
 @media (min-width: 900px) {
   .lc-sidebar { position: sticky; top: calc(var(--lc-header-h) + var(--lc-space-5)); }
 }
-
-.lc-sidecard + .lc-sidecard { margin-top: var(--lc-space-4) !important; box-shadow: var(--lc-shadow-sm); }
 
 .lc-sidecard h2 {
   font-size: var(--lc-fs-lg);
@@ -1507,23 +1565,13 @@ main > .lc-shell { padding-bottom: var(--lc-space-7); }
   font-size: var(--lc-fs-sm);
   font-weight: var(--lc-fw-medium);
   text-align: right;
+  overflow-wrap: anywhere;
 }
 
-.lc-teacher {
-  display: flex;
-  gap: var(--lc-space-3);
-  align-items: flex-start;
-}
+/* On the page itself the values follow their labels, without a card. */
+.lc-facts--open { margin: 0; max-width: 34rem; }
 
-.lc-teacher-name {
-  margin: 0 0 var(--lc-space-1);
-  color: var(--lc-ink);
-  font-weight: var(--lc-fw-semibold);
-}
-
-.lc-teacher .lc-meta-list { gap: var(--lc-space-2); line-height: 1.9; }
-
-.lc-teacher a { word-break: break-word; }
+.lc-facts--open > div:first-child { padding-top: var(--lc-space-2); }
 
 /*-----------------------------------*\
   #FORMS
@@ -1780,12 +1828,29 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-size: var(--lc-fs-sm);
 }
 
-/* Cart: the date field and its button form one aligned row. */
-.update-date-form .lc-field { margin-bottom: var(--lc-space-2); }
+/* Cart: the column heading names the date on a wide screen, the label on a
+   narrow one; a screen reader always gets the label. */
+.lc-cart .date-input { max-width: 13rem; }
 
-.update-date-form .lc-field label { font-size: var(--lc-fs-sm); }
+@media (min-width: 1000px) {
+  .lc-cart .lc-stack-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
 
-.update-date-form .date-input { min-width: 11rem; }
+/* As a block: the course on top, the date and the button on one line. */
+@media (max-width: 999.98px) {
+  .lc-table-stack .table.lc-cart tbody tr { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+
+  .lc-table-stack .table.lc-cart .lc-row-actions-cell { grid-column: 2; }
+
+  .lc-cart .btn-sm { min-height: var(--lc-control-h); }
+}
 
 .lc-checkout {
   display: flex;
@@ -1799,7 +1864,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-radius: var(--lc-radius-lg);
 }
 
-.lc-checkout .lc-hint { margin: 0; max-width: 52ch; font-size: var(--lc-fs-base); color: var(--lc-text); }
+.lc-checkout p { margin: 0; max-width: 46ch; }
 
 /*-----------------------------------*\
   #ALERTS
@@ -1889,7 +1954,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin: 0;
   border-collapse: collapse;
   color: var(--lc-text);
-  font-size: var(--lc-fs-sm);
+  font-size: 0.9375rem;
 }
 
 .table > :not(caption) > * > * {
@@ -1905,10 +1970,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: var(--lc-muted);
   font-size: var(--lc-fs-sm);
   border-bottom: 1px solid var(--lc-border);
-}
-
-@media (max-width: 767.98px) {
-  .table caption { max-width: calc(100vw - 2 * var(--lc-space-4)); }
 }
 
 .table thead th {
@@ -1947,16 +2008,64 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: var(--lc-ink);
 }
 
-.table img { border-radius: var(--lc-radius-sm); }
+/* Below 1000px a row becomes a block: the title first, then every value
+   with its own label (data-label), the actions last. */
+@media (max-width: 999.98px) {
+  .lc-table-stack { border: 0; background: transparent; overflow: visible; }
 
-/* Wide tables keep readable columns and scroll inside their region instead
-   of squeezing every cell to a few characters on a phone. */
-.table-responsive > .table { min-width: 44rem; }
+  .lc-table-stack .table,
+  .lc-table-stack .table tbody { display: block; }
+
+  .lc-table-stack .table caption { display: block; border: 0; padding: 0 0 var(--lc-space-3); }
+
+  .lc-table-stack .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .lc-table-stack .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: var(--lc-space-3) var(--lc-space-4);
+    padding: var(--lc-space-4);
+    background: var(--lc-surface);
+    border: 1px solid var(--lc-border);
+    border-radius: var(--lc-radius-lg);
+  }
+
+  .lc-table-stack .table tbody tr + tr { margin-top: var(--lc-space-4); }
+
+  .lc-table-stack .table tbody tr[hidden] { display: none; }
+
+  .lc-table-stack .table > tbody > tr > * { display: block; padding: 0; border: 0; overflow-wrap: anywhere; }
+
+  .lc-table-stack .table .lc-row-title,
+  .lc-table-stack .table .lc-row-wide,
+  .lc-table-stack .table .lc-row-actions-cell,
+  .lc-table-stack .table td[colspan] { grid-column: 1 / -1; }
+
+  .lc-table-stack .table .lc-row-title { font-size: var(--lc-fs-base); }
+
+  .lc-table-stack .table [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: var(--lc-space-1);
+    color: var(--lc-muted);
+    font-size: var(--lc-fs-sm);
+  }
+}
 
 /* Edit rows that open under a record. */
 .table tr[id^="edit-panel"] > td {
   background: var(--lc-paper) !important;
   padding: var(--lc-space-5);
+}
+
+@media (max-width: 999.98px) {
+  .table tr[id^="edit-panel"] > td { background: transparent !important; }
 }
 
 .table tr[id^="edit-panel"] legend { font-size: var(--lc-fs-md); }
@@ -2032,12 +2141,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-family: var(--lc-font-display);
   font-size: var(--lc-fs-2xl);
   font-weight: var(--lc-fw-bold);
+  font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
 .lc-admin-stat .lc-hint { margin: 0; }
 
 .lc-admin-block { margin-top: var(--lc-space-7); }
+
+.lc-admin-block > p:last-child { margin: 0; }
 
 .lc-admin-links {
   display: grid;
@@ -2138,7 +2250,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .lc-faq {
   display: grid;
-  max-width: 72ch;
   border-top: 1px solid var(--lc-border);
 }
 
@@ -2193,8 +2304,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 70vh;
-  padding-block: var(--lc-space-7);
+  padding-block: var(--lc-gap-section) 0;
   isolation: isolate;
 }
 
@@ -2287,16 +2397,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .lc-profile-head h2 { font-size: var(--lc-fs-xl); margin-bottom: var(--lc-space-2); }
 
-.lc-avatar {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--lc-surface-2);
-  border: 3px solid var(--lc-surface);
-  box-shadow: 0 0 0 2px var(--lc-pen);
-}
-
 .lc-profile-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2310,21 +2410,25 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--lc-muted);
-  font-size: var(--lc-fs-sm);
+  color: var(--lc-text);
+  overflow-wrap: anywhere;
 }
 
 .lc-meta-list strong { font-weight: var(--lc-fw-medium); }
 
-/* Regulamin table of contents. */
-.lc-toc ol {
-  display: block;
-  columns: 2 18rem;
-  column-gap: var(--lc-space-6);
-  font-size: var(--lc-fs-base);
-}
+/* The terms: contents beside the text on a wide screen, above it on a phone. */
+.lc-toc { margin-bottom: var(--lc-space-6); }
 
-.lc-toc li { break-inside: avoid; }
+.lc-toc h2 { font-size: var(--lc-fs-md); margin-bottom: var(--lc-space-2); }
+
+@media (min-width: 900px) {
+  .lc-toc {
+    position: sticky;
+    top: calc(var(--lc-header-h) + var(--lc-space-5));
+    align-self: start;
+    margin: 0;
+  }
+}
 
 .lc-toc a {
   display: inline-flex;
@@ -2339,8 +2443,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .lc-error {
   display: grid;
   place-items: center;
-  min-height: 60vh;
-  padding-block: var(--lc-space-8);
+  padding-block: var(--lc-gap-section) 0;
   text-align: center;
 }
 
@@ -2406,8 +2509,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 \*-----------------------------------*/
 
 footer.lc-footer {
-  margin-top: var(--lc-space-8);
-  padding-block: var(--lc-space-7) var(--lc-space-5);
+  margin-top: var(--lc-gap-section);
+  padding-block: var(--lc-space-6) var(--lc-space-5);
   background-color: var(--lc-footer-bg);
   border-top: 1px solid var(--lc-border);
   color: var(--lc-text);
@@ -2415,15 +2518,12 @@ footer.lc-footer {
 }
 
 .lc-footer-grid {
-  display: grid;
-  gap: var(--lc-space-6);
-  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lc-space-5) var(--lc-space-8);
 }
 
-@media (min-width: 900px) {
-  .lc-footer-grid { grid-template-columns: 1.6fr 1fr 1fr; }
-}
+.lc-footer-grid > div:first-child { flex: 1 1 18rem; }
 
 .lc-footer h2 {
   margin-bottom: var(--lc-space-3);
@@ -2439,7 +2539,7 @@ footer.lc-footer {
   font-size: var(--lc-fs-md);
 }
 
-.lc-footer-grid p { max-width: 40ch; color: var(--lc-muted); }
+.lc-footer-grid p { max-width: 46ch; margin: 0; color: var(--lc-text); }
 
 .lc-footer a {
   color: var(--lc-text);
@@ -2498,8 +2598,8 @@ footer.lc-footer {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--lc-space-3);
-  margin-top: var(--lc-space-6);
+  gap: var(--lc-space-2) var(--lc-space-3);
+  margin-top: var(--lc-space-5);
   padding-top: var(--lc-space-4);
   border-top: 1px solid var(--lc-border);
   color: var(--lc-muted);

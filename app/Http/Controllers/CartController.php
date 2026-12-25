@@ -10,11 +10,25 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 
+/**
+ * The cart lives in the session as course id => chosen date. The courses are
+ * read from the database each time, so a changed name or a removed course
+ * shows at once.
+ */
 class CartController extends Controller
 {
     public function showCart()
     {
-        $cartItems = Session::get('cart', []);
+        $cart = Session::get('cart', []);
+        $courses = Course::with('teacher')->findMany(array_keys($cart))->keyBy('id');
+        $cart = array_intersect_key($cart, $courses->all());
+        Session::put('cart', $cart);
+
+        $cartItems = [];
+        foreach ($cart as $courseId => $item) {
+            $cartItems[$courseId] = ['course' => $courses[$courseId], 'selected_date' => $item['selected_date'] ?? null];
+        }
+
         return view('user.cart', compact('cartItems'));
     }
 
@@ -30,10 +44,7 @@ class CartController extends Controller
             $selectedDate = $this->validatedDate($request->input('selected_date'), $courseId);
         }
 
-        $cart[$courseId] = [
-            'course' => $course,
-            'selected_date' => $selectedDate,
-        ];
+        $cart[$course->id] = ['selected_date' => $selectedDate];
 
         Session::put('cart', $cart);
 
@@ -50,6 +61,9 @@ class CartController extends Controller
 
         $cart[$courseId]['selected_date'] = $this->validatedDate($request->input('selected_date'), $courseId);
         Session::put('cart', $cart);
+        if ($request->expectsJson()) {
+            return response()->noContent();
+        }
 
         return redirect()->route('user.cart')->with('success', 'Data kursu została zaktualizowana.');
     }
@@ -75,8 +89,13 @@ class CartController extends Controller
             return redirect()->route('user.cart')->with('error', 'Koszyk jest pusty.');
         }
 
+        // The dates come with the form; the ones already saved in the cart fill the gaps.
+        foreach ($cartItems as $courseId => $item) {
+            $cartItems[$courseId]['selected_date'] = $request->input('dates.' . $courseId, $item['selected_date'] ?? null);
+        }
+
         // Every course needs a start date inside the booking window before any
-        // enrolment is saved: the disabled button in the cart is only a hint.
+        // enrolment is saved: the limits of the date field are only a hint.
         $dates = [];
         $rules = [];
         $messages = [];
@@ -107,7 +126,7 @@ class CartController extends Controller
 
         Session::forget('cart');
 
-        return redirect()->route('user.profile')->with('success', 'Zostałeś zapisany na kurs.');
+        return redirect()->route('user.profile')->with('success', 'Zapis przyjęty. Kursy są na liście poniżej.');
     }
 
     /**

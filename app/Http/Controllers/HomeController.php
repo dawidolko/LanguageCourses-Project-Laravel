@@ -3,30 +3,20 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
-use App\Models\Movie;
-
+use App\Models\Lesson;
 
 class HomeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-
-
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-
     public function index()
     {
-        $courses = Course::inRandomOrder()
-                          ->limit(6)
-                          ->get();
-        return view('home', compact('courses'));
+        $courses = Course::with('teacher')->withCount('lessons')->inRandomOrder()->limit(6)->get();
+        $stats = [
+            'courses' => Course::count(),
+            'lessons' => Lesson::count(),
+            'teachers' => Course::distinct()->count('teacher_id'),
+        ];
+
+        return view('home', compact('courses', 'stats'));
     }
 
     public function regulamin()

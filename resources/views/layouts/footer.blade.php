@@ -1,17 +1,15 @@
 {{--
     Site footer (contentinfo landmark).
 
-    $fixedBottom is still accepted for backwards compatibility with the existing
-    includes, but the layout no longer needs position:fixed: the body is a flex
-    column and the footer is pushed down by the main region, which keeps it at
-    the bottom on short pages without overlapping content on long ones.
+    The body is a flex column and the main region takes the free height, so the
+    footer sits at the bottom of a short page without covering a long one.
 --}}
 <footer class="lc-footer" role="contentinfo">
     <div class="lc-shell">
         <div class="lc-footer-grid">
             <div>
                 <h2>languageCourses</h2>
-                <p>Szkoła językowa online. Uczymy w małych grupach, z lektorami, którzy prowadzą zajęcia na co dzień.</p>
+                <p>Kursy językowe online. Plan lekcji i lektora poznajesz przed zapisem, a datę rozpoczęcia wybierasz sam.</p>
             </div>
 
             <div>
@@ -23,28 +21,27 @@
                 </ul>
             </div>
 
-            <div>
-                @unless (config('demo.enabled'))
-                <h2>Kontakt</h2>
-                <ul>
-                    <li>
-                        <a href="mailto:languageCourses@contact.com">
-                            <i class="bi bi-envelope-fill" aria-hidden="true"></i>
-                            languageCourses@contact.com
-                        </a>
-                    </li>
-                </ul>
-                @endunless
+            @unless (config('demo.enabled'))
+                <div>
+                    <h2>Kontakt</h2>
+                    <ul>
+                        <li>
+                            <a href="mailto:languageCourses@contact.com">
+                                <i class="bi bi-envelope" aria-hidden="true"></i>
+                                languageCourses@contact.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            @endunless
 
-                @php
-                    // Only profiles with an address set in the environment
-                    // (config/social.php); no placeholder links.
-                    $socialLinks = array_filter(config('social.links', []), fn ($link) => filled($link['url'] ?? null));
-                @endphp
-                @if (count($socialLinks) > 0)
-                    <h2 class="mt-4">Social media</h2>
-                    {{-- Icon-only links: the icon is decorative, the accessible name
-                         comes from the visually hidden text. --}}
+            @php
+                /* Only profiles with an address set in the environment (config/social.php); no placeholder links. */
+                $socialLinks = array_filter(config('social.links', []), fn ($link) => filled($link['url'] ?? null));
+            @endphp
+            @if (count($socialLinks) > 0)
+                <div>
+                    <h2>Social media</h2>
                     <div class="lc-social">
                         @foreach ($socialLinks as $link)
                             <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer">
@@ -53,8 +50,8 @@
                             </a>
                         @endforeach
                     </div>
-                @endif
-            </div>
+                </div>
+            @endif
         </div>
 
         <div class="lc-footer-bottom">

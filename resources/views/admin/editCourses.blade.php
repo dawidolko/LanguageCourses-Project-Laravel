@@ -16,15 +16,11 @@
             ['label' => 'Kursy'],
         ]])
 
-        <h1>Wszystkie kursy</h1>
+        <h1>Oferta kursów</h1>
 
         @include('layouts.session-error')
         @include('layouts.validation-error')
 
-        {{-- ADD PANELS ------------------------------------------------------
-             Each panel had duplicated element ids in the previous version
-             (three separate "name" / "description" inputs on one page), which
-             broke every <label for>. Ids are now namespaced per panel. --}}
         <div class="lc-admin-toolbar">
             <button type="button" class="btn custom-btn" aria-expanded="false"
                     aria-controls="add-panel-course" onclick="toggleAddPanel('course', this)">
@@ -73,8 +69,8 @@
                     <div class="lc-field">
                         <label for="course-image">Zdjęcie</label>
                         <input type="file" class="form-control" id="course-image" name="image"
-                               accept="image/*" required aria-describedby="course-image-hint">
-                        <span class="lc-hint" id="course-image-hint">Obraz reprezentujący kurs na liście.</span>
+                               accept="image/jpeg,image/png,image/webp" required aria-describedby="course-image-hint">
+                        <span class="lc-hint" id="course-image-hint">JPG, PNG albo WEBP, do 2 MB. Pokazuje się na liście kursów.</span>
                     </div>
 
                     <button type="submit" class="btn custom-btn">Dodaj kurs</button>
@@ -148,14 +144,12 @@
                 <p>Nie dodano jeszcze żadnego kursu. Użyj przycisku „Dodaj kurs” powyżej.</p>
             </div>
         @else
-            <div class="table-responsive" tabindex="0" role="region" aria-label="Tabela, przewiń w poziomie, aby zobaczyć wszystkie kolumny">
-                <table class="table table-striped">
+            <div class="table-responsive lc-table-stack">
+                <table class="table">
                     <caption>Wszystkie kursy w systemie. Użyj przycisku „Edytuj”, aby rozwinąć formularz.</caption>
                     <thead>
                         <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Zdjęcie</th>
-                            <th scope="col">Nazwa kursu</th>
+                            <th scope="col">Kurs</th>
                             <th scope="col">Opis</th>
                             <th scope="col">Język</th>
                             <th scope="col">Nauczyciel</th>
@@ -165,17 +159,16 @@
                     <tbody>
                         @foreach ($courses as $course)
                             <tr>
-                                <th scope="row">{{ $course->id }}</th>
-                                <td>
-                                    <img src="{{ asset('storage/img/' . $course->path) }}"
-                                         alt="" width="80" height="60" loading="lazy"
-                                         style="object-fit: cover;">
-                                </td>
-                                <td>{{ $course->name }}</td>
-                                <td>{{ Str::limit($course->description, 120) }}</td>
-                                <td>{{ $course->language }}</td>
-                                <td>{{ $course->teacher->name ?? 'Brak danych' }}</td>
-                                <td>
+                                <th scope="row" class="lc-row-title">
+                                    <span class="lc-who">
+                                        <img class="lc-flag" src="{{ asset('storage/img/' . $course->path) }}" alt="" width="96" height="64" loading="lazy">
+                                        <span>{{ $course->name }}</span>
+                                    </span>
+                                </th>
+                                <td data-label="Opis" class="lc-row-wide">{{ Str::limit($course->description, 120) }}</td>
+                                <td data-label="Język">{{ $course->language }}</td>
+                                <td data-label="Nauczyciel">{{ $course->teacher->name ?? 'Brak danych' }}</td>
+                                <td class="lc-row-actions-cell">
                                     <div class="lc-row-actions">
                                         <button type="button" class="btn btn-info btn-sm"
                                                 aria-expanded="false"
@@ -200,7 +193,7 @@
                             </tr>
 
                             <tr id="edit-panel-{{ $course->id }}" hidden>
-                                <td colspan="7">
+                                <td colspan="5">
                                     <form id="edit-form-{{ $course->id }}" method="POST"
                                           action="{{ route('admin.updateCourse', ['id' => $course->id]) }}"
                                           enctype="multipart/form-data">
@@ -246,12 +239,12 @@
 
                                             <div class="lc-field">
                                                 <label for="edit-image-{{ $course->id }}">Zdjęcie</label>
-                                                <input type="file" accept="image/*"
+                                                <input type="file" accept="image/jpeg,image/png,image/webp"
                                                        class="form-control @error('image') is-invalid @enderror"
                                                        id="edit-image-{{ $course->id }}" name="image"
                                                        aria-describedby="edit-image-hint-{{ $course->id }}">
                                                 <span class="lc-hint" id="edit-image-hint-{{ $course->id }}">
-                                                    Zostaw puste, aby zachować obecne zdjęcie.
+                                                    Zostaw puste, aby zachować obecne zdjęcie. JPG, PNG albo WEBP, do 2 MB.
                                                 </span>
                                                 @error('image')
                                                     <span class="invalid-feedback">{{ $message }}</span>
@@ -281,7 +274,7 @@
     </div>
 </main>
 
-@include('layouts.footer', ['fixedBottom' => false])
+@include('layouts.footer')
 
 <script>
     // Generic disclosure toggle: flips [hidden], keeps aria-expanded in sync on

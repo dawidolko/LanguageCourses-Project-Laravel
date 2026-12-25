@@ -25,15 +25,15 @@
                 <a href="{{ route('admin.courses') }}" class="btn custom-btn">Przejdź do kursów</a>
             </div>
         @else
-            <div class="table-responsive" tabindex="0" role="region" aria-label="Tabela, przewiń w poziomie, aby zobaczyć wszystkie kolumny">
+            <div class="table-responsive lc-table-stack">
                 <table class="table">
-                    <caption>Wszystkie zapisy na kursy wraz z datą zajęć i statusem.</caption>
+                    <caption>Wszystkie zapisy na kursy wraz z datą rozpoczęcia i statusem.</caption>
                     <thead>
                         <tr>
-                            <th scope="col">ID</th>
+                            <th scope="col">Zapis</th>
                             <th scope="col">Użytkownik</th>
                             <th scope="col">Kurs</th>
-                            <th scope="col">Data lekcji</th>
+                            <th scope="col">Data rozpoczęcia</th>
                             <th scope="col">Status</th>
                             <th scope="col">Akcje</th>
                         </tr>
@@ -47,10 +47,10 @@
                                     : null;
                             @endphp
                             <tr>
-                                <th scope="row">{{ $enrollment->id }}</th>
-                                <td>{{ $enrollment->user->name ?? 'Brak danych' }}</td>
-                                <td>{{ $course->name ?? 'Kurs niedostępny' }}</td>
-                                <td>
+                                <th scope="row" class="lc-row-title">#{{ $enrollment->id }}</th>
+                                <td data-label="Użytkownik"><span class="lc-who"><x-avatar :user="$enrollment->user" /><span>{{ $enrollment->user->name ?? 'Konto usunięte' }}</span></span></td>
+                                <td data-label="Kurs">{{ $course->name ?? 'Kurs niedostępny' }}</td>
+                                <td data-label="Data rozpoczęcia">
                                     @if ($lessonDate)
                                         <time datetime="{{ $lessonDate->toDateString() }}">
                                             {{ $lessonDate->format('d.m.Y') }}
@@ -59,8 +59,8 @@
                                         Brak terminu
                                     @endif
                                 </td>
-                                <td><span class="lc-status">{{ __('status_'.$enrollment->status) }}</span></td>
-                                <td>
+                                <td data-label="Status"><span class="lc-status">{{ __('status_'.$enrollment->status) }}</span></td>
+                                <td class="lc-row-actions-cell">
                                     <div class="lc-row-actions">
                                         <a href="{{ route('admin.enrollments.edit', $enrollment->id) }}"
                                            class="btn btn-info btn-sm">
@@ -94,6 +94,6 @@
     </div>
 </main>
 
-@include('layouts.footer', ['fixedBottom' => false])
+@include('layouts.footer')
 </body>
 </html>

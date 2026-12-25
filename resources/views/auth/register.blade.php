@@ -2,7 +2,7 @@
 
 @include('layouts.head', [
     'pageTitle' => 'Rejestracja - languageCourses',
-    'metaDescription' => 'Załóż darmowe konto w languageCourses i zapisz się na kurs językowy prowadzony przez doświadczonego lektora.',
+    'metaDescription' => 'Załóż darmowe konto w languageCourses i zapisz się na kurs językowy z planem lekcji i lektorem znanym przed zapisem.',
     'robots' => 'noindex, nofollow',
 ])
 
@@ -83,7 +83,7 @@
     </div>
 </main>
 
-@include('layouts.footer', ['fixedBottom' => false])
+@include('layouts.footer')
 
 <script>
     // Confirm the two password fields match before the round trip. The message

@@ -95,10 +95,10 @@ LanguageCourses-Project-Laravel/
 │   │   │   ├── AdminController.php     # Courses, lessons, teachers, users, enrollments
 │   │   │   ├── AuthController.php      # Registration and sign-in
 │   │   │   └── SitemapController.php   # sitemap.xml and robots.txt
-│   │   └── Middleware/                 # IsAdmin, ShareDataToViews
+│   │   └── Middleware/                 # IsAdmin, DemoMode, SecurityHeaders
 │   ├── 📦 Models/                      # Eloquent ORM models
 │   ├── Policies/, Providers/           # Authorization and service providers
-│   └── 🔧 Support/                     # SEO helper
+│   └── 🔧 Support/                     # SEO, avatars, Polish plurals, SQLite search
 ├── 📁 database/
 │   ├── 🌱 seeders/                     # Database seeders
 │   ├── 🔄 migrations/                  # Database migrations
@@ -244,17 +244,19 @@ php artisan serve
 - Personal user dashboard with profile management
 - Profile with the enrolled courses, their dates and statuses
 - Change of name, password and avatar in the settings
+- One avatar everywhere: the person's picture, or initials on a colour that comes from the name
+- A new password signs the other browsers out; sign-out is a POST with a CSRF token
 
 ### **📚 Course Catalog**
 
 - Comprehensive listing of language courses
-- Detailed course descriptions with schedules and pricing
+- Course page with the description, the lesson plan and the teacher
 - Search by name and filtering by language, with pagination
 - `sitemap.xml` and `robots.txt` generated from the current catalogue
 
 ### **🛒 Cart and Checkout**
 
-- Several courses in one cart, kept in the session
+- Several courses in one cart, kept in the session; a chosen date is saved at once
 - Checkout in one database transaction: either every course is saved or none
 - Automated enrollment confirmation on the profile page
 - No online payment yet; Stripe and PayPal remain an idea for further development
@@ -271,14 +273,15 @@ php artisan serve
 - Complete course management (CRUD operations)
 - Management of users, and of lessons and teachers
 - Overview and correction of enrollments
-- Schedule and pricing management
-- Access guarded by the `IsAdmin` middleware
+- Course pictures and avatars in JPG, PNG or WEBP up to 2 MB, under random names
+- Access guarded by the `IsAdmin` middleware; administrators cannot delete or demote their own account
 
 ### **📱 Responsive Design**
 
 - Fully optimized for desktop, tablet, and mobile devices
 - Modern Bootstrap 5 UI components
 - Intuitive navigation and user experience
+- Tables turn into blocks on phones and tablets
 - Labels, hints and error summaries prepared for assistive technologies
 
 ## 🛠️ Technologies Used

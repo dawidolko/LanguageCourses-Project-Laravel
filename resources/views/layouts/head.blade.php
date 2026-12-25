@@ -16,7 +16,7 @@
     $siteName = 'languageCourses';
     $metaTitle = $pageTitle ?? $siteName;
     $metaDescription = $metaDescription
-        ?? 'languageCourses - szkoła językowa online. Kursy angielskiego, niemieckiego i innych języków prowadzone przez doświadczonych lektorów. Zapisz się online.';
+        ?? 'Kursy językowe online w languageCourses: plan lekcji i lektor znani przed zapisem, a datę rozpoczęcia wybierasz sam. Zapisz się online.';
     $metaImageUrl = isset($metaImage) ? url($metaImage) : asset('storage/img/logo.png');
     $canonicalUrl = $canonical ?? url()->current();
     $metaRobots = config('demo.enabled') && ! config('demo.index') ? 'noindex, nofollow' : ($robots ?? 'index, follow');

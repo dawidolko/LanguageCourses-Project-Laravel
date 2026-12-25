@@ -2,18 +2,14 @@
 
 namespace App\Providers;
 
-use App\Http\View\Composers\CategoryComposer;
-use App\Models\Category;
 use App\Models\Course;
 use App\Models\User;
 use App\Support\SqliteConnector;
 use Illuminate\Cache\RateLimiting\Limit;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View as ViewFacade;
 
@@ -47,14 +43,8 @@ class AppServiceProvider extends ServiceProvider
                 URL::forceScheme('https');
             }
         }
-        $this->app->afterResolving(EncryptCookies::class, function ($middleware) {
-            $middleware->disableFor('laravel_session');
-            $middleware->disableFor('XSRF-TOKEN');
-        });
 
-        Gate::define('is-admin', function ($user) {
-            return $user->role_id == 1;
-        });
+        Gate::define('is-admin', fn (User $user) => $user->isAdmin());
 
         /* Five tries a minute for one account and twenty for one address; the form says so instead of a bare 429 page. */
         RateLimiter::for('login', function (Request $request) {
@@ -67,15 +57,11 @@ class AppServiceProvider extends ServiceProvider
         });
 
         /*
-         * The navigation list goes under its own name, `navCourses`.
-         *
-         * This composer used to inject `$courses` into EVERY view, AFTER the
-         * controller, replacing the paginator from `CoursesController@index` with a
-         * plain collection. The view then called `->total()`, which a collection does
-         * not have, and `/courses` ended in a 500 error.
+         * The course list of the header. It has its own name, because a shared
+         * `$courses` used to replace the paginator of the course page.
          */
-        ViewFacade::composer('*', function ($view) {
-            $view->with('navCourses', Course::query()->orderBy('name')->get());
+        ViewFacade::composer('layouts.navbar', function ($view) {
+            $view->with('navCourses', Course::query()->orderBy('name')->get(['id', 'name']));
         });
     }
 }

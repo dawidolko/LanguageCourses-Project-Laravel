@@ -22,7 +22,28 @@
         @include('layouts.session-error')
         @include('layouts.validation-error')
 
-        <div class="lc-form-card lc-narrow-sm">
+        @php $course = $enrollment->lessons->first()?->course; @endphp
+        <div class="lc-columns">
+        <section class="lc-form-card" aria-labelledby="enrollment-facts">
+            <h2 id="enrollment-facts">Kto i na co</h2>
+            <p class="lc-who">
+                <x-avatar :user="$enrollment->user" />
+                <span>{{ $enrollment->user->name ?? 'Konto usunięte' }}</span>
+            </p>
+            <dl class="lc-facts">
+                <div>
+                    <dt>Kurs</dt>
+                    <dd>{{ $course->name ?? 'Kurs niedostępny' }}</dd>
+                </div>
+                <div>
+                    <dt>Data rozpoczęcia</dt>
+                    <dd>{{ $enrollment->lesson_date ? \Carbon\Carbon::parse($enrollment->lesson_date)->format('d.m.Y') : 'Brak terminu' }}</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="lc-form-card" aria-labelledby="enrollment-status">
+            <h2 id="enrollment-status">Status</h2>
             <form action="{{ route('admin.enrollments.update', $enrollment->id) }}" method="POST">
                 @csrf
                 @method('PUT')
@@ -49,10 +70,11 @@
                     <a href="{{ route('admin.enrollment') }}" class="btn lc-btn-secondary">Anuluj</a>
                 </div>
             </form>
+        </section>
         </div>
     </div>
 </main>
 
-@include('layouts.footer', ['fixedBottom' => false])
+@include('layouts.footer')
 </body>
 </html>

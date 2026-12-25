@@ -16,7 +16,7 @@
             ['label' => 'Użytkownicy'],
         ]])
 
-        <h1>Wszyscy klienci</h1>
+        <h1>Użytkownicy</h1>
 
         @include('layouts.session-error')
         @include('layouts.validation-error')
@@ -24,19 +24,17 @@
         @if ($users->isEmpty())
             <div class="lc-empty">
                 <h2>Brak użytkowników</h2>
-                <p>W systemie nie ma jeszcze żadnych kont klientów.</p>
+                <p>W systemie nie ma jeszcze żadnych kont.</p>
             </div>
         @else
-            <div class="table-responsive" tabindex="0" role="region" aria-label="Tabela, przewiń w poziomie, aby zobaczyć wszystkie kolumny">
-                <table class="table table-striped table-hover">
+            <div class="table-responsive lc-table-stack">
+                <table class="table">
                     <caption>Konta użytkowników. Użyj przycisku „Edytuj”, aby rozwinąć formularz zmiany danych.</caption>
                     <thead>
                         <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Awatar</th>
-                            <th scope="col">Imię i nazwisko</th>
-                            <th scope="col">Email</th>
-                            <th scope="col">Data założenia konta</th>
+                            <th scope="col">Użytkownik</th>
+                            <th scope="col">E-mail</th>
+                            <th scope="col">Konto od</th>
                             <th scope="col">Akcje</th>
                         </tr>
                     </thead>
@@ -44,19 +42,22 @@
                         @foreach ($users as $user)
                             @php $created = \Carbon\Carbon::parse($user->created_at); @endphp
                             <tr>
-                                <th scope="row">{{ $user->id }}</th>
-                                <td>
-                                    <img src="{{ asset($user->avatar ?: 'storage/img/user.png') }}"
-                                         alt="Awatar użytkownika {{ $user->name }}"
-                                         width="40" height="40" loading="lazy"
-                                         style="border-radius: 50%; object-fit: cover;">
-                                </td>
-                                <td>{{ $user->name }}</td>
-                                <td>{{ $user->email }}</td>
-                                <td>
+                                <th scope="row" class="lc-row-title">
+                                    <span class="lc-who">
+                                        <x-avatar :user="$user" />
+                                        <span>
+                                            {{ $user->name }}
+                                            @if ($user->isAdmin())
+                                                <span class="lc-who-note">Administrator</span>
+                                            @endif
+                                        </span>
+                                    </span>
+                                </th>
+                                <td data-label="E-mail" class="lc-row-wide">{{ $user->email }}</td>
+                                <td data-label="Konto od">
                                     <time datetime="{{ $created->toDateString() }}">{{ $created->format('d.m.Y') }}</time>
                                 </td>
-                                <td>
+                                <td class="lc-row-actions-cell">
                                     <div class="lc-row-actions">
                                         {{-- A real <button> rather than an <a href="#">: it toggles a
                                              panel, so it needs button semantics plus aria-expanded
@@ -69,6 +70,7 @@
                                             <span class="lc-visually-hidden">użytkownika {{ $user->name }}</span>
                                         </button>
 
+                                        @unless ($user->is(Auth::user()))
                                         <form action="{{ route('admin.users.delete', $user->id) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
@@ -78,12 +80,13 @@
                                                 <span class="lc-visually-hidden">użytkownika {{ $user->name }}</span>
                                             </button>
                                         </form>
+                                        @endunless
                                     </div>
                                 </td>
                             </tr>
 
                             <tr id="edit-panel-{{ $user->id }}" hidden>
-                                <td colspan="6">
+                                <td colspan="4">
                                     <form action="{{ route('admin.users.update', ['id' => $user->id]) }}" method="POST">
                                         @csrf
                                         @method('PUT')
@@ -105,7 +108,7 @@
 
                                             <div class="form-check lc-field">
                                                 <input class="form-check-input" type="checkbox"
-                                                       id="admin-{{ $user->id }}" name="admin"
+                                                       id="admin-{{ $user->id }}" name="admin" value="1"
                                                        @checked($user->isAdmin())>
                                                 <label class="form-check-label" for="admin-{{ $user->id }}">
                                                     Administrator
@@ -135,7 +138,7 @@
     </div>
 </main>
 
-@include('layouts.footer', ['fixedBottom' => false])
+@include('layouts.footer')
 
 <script>
     function toggleEditPanel(userId, trigger) {

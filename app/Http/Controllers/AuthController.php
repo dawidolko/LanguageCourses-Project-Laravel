@@ -5,15 +5,13 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
     public function login()
     {
         if (Auth::check()) {
-            logger('Użytkownik jest już zalogowany.');
-            return redirect()->route('home'); 
+            return redirect()->route('home');
         }
         return view('auth.login');
     }
@@ -22,14 +20,14 @@ class AuthController extends Controller
     {
         $credentials = $request->validate([
             'email' => ['required', 'email', 'max:255'],
-            'password' => ['required', 'string', 'min:8', 'regex:/[a-z]/', 'regex:/[A-Z]/', 'regex:/[0-9]/', 'regex:/[@$!%*#?&]/'],
+            'password' => ['required', 'string', 'max:255'],
         ]);
 
-        $remember = $request->has('remember'); 
+        $remember = $request->boolean('remember');
 
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
-            return redirect()->intended('home');
+            return redirect()->intended(route('home'));
         } else {
             return back()->withErrors(['email' => 'Nieprawidłowe dane logowania.'])->onlyInput('email');
         }
@@ -56,8 +54,10 @@ class AuthController extends Controller
             'email' => 'required|email|max:255|unique:users,email',
             'password' => [
                 'required',
+                'string',
                 'confirmed',
                 'min:8',
+                'max:72',
                 'regex:/[a-z]/',
                 'regex:/[A-Z]/',
                 'regex:/[0-9]/',
@@ -71,20 +71,21 @@ class AuthController extends Controller
             'password.required' => 'Hasło jest wymagane.',
             'password.confirmed' => 'Hasła nie są identyczne.',
             'password.min' => 'Hasło musi zawierać co najmniej 8 znaków.',
+            'password.max' => 'Hasło może mieć najwyżej 72 znaki.',
             'password.regex' => 'Hasło musi zawierać małe i duże litery, cyfry oraz znak specjalny.',
         ]);
 
-        $user = User::create([
+        $user = new User([
             'name' => $validatedData['name'],
             'email' => $validatedData['email'],
-            'password' => Hash::make($validatedData['password']),
-            /*
-             * Assigns new users the customer role, because role 1 is admin.
-             */
-            'role_id' => 2
+            'password' => $validatedData['password'],
         ]);
+        $user->role_id = 2;
+        $user->save();
 
         Auth::login($user);
+        $request->session()->regenerate();
+
         return redirect()->route('home');
     }
 }

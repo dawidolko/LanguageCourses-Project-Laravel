@@ -11,7 +11,7 @@
     <div class="container-fluid lc-header-inner">
         <a class="navbar-brand" href="{{ route('home') }}">
             <span class="lc-logo-tile" aria-hidden="true"><i class="bi bi-translate"></i></span>
-            <b>language<span class="lc-brand-mark">Courses</span></b>
+            <b>language<wbr><span class="lc-brand-mark">Courses</span></b>
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll"
@@ -30,8 +30,8 @@
                        @if (request()->routeIs('courses.index')) aria-current="page" @endif>Kursy</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="coursesDropdown" role="button"
-                       data-bs-toggle="dropdown" aria-expanded="false">Rodzaje</a>
+                    <button class="nav-link dropdown-toggle" type="button" id="coursesDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false">Rodzaje</button>
                     <ul class="dropdown-menu" aria-labelledby="coursesDropdown">
                         @forelse ($navCourses as $course)
                             <li>
@@ -60,47 +60,44 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('admin.users') }}"
-                           @if (request()->routeIs('admin.users')) aria-current="page" @endif>Edycja użytkowników</a>
+                           @if (request()->routeIs('admin.users')) aria-current="page" @endif>Użytkownicy</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('admin.courses') }}"
-                           @if (request()->routeIs('admin.courses')) aria-current="page" @endif>Edycja kursów</a>
+                           @if (request()->routeIs('admin.courses')) aria-current="page" @endif>Oferta</a>
                     </li>
                 </ul>
             @endcan
         </nav>
 
-        {{-- Error pages remove this node by id, so the id must stay present. --}}
-        <div class="dropdown" id="navbar-user">
-            <a class="lc-user-menu dropdown-toggle" href="#" id="navbarDropdownMenuAvatar" role="button"
-               data-bs-toggle="dropdown" aria-expanded="false">
-                <img src="{{ url(Auth::user()?->avatar ?: 'storage/img/user.png') }}"
-                     class="rounded-circle" width="34" height="34"
-                     alt="{{ Auth::check() ? 'Awatar użytkownika ' . Auth::user()->name : 'Awatar niezalogowanego użytkownika' }}"
-                     loading="lazy">
-                @if (Auth::check())
-                    <span class="d-none d-sm-inline">{{ Auth::user()->name }}</span>
-                @else
-                    {{-- Visible label from 576px up; below that the avatar alone
-                         keeps the brand, account and menu button on one row. --}}
-                    <span class="d-none d-sm-inline">Konto<span class="lc-visually-hidden">: zaloguj się lub zarejestruj</span></span>
-                    <span class="lc-visually-hidden d-sm-none">Konto: zaloguj się lub zarejestruj</span>
-                @endif
+        @guest
+            <a class="lc-user-menu lc-user-menu--guest" href="{{ route('login') }}" @if (request()->routeIs('login')) aria-current="page" @endif>
+                <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>{{ __('account_sign_in') }}
             </a>
+        @endguest
+
+        @auth
+        <div class="dropdown" id="navbar-user">
+            <button class="lc-user-menu dropdown-toggle" type="button" id="navbarDropdownMenuAvatar"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                <x-avatar :user="Auth::user()" />
+                <span class="lc-user-name">{{ Auth::user()->name }}</span>
+                <span class="lc-visually-hidden">, {{ __('account_menu') }}</span>
+            </button>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuAvatar">
-                @if (Auth::check())
-                    <li><a class="dropdown-item" href="{{ route('user.profile') }}">Mój profil</a></li>
-                    <li><a class="dropdown-item" href="{{ route('user.cart') }}">Koszyk</a></li>
-                    <li><a class="dropdown-item" href="{{ route('user.settings') }}">Ustawienia</a></li>
-                    <li><a class="dropdown-item" href="{{ route('logout') }}">Wyloguj się</a></li>
-                @else
-                    <li><a class="dropdown-item" href="{{ route('login') }}">Zaloguj się</a></li>
-                    @unless (config('demo.enabled'))
-                        <li><a class="dropdown-item" href="{{ route('register') }}">Zarejestruj się</a></li>
-                    @endunless
-                @endif
+                <li><a class="dropdown-item" href="{{ route('user.profile') }}"><i class="bi bi-person" aria-hidden="true"></i>Mój profil</a></li>
+                <li><a class="dropdown-item" href="{{ route('user.cart') }}"><i class="bi bi-bag" aria-hidden="true"></i>Koszyk</a></li>
+                <li><a class="dropdown-item" href="{{ route('user.settings') }}"><i class="bi bi-gear" aria-hidden="true"></i>Ustawienia</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>{{ __('account_sign_out') }}</button>
+                    </form>
+                </li>
             </ul>
         </div>
+        @endauth
     </div>
 </header>
 

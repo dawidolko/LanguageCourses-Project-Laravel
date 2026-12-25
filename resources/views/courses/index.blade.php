@@ -1,7 +1,7 @@
 @include('layouts.html')
 
 @php
-    $hasFilters = request()->filled('name') || request()->filled('language');
+    $hasFilters = $name !== '' || $language !== '';
 
     $indexJsonLd = [
         [
@@ -30,7 +30,7 @@
 @include('layouts.head', [
     'pageTitle' => \App\Support\Seo::title('Kursy językowe online', ['lista kursów z lektorem', 'lista kursów']),
     'metaDescription' => \App\Support\Seo::description(
-        'Pełna lista kursów językowych w languageCourses. Filtruj po nazwie i języku, sprawdź plan lekcji i lektora.',
+        'Pełna lista kursów językowych w languageCourses. Szukaj po nazwie i języku, sprawdź plan lekcji i lektora.',
         '',
         ['Wybierz kurs i zapisz się online.']
     ),
@@ -49,11 +49,10 @@
             @include('layouts.breadcrumbs', ['crumbs' => [['label' => 'Kursy']]])
 
             <div class="lc-section-head">
-                <p class="lc-eyebrow">Oferta</p>
                 <h1>Kursy językowe</h1>
                 <p class="lc-courses-intro">
-                    Wybierz język i poziom, sprawdź plan lekcji oraz prowadzącego,
-                    a termin rozpoczęcia ustalisz sam podczas zapisu.
+                    Wybierz kurs, sprawdź plan lekcji i prowadzącego,
+                    a termin rozpoczęcia ustal podczas zapisu.
                 </p>
             </div>
 
@@ -66,21 +65,16 @@
                         <div class="lc-field">
                             <label for="name">Nazwa kursu</label>
                             <input type="text" name="name" id="name" class="form-control"
-                                   value="{{ request('name') }}"
-                                   aria-describedby="name-hint"
+                                   value="{{ $name }}"
                                    placeholder="np. angielski dla początkujących">
-                            <span class="lc-hint" id="name-hint">Wpisz fragment nazwy, aby zawęzić wyniki.</span>
                         </div>
 
                         <div class="lc-field">
                             <label for="language">Język</label>
                             <select name="language" id="language" class="form-select">
                                 <option value="">Wszystkie języki</option>
-                                @foreach ($languages as $language)
-                                    <option value="{{ $language->language }}"
-                                        @selected(request('language') === $language->language)>
-                                        {{ $language->language }}
-                                    </option>
+                                @foreach ($languages as $option)
+                                    <option value="{{ $option }}" @selected($language === $option)>{{ $option }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -104,51 +98,12 @@
 
                 {{-- Announced politely so filtering feedback reaches screen readers. --}}
                 <p class="lc-result-count" role="status">
-                    @if ($courses->total() === 1)
-                        Znaleziono 1 kurs.
-                    @else
-                        Znaleziono {{ $courses->total() }} kursów.
-                    @endif
+                    Znaleziono {{ \App\Support\Polish::count($courses->total(), 'kurs', 'kursy', 'kursów') }}.
                 </p>
 
                 <div class="product-grid lc-grid-list">
                     @forelse ($courses as $course)
-                        <article class="showcase">
-                            <div class="showcase-banner">
-                                <img src="{{ asset('storage/img/' . $course->path) }}"
-                                     alt="" class="product-img hover" loading="lazy">
-                                <img src="{{ asset('storage/img/' . $course->path) }}"
-                                     alt="Materiały kursu {{ $course->name }}" class="product-img default" loading="lazy">
-                            </div>
-
-                            <div class="showcase-content">
-                                <span class="showcase-category">{{ $course->language }}</span>
-
-                                <a href="{{ route('courses.show', ['id' => $course->id]) }}">
-                                    <h3 class="showcase-title">{{ $course->name }}</h3>
-                                </a>
-
-                                @if ($course->description)
-                                    <p class="lc-card-excerpt">{{ $course->description }}</p>
-                                @endif
-
-                                @if ($course->teacher)
-                                    <p class="lc-card-meta">
-                                        <span>
-                                            <i class="bi bi-person-fill" aria-hidden="true"></i>
-                                            Prowadzi: {{ $course->teacher->name }}
-                                        </span>
-                                    </p>
-                                @endif
-
-                                <div class="card-body">
-                                    <a href="{{ route('courses.show', ['id' => $course->id]) }}" class="btn custom-btn">
-                                        Przejdź do kursu
-                                        <span class="lc-visually-hidden">{{ $course->name }}</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
+                        <x-course-card :course="$course" />
                     @empty
                         <div class="lc-empty">
                             <h3>Brak kursów spełniających kryteria</h3>
@@ -172,6 +127,6 @@
         </div>
     </main>
 
-    @include('layouts.footer', ['fixedBottom' => false])
+    @include('layouts.footer')
 </body>
 </html>

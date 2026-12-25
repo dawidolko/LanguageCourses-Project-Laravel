@@ -7,7 +7,7 @@
             '@context' => 'https://schema.org',
             '@type' => 'EducationalOrganization',
             'name' => 'languageCourses',
-            'description' => 'Szkoła językowa online oferująca kursy prowadzone przez doświadczonych lektorów.',
+            'description' => 'Kursy językowe online z planem lekcji i lektorem znanym przed zapisem.',
             'url' => route('home'),
             'logo' => asset('storage/img/logo.png'),
             ...(config('demo.enabled') ? [] : ['email' => 'languageCourses@contact.com']),
@@ -50,7 +50,7 @@
 @include('layouts.head', [
     'pageTitle' => 'Kursy językowe online z lektorem - szkoła | languageCourses',
     'metaDescription' => \App\Support\Seo::description(
-        'Ucz się angielskiego, niemieckiego i innych języków online. Małe grupy, doświadczeni lektorzy, elastyczne terminy zajęć.',
+        'Ucz się angielskiego, niemieckiego i innych języków online. Plan lekcji i lektora poznajesz przed zapisem, a termin wybierasz sam.',
         '',
         ['Sprawdź ofertę kursów i zapisz się.']
     ),
@@ -68,38 +68,36 @@
             <div class="lc-shell">
                 <div class="lc-hero-inner">
                     <div>
-                        <p class="lc-eyebrow">Szkoła językowa online</p>
                         <h1>Naucz się języka, którego naprawdę użyjesz</h1>
                         <p class="lc-hero-lead">
-                            Kursy prowadzone przez lektorów, którzy uczą na co dzień. Małe grupy,
-                            konkretny plan lekcji i termin, który sam wybierasz przy zapisie.
+                            Kursy online z lektorem. Przed zapisem widzisz plan lekcji
+                            i osobę, która prowadzi zajęcia, a datę rozpoczęcia wybierasz sam.
                         </p>
 
                         <div class="lc-hero-actions">
                             <a href="{{ route('courses.index') }}" class="btn custom-btn">
                                 Przeglądaj kursy
                             </a>
-                            <a href="#oferta" class="btn lc-btn-secondary">
-                                Zobacz ofertę
+                            <a href="#pytania" class="btn lc-btn-secondary">
+                                Jak się zapisać
                             </a>
                         </div>
 
-                        {{-- $navCourses is the full course list shared with every
-                             view; $courses here is only the six-course sample. --}}
-                        <dl class="lc-hero-stats">
-                            <div>
-                                <dd>{{ $navCourses->count() > 0 ? $navCourses->count() : 'brak' }}</dd>
-                                <dt>kursów w ofercie</dt>
-                            </div>
-                            <div>
-                                <dd>6</dd>
-                                <dt>miesięcy dostępu</dt>
-                            </div>
-                            <div>
-                                <dd>100%</dd>
-                                <dt>zajęć z lektorem</dt>
-                            </div>
-                        </dl>
+                        {{-- Counted in the database, so the numbers are always true. --}}
+                        @if ($stats['courses'] > 0)
+                            <dl class="lc-hero-stats">
+                                @foreach ([
+                                    [$stats['courses'], 'kurs', 'kursy', 'kursów'],
+                                    [$stats['lessons'], 'lekcja', 'lekcje', 'lekcji'],
+                                    [$stats['teachers'], 'lektor', 'lektorów', 'lektorów'],
+                                ] as [$count, $one, $few, $many])
+                                    <div>
+                                        <dd>{{ $count }}</dd>
+                                        <dt>{{ \App\Support\Polish::plural($count, $one, $few, $many) }}</dt>
+                                    </div>
+                                @endforeach
+                            </dl>
+                        @endif
                     </div>
 
                     {{-- Decorative: the copy beside it already says what this is. --}}
@@ -128,8 +126,8 @@
         <section class="lc-section">
             <div class="lc-shell">
                 <div class="lc-section-head">
-                    <h2>Dlaczego languageCourses</h2>
-                    <p>Trzy rzeczy, które odróżniają nasze zajęcia od kursu z aplikacji.</p>
+                    <h2>Co wiesz przed zapisem</h2>
+                    <p>Z kim się uczysz, od kiedy i co będzie na lekcjach.</p>
                 </div>
 
                 <ul class="lc-feature-grid">
@@ -156,39 +154,13 @@
         <section class="lc-section" id="oferta">
             <div class="lc-shell">
                 <div class="lc-section-head">
-                    <h2>Zapisz się na kurs już dziś</h2>
-                    <p>Wybrane kursy z naszej oferty. Pełną listę znajdziesz w zakładce Kursy.</p>
+                    <h2>Kursy z oferty</h2>
+                    <p>Sześć losowo wybranych. Pozostałe są na liście kursów.</p>
                 </div>
 
                 <div class="product-grid lc-grid-home">
                     @forelse ($courses as $course)
-                        <article class="showcase">
-                            <div class="showcase-banner">
-                                <img src="{{ asset('storage/img/' . $course->path) }}"
-                                     alt="" class="product-img hover" loading="lazy">
-                                <img src="{{ asset('storage/img/' . $course->path) }}"
-                                     alt="Materiały kursu {{ $course->name }}" class="product-img default" loading="lazy">
-                            </div>
-
-                            <div class="showcase-content">
-                                <span class="showcase-category">{{ $course->language }}</span>
-
-                                <a href="{{ route('courses.show', ['id' => $course->id]) }}">
-                                    <h3 class="showcase-title">{{ $course->name }}</h3>
-                                </a>
-
-                                @if ($course->description)
-                                    <p class="lc-card-excerpt">{{ $course->description }}</p>
-                                @endif
-
-                                <div class="card-body">
-                                    <a href="{{ route('courses.show', ['id' => $course->id]) }}" class="btn custom-btn">
-                                        Przejdź do kursu
-                                        <span class="lc-visually-hidden">{{ $course->name }}</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
+                        <x-course-card :course="$course" />
                     @empty
                         <div class="lc-empty">
                             <h3>Nie ma jeszcze żadnych kursów</h3>
@@ -199,16 +171,17 @@
                 </div>
 
                 @if ($courses->isNotEmpty())
-                    <p><a href="{{ route('courses.index') }}" class="btn lc-btn-secondary">Zobacz wszystkie kursy</a></p>
+                    <a href="{{ route('courses.index') }}" class="btn lc-btn-secondary">Zobacz wszystkie kursy</a>
                 @endif
             </div>
         </section>
 
         {{-- FAQ ------------------------------------------------------------- --}}
-        <section class="lc-section">
-            <div class="lc-shell">
+        <section class="lc-section" id="pytania">
+            <div class="lc-shell lc-split">
                 <div class="lc-section-head">
                     <h2>Najczęstsze pytania</h2>
+                    <p>Zasady w całości opisuje <a href="{{ route('regulamin') }}">regulamin</a>.</p>
                 </div>
 
                 <div class="lc-faq">
@@ -237,8 +210,7 @@
                         <div class="lc-faq-body">
                             <p>
                                 Maksymalny czas uczestnictwa w jednym kursie to sześć miesięcy,
-                                chyba że przy kursie zaznaczono inaczej. Szczegóły opisuje
-                                <a href="{{ route('regulamin') }}">regulamin</a>.
+                                chyba że przy kursie zaznaczono inaczej.
                             </p>
                         </div>
                     </details>
@@ -257,6 +229,6 @@
         </section>
     </main>
 
-    @include('layouts.footer', ['fixedBottom' => false])
+    @include('layouts.footer')
 </body>
 </html>

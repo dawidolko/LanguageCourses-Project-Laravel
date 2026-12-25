@@ -11,17 +11,16 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
+    /** The drawing every account got before initials took its place; the file stays, nobody chose it. */
+    private const SHARED_DRAWING = 'storage/img/user.png';
+
     public $timestamps = false;
+
+    /* The role is set by the code, never from a form. */
     protected $fillable = [
         'name',
         'email',
         'password',
-        'role_id',
     ];
 
     /**
@@ -54,7 +53,13 @@ class User extends Authenticatable
      */
     public function isAdmin() : bool
     {
-        return $this->role && $this->role->name == 'admin';
+        return (int) $this->role_id === 1;
+    }
+
+    /** The person has a picture of their own; without one the avatar is their initials. */
+    public function hasOwnPicture(): bool
+    {
+        return filled($this->avatar) && $this->avatar !== self::SHARED_DRAWING;
     }
 }
 

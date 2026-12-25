@@ -32,60 +32,45 @@
                     <a href="{{ route('courses.index') }}" class="btn custom-btn">Przeglądaj kursy</a>
                 </div>
             @else
-                <div class="table-responsive" tabindex="0" role="region" aria-label="Tabela, przewiń w poziomie, aby zobaczyć wszystkie kolumny">
-                    <table class="table">
-                        <caption>
-                            Kursy w koszyku ({{ count($cartItems) }}).
-                            Aby dokończyć zapis, ustaw datę rozpoczęcia dla każdego kursu.
-                        </caption>
+                <div class="table-responsive lc-table-stack">
+                    <table class="table lc-cart">
+                        <caption>Kursy w koszyku: {{ count($cartItems) }}. Każdy ma własną datę rozpoczęcia, najpóźniej sześć miesięcy od dziś.</caption>
                         <thead>
                             <tr>
-                                <th scope="col">Zdjęcie</th>
-                                <th scope="col">Nazwa kursu</th>
-                                <th scope="col">Opis</th>
-                                <th scope="col">Nauczyciel</th>
+                                <th scope="col">Kurs</th>
                                 <th scope="col">Data rozpoczęcia</th>
                                 <th scope="col">Akcje</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($cartItems as $courseId => $item)
+                                @php $field = 'date-' . $courseId; @endphp
                                 <tr>
+                                    <th scope="row" class="lc-row-title">
+                                        <span class="lc-who">
+                                            <img class="lc-flag" src="{{ asset('storage/img/' . $item['course']->path) }}" alt="" width="96" height="64" loading="lazy">
+                                            <span>
+                                                <a href="{{ route('courses.show', $courseId) }}">{{ $item['course']->name }}</a>
+                                                @if ($item['course']->teacher)
+                                                    <span class="lc-who-note">Prowadzi: {{ $item['course']->teacher->name }}</span>
+                                                @endif
+                                            </span>
+                                        </span>
+                                    </th>
                                     <td>
-                                        <img src="{{ asset('storage/img/' . $item['course']->path) }}"
-                                             alt="" width="80" height="60" loading="lazy"
-                                             style="object-fit: cover;">
+                                        <label class="lc-stack-label" for="{{ $field }}">
+                                            Data rozpoczęcia
+                                            <span class="lc-visually-hidden">kursu {{ $item['course']->name }}</span>
+                                        </label>
+                                        <input type="date" id="{{ $field }}" name="dates[{{ $courseId }}]" form="checkout-form"
+                                               class="form-control date-input @error($field) is-invalid @enderror"
+                                               value="{{ old('dates.' . $courseId, $item['selected_date']) }}" required
+                                               min="{{ $earliestDate }}" max="{{ $latestDate }}"
+                                               data-save="{{ route('cart.update', ['course_id' => $courseId]) }}"
+                                               @error($field) aria-invalid="true" aria-describedby="{{ $field }}-error" @enderror>
+                                        <span class="lc-field-error" id="{{ $field }}-error" @unless ($errors->has($field)) hidden @endunless>{{ $errors->first($field) }}</span>
                                     </td>
-                                    {{-- Row header: names the row for screen readers reading cells. --}}
-                                    <th scope="row">{{ $item['course']->name }}</th>
-                                    <td>{{ Str::limit($item['course']->description, 120) }}</td>
-                                    <td>{{ $item['course']->teacher->name ?? 'Brak danych' }}</td>
-                                    <td>
-                                        <form action="{{ route('cart.update', ['course_id' => $courseId]) }}"
-                                              method="POST" class="update-date-form">
-                                            @csrf
-                                            <div class="lc-field">
-                                                <label for="date-{{ $courseId }}">
-                                                    Data rozpoczęcia
-                                                    <span class="lc-visually-hidden">kursu {{ $item['course']->name }}</span>
-                                                </label>
-                                                <input type="date" id="date-{{ $courseId }}" name="selected_date"
-                                                       class="form-control date-input"
-                                                       value="{{ $item['selected_date'] }}"
-                                                       min="{{ $earliestDate }}" max="{{ $latestDate }}"
-                                                       @error('date-' . $courseId) aria-invalid="true" @enderror
-                                                       aria-describedby="date-hint-{{ $courseId }}">
-                                                <span class="lc-hint" id="date-hint-{{ $courseId }}">
-                                                    Do 6 miesięcy od dziś.
-                                                </span>
-                                            </div>
-                                            <button type="submit" class="btn btn-info btn-sm">
-                                                Aktualizuj datę
-                                                <span class="lc-visually-hidden">kursu {{ $item['course']->name }}</span>
-                                            </button>
-                                        </form>
-                                    </td>
-                                    <td>
+                                    <td class="lc-row-actions-cell">
                                         <form method="POST" action="{{ route('cart.remove', ['course_id' => $courseId]) }}">
                                             @csrf
                                             <button type="submit" class="btn btn-danger btn-sm">
@@ -102,57 +87,46 @@
 
                 <form id="checkout-form" class="lc-checkout" action="{{ route('cart.checkout') }}" method="POST">
                     @csrf
-                    {{-- The reason the button is disabled is stated in text, and
-                         the live region announces the change (WCAG 3.3.1). --}}
-                    <p id="checkout-status" class="lc-hint" role="status">
-                        Ustaw datę rozpoczęcia dla każdego kursu, aby aktywować zapis.
-                    </p>
-                    <button type="submit" class="btn custom-btn disabled-btn" id="checkout-button"
-                            disabled aria-describedby="checkout-status">
-                        Zapisz się na kurs
-                    </button>
+                    <p id="cart-status" role="status">Zapis potwierdzisz jednym przyciskiem dla wszystkich kursów w koszyku.</p>
+                    <div class="lc-row-actions">
+                        <a href="{{ route('courses.index') }}" class="btn lc-btn-secondary">Dodaj kolejny kurs</a>
+                        <button type="submit" class="btn custom-btn">Zapisz się</button>
+                    </div>
                 </form>
             @endif
         </div>
     </main>
 
-    @include('layouts.footer', ['fixedBottom' => false])
+    @include('layouts.footer')
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            var dateInputs = document.querySelectorAll('.date-input');
-            var updateForms = document.querySelectorAll('.update-date-form');
-            var checkoutButton = document.getElementById('checkout-button');
-            var checkoutStatus = document.getElementById('checkout-status');
+        /* A chosen date is kept at once, so it is still there after a visit to another page.
+           Without scripts the dates go with the checkout form. */
+        document.querySelectorAll('[data-save]').forEach(function (input) {
+            input.addEventListener('change', async function () {
+                var error = document.getElementById(input.id + '-error');
+                var body = new FormData();
+                body.append('_token', document.querySelector('meta[name="csrf-token"]').content);
+                body.append('selected_date', input.value);
 
-            if (!checkoutButton || dateInputs.length === 0) {
-                return;
-            }
+                var answer = await fetch(input.dataset.save, { method: 'POST', body: body, headers: { Accept: 'application/json' } }).catch(function () { return null; });
+                if (!answer || (!answer.ok && answer.status !== 422)) {
+                    return;
+                }
 
-            function updateCheckoutButtonState() {
-                var allDatesSet = Array.prototype.every.call(dateInputs, function (input) {
-                    return Boolean(input.value);
-                });
-
-                checkoutButton.disabled = !allDatesSet;
-                checkoutButton.classList.toggle('disabled-btn', !allDatesSet);
-                checkoutStatus.textContent = allDatesSet
-                    ? 'Wszystkie terminy ustawione. Możesz potwierdzić zapis.'
-                    : 'Ustaw datę rozpoczęcia dla każdego kursu, aby aktywować zapis.';
-            }
-
-            updateForms.forEach(function (form) {
-                form.addEventListener('submit', function () {
-                    setTimeout(updateCheckoutButtonState, 100);
-                });
+                var message = answer.ok ? '' : Object.values((await answer.json()).errors)[0][0];
+                error.textContent = message;
+                error.hidden = !message;
+                input.classList.toggle('is-invalid', Boolean(message));
+                if (message) {
+                    input.setAttribute('aria-invalid', 'true');
+                    input.setAttribute('aria-describedby', error.id);
+                } else {
+                    input.removeAttribute('aria-invalid');
+                    input.removeAttribute('aria-describedby');
+                    document.getElementById('cart-status').textContent = 'Data zapisana w koszyku.';
+                }
             });
-
-            // React as the user types rather than only on submit.
-            dateInputs.forEach(function (input) {
-                input.addEventListener('change', updateCheckoutButtonState);
-            });
-
-            updateCheckoutButtonState();
         });
     </script>
 </body>

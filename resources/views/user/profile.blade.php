@@ -22,50 +22,27 @@
 
         @if (Auth::check())
             <section class="lc-profile-head" aria-labelledby="profile-identity">
-                <img class="lc-avatar"
-                     src="{{ url(Auth::user()->avatar ?: 'storage/img/user.png') }}"
-                     alt="Awatar użytkownika {{ Auth::user()->name }}" loading="lazy">
+                <x-avatar :user="$user" size="lg" />
 
                 <div>
-                    <h2 id="profile-identity">{{ Auth::user()->name }}</h2>
+                    <h2 id="profile-identity">{{ $user->name }}</h2>
                     <ul class="lc-meta-list">
-                        <li><strong>Email:</strong> {{ Auth::user()->email }}</li>
-                        @if (Auth::user()->address)
-                            <li><strong>Adres:</strong> {{ Auth::user()->address }}</li>
+                        <li><strong>Email:</strong> {{ $user->email }}</li>
+                        @if ($user->address)
+                            <li><strong>Adres:</strong> {{ $user->address }}</li>
                         @endif
                     </ul>
 
                     <div class="lc-profile-actions">
                         <a href="{{ route('user.settings') }}" class="btn custom-btn">Edytuj dane</a>
                         <a href="{{ route('user.cart') }}" class="btn lc-btn-secondary">Koszyk</a>
-                        <a href="{{ route('logout') }}" class="btn lc-btn-secondary">Wyloguj się</a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="btn lc-btn-secondary">{{ __('account_sign_out') }}</button>
+                        </form>
                     </div>
                 </div>
             </section>
-
-            @unless (config('demo.enabled'))
-            <section aria-labelledby="avatar-heading" class="lc-form-card mb-4">
-                <h2 id="avatar-heading">Zmień awatar</h2>
-                <form method="POST" action="{{ route('user.update_avatar') }}"
-                      enctype="multipart/form-data" id="avatarForm" novalidate>
-                    @csrf
-                    @method('PUT')
-
-                    <div class="lc-field">
-                        <label for="avatar">Plik obrazu</label>
-                        <input id="avatar" name="avatar" type="file" accept="image/*"
-                               class="form-control @error('avatar') is-invalid @enderror" required
-                               aria-describedby="avatar-hint @error('avatar') avatar-error @enderror">
-                        <span class="lc-hint" id="avatar-hint">Obraz w formacie JPG, PNG lub WEBP.</span>
-                        @error('avatar')
-                            <span class="invalid-feedback" id="avatar-error">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <button type="submit" class="btn custom-btn">Zaktualizuj awatar</button>
-                </form>
-            </section>
-            @endunless
 
             <section aria-labelledby="enrollments-heading">
                 <h2 id="enrollments-heading">Zapisane kursy</h2>
@@ -77,14 +54,13 @@
                         <a href="{{ route('courses.index') }}" class="btn custom-btn">Przeglądaj kursy</a>
                     </div>
                 @else
-                    <div class="table-responsive" tabindex="0" role="region" aria-label="Tabela, przewiń w poziomie, aby zobaczyć wszystkie kolumny">
-                        <table class="table table-striped">
-                            <caption>Kursy, na które jesteś zapisany, wraz z datą zajęć i statusem zapisu.</caption>
+                    <div class="table-responsive lc-table-stack">
+                        <table class="table">
+                            <caption>Twoje zapisy z datą rozpoczęcia i statusem.</caption>
                             <thead>
                                 <tr>
-                                    <th scope="col">Zdjęcie</th>
-                                    <th scope="col">Nazwa kursu</th>
-                                    <th scope="col">Nauczyciel</th>
+                                    <th scope="col">Kurs</th>
+                                    <th scope="col">Prowadzi</th>
                                     <th scope="col">Data zajęć</th>
                                     <th scope="col">Status</th>
                                 </tr>
@@ -100,16 +76,18 @@
                                             : null;
                                     @endphp
                                     <tr>
-                                        <td>
-                                            @if ($course)
-                                                <img src="{{ asset('storage/img/' . $course->path) }}"
-                                                     alt="" width="72" height="54" loading="lazy"
-                                                     style="object-fit: cover;">
-                                            @endif
-                                        </td>
-                                        <th scope="row">{{ $course->name ?? 'Kurs niedostępny' }}</th>
-                                        <td>{{ $course->teacher->name ?? 'Brak danych' }}</td>
-                                        <td>
+                                        <th scope="row" class="lc-row-title">
+                                            <span class="lc-who">
+                                                @if ($course)
+                                                    <img class="lc-flag" src="{{ asset('storage/img/' . $course->path) }}" alt="" width="96" height="64" loading="lazy">
+                                                    <a href="{{ route('courses.show', $course->id) }}">{{ $course->name }}</a>
+                                                @else
+                                                    <span>Kurs niedostępny</span>
+                                                @endif
+                                            </span>
+                                        </th>
+                                        <td data-label="Prowadzi">{{ $course->teacher->name ?? 'Brak danych' }}</td>
+                                        <td data-label="Data zajęć">
                                             @if ($lessonDate)
                                                 <time datetime="{{ $lessonDate->toDateString() }}">
                                                     {{ $lessonDate->format('d.m.Y') }}
@@ -118,7 +96,7 @@
                                                 Brak terminu
                                             @endif
                                         </td>
-                                        <td><span class="lc-status">{{ __('status_'.$enrollment->status) }}</span></td>
+                                        <td data-label="Status"><span class="lc-status">{{ __('status_'.$enrollment->status) }}</span></td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -136,47 +114,6 @@
     </div>
 </main>
 
-@include('layouts.footer', ['fixedBottom' => false])
-
-<script>
-    // Require a file before submitting the avatar form, reporting it as text.
-    document.addEventListener('DOMContentLoaded', function () {
-        var form = document.getElementById('avatarForm');
-        if (!form) {
-            return;
-        }
-
-        var fileInput = document.getElementById('avatar');
-        var errorId = 'avatar-client-error';
-
-        form.addEventListener('submit', function (event) {
-            var existing = document.getElementById(errorId);
-
-            if (fileInput.files.length === 0) {
-                event.preventDefault();
-
-                if (!existing) {
-                    existing = document.createElement('span');
-                    existing.className = 'invalid-feedback';
-                    existing.id = errorId;
-                    fileInput.insertAdjacentElement('afterend', existing);
-                }
-                existing.textContent = 'Wybierz plik obrazu, aby zaktualizować awatar.';
-
-                fileInput.classList.add('is-invalid');
-                fileInput.setAttribute('aria-invalid', 'true');
-                fileInput.setAttribute('aria-describedby', 'avatar-hint ' + errorId);
-                fileInput.focus();
-            } else {
-                fileInput.classList.remove('is-invalid');
-                fileInput.removeAttribute('aria-invalid');
-                fileInput.setAttribute('aria-describedby', 'avatar-hint');
-                if (existing) {
-                    existing.remove();
-                }
-            }
-        });
-    });
-</script>
+@include('layouts.footer')
 </body>
 </html>

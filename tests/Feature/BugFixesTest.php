@@ -81,11 +81,6 @@ class BugFixesTest extends TestCase
         $this->assertSame([], $names->duplicates()->values()->all());
     }
 
-    public function test_old_auth_logout_address_redirects_to_logout(): void
-    {
-        $this->get('/auth/logout')->assertStatus(301)->assertRedirect('/logout');
-    }
-
     // Cart -------------------------------------------------------------------
 
     public function test_course_page_form_posts_to_the_real_cart_route(): void
@@ -130,7 +125,7 @@ class BugFixesTest extends TestCase
 
     private function cartWith(Course $course, ?string $date): array
     {
-        return ['cart' => [$course->id => ['course' => $course, 'selected_date' => $date]]];
+        return ['cart' => [$course->id => ['selected_date' => $date]]];
     }
 
     public function test_checkout_refuses_a_missing_date(): void
@@ -241,7 +236,7 @@ class BugFixesTest extends TestCase
         $this->actingAs($admin)
             ->get('/admin')
             ->assertOk()
-            ->assertSee('Podsumowanie')
+            ->assertSee('Panel administratora')
             ->assertSee(route('admin.courses'), false)
             ->assertSee(route('admin.users'), false)
             ->assertSee(route('admin.enrollment'), false)

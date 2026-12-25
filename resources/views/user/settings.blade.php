@@ -23,10 +23,11 @@
             @include('layouts.validation-error')
 
             @if (config('demo.enabled'))
-                <div class="alert alert-info lc-narrow">{{ __('demo_settings') }}</div>
+                <div class="alert alert-info">{{ __('demo_settings') }}</div>
             @endif
 
-            <div class="lc-stack lc-narrow">
+            <div class="lc-columns">
+                <div class="lc-stack">
                 {{-- NAME ---------------------------------------------------- --}}
                 <section class="lc-form-card" aria-labelledby="name-heading">
                     <h2 id="name-heading">Dane osobowe</h2>
@@ -41,7 +42,7 @@
                                    class="form-control @error('name') is-invalid @enderror"
                                    value="{{ old('name', Auth::user()->name) }}" required
                                    aria-describedby="name-hint @error('name') name-error @enderror">
-                            <span class="lc-hint" id="name-hint">Tylko litery i spacje.</span>
+                            <span class="lc-hint" id="name-hint">Litery, spacje, łącznik i apostrof.</span>
                             @error('name')
                                 <span class="invalid-feedback" id="name-error">{{ $message }}</span>
                             @enderror
@@ -54,6 +55,10 @@
                 {{-- AVATAR -------------------------------------------------- --}}
                 <section class="lc-form-card" aria-labelledby="avatar-heading">
                     <h2 id="avatar-heading">Awatar</h2>
+                    <p class="lc-who">
+                        <x-avatar :user="Auth::user()" size="lg" />
+                        <span>Widać go w nagłówku i w Twoim profilu.</span>
+                    </p>
 
                     <form method="POST" action="{{ route('user.update_avatar') }}"
                           enctype="multipart/form-data" novalidate>
@@ -62,11 +67,11 @@
 
                         <div class="lc-field">
                             <label for="avatar">Nowy awatar</label>
-                            <input @disabled(config('demo.enabled')) id="avatar" name="avatar" type="file" accept="image/*"
+                            <input @disabled(config('demo.enabled')) id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp"
                                    class="form-control @error('avatar') is-invalid @enderror" required
                                    aria-describedby="avatar-hint @error('avatar') avatar-error @enderror">
                             <span class="lc-hint" id="avatar-hint">
-                                Formaty: jpeg, png, jpg, gif, svg. Maksymalny rozmiar 2048 kB.
+                                JPG, PNG albo WEBP, do 2 MB. Bez zdjęcia pokazujemy inicjały.
                             </span>
                             @error('avatar')
                                 <span class="invalid-feedback" id="avatar-error">{{ $message }}</span>
@@ -76,6 +81,8 @@
                         <button @disabled(config('demo.enabled')) type="submit" class="btn custom-btn">Zaktualizuj awatar</button>
                     </form>
                 </section>
+
+                </div>
 
                 {{-- PASSWORD ------------------------------------------------ --}}
                 <section class="lc-form-card" aria-labelledby="password-heading">
@@ -103,7 +110,7 @@
                                    class="form-control @error('new_password') is-invalid @enderror" required
                                    aria-describedby="new-password-hint @error('new_password') new-password-error @enderror">
                             <span class="lc-hint" id="new-password-hint">
-                                Minimum 8 znaków, w tym mała i wielka litera, cyfra oraz znak specjalny (@$!%*?&).
+                                Minimum 8 znaków, w tym mała i wielka litera, cyfra oraz znak specjalny (@$!%*#?&).
                             </span>
                             @error('new_password')
                                 <span class="invalid-feedback" id="new-password-error">{{ $message }}</span>
@@ -134,10 +141,10 @@
     </div>
 </main>
 
-@include('layouts.footer', ['fixedBottom' => false])
+@include('layouts.footer')
 
 <script>
-    // Mirror the server's "letters and spaces only" rule inline, so the user is
+    // Mirror the server's "letters, spaces, hyphen and apostrophe" rule inline, so the user is
     // told next to the field rather than through a blocking alert() dialog.
     document.addEventListener('DOMContentLoaded', function () {
         var form = document.getElementById('nameForm');
@@ -151,7 +158,7 @@
         form.addEventListener('submit', function (event) {
             var existing = document.getElementById(errorId);
 
-            if (!/^[\p{L}\s]+$/u.test(name.value.trim())) {
+            if (!/^[\p{L}\p{M} '-]+$/u.test(name.value.trim())) {
                 event.preventDefault();
 
                 if (!existing) {
@@ -160,7 +167,7 @@
                     existing.id = errorId;
                     name.insertAdjacentElement('afterend', existing);
                 }
-                existing.textContent = 'Imię i nazwisko może zawierać tylko litery i spacje.';
+                existing.textContent = 'Imię i nazwisko może zawierać tylko litery, spacje, łącznik i apostrof.';
 
                 name.classList.add('is-invalid');
                 name.setAttribute('aria-invalid', 'true');

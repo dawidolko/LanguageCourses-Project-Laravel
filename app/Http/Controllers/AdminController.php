@@ -8,11 +8,18 @@ use App\Models\Enrollment;
 use App\Models\Lesson;
 use App\Models\Teacher;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Storage;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
 {
+    /** Uploaded course pictures live apart from the ones that belong to the project; the path in the database starts at img/. */
+    private const PICTURES = 'uploads';
+
+    private const PICTURE_RULES = 'file|image|mimes:jpeg,png,webp|max:2048|dimensions:max_width=4000,max_height=4000';
+
     /**
      * Admin dashboard: totals for the three managed areas and links to them.
      */
@@ -39,6 +46,7 @@ class AdminController extends Controller
     }
 
     public function updateUser(Request $request, $id) {
+        $user = User::findOrFail($id);
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'email' => [
@@ -46,30 +54,33 @@ class AdminController extends Controller
                 'string',
                 'email',
                 'max:255',
-                'unique:users,email,' . $id,
+                Rule::unique('users')->ignore($user),
                 'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/'
             ],
         ]);
 
-        $user = User::findOrFail($id);
-        $user->update($validatedData);
-
-        if ($request->has('admin')) {
-            $user->role_id = 1; 
-        } else {
-            $user->role_id = 2;
+        $isAdmin = $request->boolean('admin');
+        if ($user->is(Auth::user()) && ! $isAdmin) {
+            return redirect()->route('admin.users')->with('error', 'Nie możesz odebrać uprawnień administratora własnemu kontu.');
         }
+
+        $user->fill($validatedData);
+        $user->role_id = $isAdmin ? 1 : 2;
         $user->save();
 
         return redirect()->route('admin.users')->with('success', 'Dane użytkownika zostały zaktualizowane.');
     }
 
     public function deleteUser($id) {
+        if ((int) $id === Auth::id()) {
+            return redirect()->route('admin.users')->with('error', 'Nie możesz usunąć własnego konta.');
+        }
+
         try {
             User::destroy($id);
             return redirect()->route('admin.users')->with('success', 'Użytkownik został usunięty.');
         } catch (\Exception $e) {
-            return redirect()->route('admin.users')->with('error', 'Nie udało się usunąć użytkownika.');
+            return redirect()->route('admin.users')->with('error', 'Nie udało się usunąć użytkownika. Najpierw usuń jego zapisy na kursy.');
         }
     }
 
@@ -85,17 +96,14 @@ class AdminController extends Controller
             'description' => 'required|string',
             'language' => 'required|string|max:255',
             'teacher_id' => 'required|exists:teachers,id',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'bail|required|' . self::PICTURE_RULES,
         ]);
-    
-        $imageName = 'courses/' . time() . '.' . $request->image->extension();
-        $request->file('image')->storeAs('img', $imageName, 'public');
-        $validatedData['path'] = $imageName;
-    
+
+        $validatedData['path'] = $this->storePicture($request);
         Course::create($validatedData);
-    
+
         return redirect()->route('admin.courses')->with('success', 'Kurs został dodany.');
-    }       
+    }   
 
     public function updateCourse(Request $request, $id) {
         $validatedData = $request->validate([
@@ -103,38 +111,42 @@ class AdminController extends Controller
             'description' => 'required|string',
             'language' => 'required|string|max:255',
             'teacher_id' => 'required|exists:teachers,id',
-            'image' => 'sometimes|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'bail|sometimes|' . self::PICTURE_RULES,
         ]);
-    
-        $course = Course::findOrFail($id);
-    
-        if ($request->hasFile('image')) {
-            $imageName = 'courses/' . time() . '.' . $request->image->extension();
-            $request->file('image')->storeAs('img', $imageName, 'public');
-            $validatedData['path'] = $imageName;
 
-            if ($course->path) {
-                Storage::disk('public')->delete('img/' . $course->path);
-            }
-        } else {
-            $validatedData['path'] = $course->path;
+        $course = Course::findOrFail($id);
+        $previous = null;
+        if ($request->hasFile('image')) {
+            $previous = $course->path;
+            $validatedData['path'] = $this->storePicture($request);
         }
-    
         $course->update($validatedData);
-    
+        $this->deletePicture($previous);
+
         return redirect()->route('admin.courses')->with('success', 'Kurs został zaktualizowany.');
     }
 
     public function deleteCourse($id) {
         try {
             $course = Course::findOrFail($id);
-            if ($course->path) {
-                Storage::disk('public')->delete('img/' . $course->path);
-            }
             $course->delete();
+            $this->deletePicture($course->path);
             return redirect()->route('admin.courses')->with('success', 'Kurs został usunięty.');
         } catch (\Exception $e) {
-            return redirect()->route('admin.courses')->with('error', 'Nie udało się usunąć kursu.');
+            return redirect()->route('admin.courses')->with('error', 'Nie udało się usunąć kursu, bo ma lekcje.');
+        }
+    }
+
+    private function storePicture(Request $request): string
+    {
+        return substr($request->file('image')->store('img/' . self::PICTURES, 'public'), strlen('img/'));
+    }
+
+    /** Only a picture that came from this panel is deleted, never one of the project's own. */
+    private function deletePicture(?string $path): void
+    {
+        if ($path && str_starts_with($path, self::PICTURES . '/')) {
+            Storage::disk('public')->delete('img/' . $path);
         }
     }
 
@@ -175,8 +187,7 @@ class AdminController extends Controller
 
     public function updateEnrollment(Request $request, $id) {
         $enrollment = Enrollment::findOrFail($id);
-        $enrollment->status = $request->input('status');
-        $enrollment->save();
+        $enrollment->update($request->validate(['status' => ['required', Rule::in(Enrollment::STATUSES)]]));
 
         return redirect()->route('admin.enrollment')->with('success', 'Status zapisu został zaktualizowany.');
     }

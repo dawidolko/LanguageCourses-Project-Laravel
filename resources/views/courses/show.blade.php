@@ -45,8 +45,8 @@
     ];
 
     // The facts printed in the sign-up card fill out a short description.
-    $courseFacts = 'Język: ' . $course->language . ', ' . $lessons->count() . ' '
-        . ($lessons->count() === 1 ? 'lekcja' : 'lekcji') . ', zajęcia online, dostęp do 6 miesięcy.';
+    $lessonCount = \App\Support\Polish::lessons($lessons->count());
+    $courseFacts = 'Język: ' . $course->language . ', ' . $lessonCount . ', zajęcia online, dostęp do 6 miesięcy.';
     $courseSummary = \App\Support\Seo::description(
         $course->description ?: 'Kurs ' . $course->name . ' (' . $course->language . ') w languageCourses.',
         $courseFacts,
@@ -79,47 +79,18 @@
             @include('layouts.session-error')
 
             <div class="lc-course-layout">
-                {{-- MAIN COLUMN --------------------------------------------- --}}
-                <div>
-                    <p class="lc-eyebrow">{{ $course->language }}</p>
+                <div class="lc-course-head">
                     <h1>{{ $course->name }}</h1>
 
                     <figure class="lc-course-figure">
                         <img src="{{ asset('storage/img/' . $course->path) }}"
-                             alt="Materiały kursu {{ $course->name }}"
+                             alt=""
                              @if ($courseImageWidth) width="{{ $courseImageWidth }}" height="{{ $courseImageHeight }}" @endif
                              fetchpriority="high">
                     </figure>
-
-                    <div class="lc-prose">
-                        <h2>Opis kursu</h2>
-                        <p>{{ $course->description }}</p>
-
-                        <h2 id="plan-lekcji">Plan lekcji</h2>
-                        @if ($lessons->isEmpty())
-                            <div class="lc-empty">
-                                <h3>Plan lekcji w przygotowaniu</h3>
-                                <p>Szczegółowy program tego kursu pojawi się wkrótce. W razie pytań napisz do prowadzącego.</p>
-                            </div>
-                        @else
-                            <p>Kurs obejmuje {{ $lessons->count() }} {{ $lessons->count() === 1 ? 'lekcję' : 'lekcji' }}.</p>
-                            <ol class="lc-lesson-list">
-                                @foreach ($lessons as $lesson)
-                                    <li>
-                                        <div>
-                                            <strong>{{ $lesson->title }}</strong>
-                                            @if ($lesson->description)
-                                                <p>{{ $lesson->description }}</p>
-                                            @endif
-                                        </div>
-                                    </li>
-                                @endforeach
-                            </ol>
-                        @endif
-                    </div>
                 </div>
 
-                {{-- SIDEBAR: enrolment + facts ------------------------------- --}}
+                {{-- Second on a phone, beside the text on a wide screen. --}}
                 <div class="lc-sidebar">
                     <div class="lc-sidecard">
                         <h2>Zapisz się na kurs</h2>
@@ -133,6 +104,12 @@
                                 <dt>Liczba lekcji</dt>
                                 <dd>{{ $lessons->count() }}</dd>
                             </div>
+                            @if ($teacher)
+                                <div>
+                                    <dt>Prowadzi</dt>
+                                    <dd>{{ $teacher->name }}</dd>
+                                </div>
+                            @endif
                             <div>
                                 <dt>Forma zajęć</dt>
                                 <dd>Online</dd>
@@ -165,26 +142,57 @@
                             @endunless
                         @endif
                     </div>
+                </div>
+
+                <div class="lc-prose">
+                    <h2>Opis kursu</h2>
+                    <p>{{ $course->description }}</p>
+
+                    <h2 id="plan-lekcji">Plan lekcji</h2>
+                    @if ($lessons->isEmpty())
+                        <div class="lc-empty">
+                            <h3>Plan lekcji w przygotowaniu</h3>
+                            <p>Szczegółowy program tego kursu pojawi się wkrótce. W razie pytań napisz do prowadzącego.</p>
+                        </div>
+                    @else
+                        <ol class="lc-lesson-list">
+                            @foreach ($lessons as $lesson)
+                                <li>
+                                    <div>
+                                        <strong>{{ $lesson->title }}</strong>
+                                        @if ($lesson->description)
+                                            <p>{{ $lesson->description }}</p>
+                                        @endif
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ol>
+                    @endif
 
                     @if ($teacher)
-                        <div class="lc-sidecard">
-                            <h2>Prowadzący</h2>
-                            <div class="lc-teacher">
-                                <div>
-                                    <p class="lc-teacher-name">{{ $teacher->name }}</p>
-                                    <p class="lc-meta-list mb-0">
-                                        <a href="mailto:{{ $teacher->email }}">{{ $teacher->email }}</a><br>
-                                        <span>{{ $teacher->phone }}</span>
-                                    </p>
-                                </div>
+                        <h2>Prowadzący</h2>
+                        <dl class="lc-facts lc-facts--open">
+                            <div>
+                                <dt>Lektor</dt>
+                                <dd>{{ $teacher->name }}</dd>
                             </div>
-                        </div>
+                            <div>
+                                <dt>E-mail</dt>
+                                <dd><a href="mailto:{{ $teacher->email }}">{{ $teacher->email }}</a></dd>
+                            </div>
+                            @if ($teacher->phone)
+                                <div>
+                                    <dt>Telefon</dt>
+                                    <dd>{{ $teacher->phone }}</dd>
+                                </div>
+                            @endif
+                        </dl>
                     @endif
                 </div>
             </div>
         </div>
     </main>
 
-    @include('layouts.footer', ['fixedBottom' => false])
+    @include('layouts.footer')
 </body>
 </html>

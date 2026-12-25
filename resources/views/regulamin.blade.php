@@ -25,7 +25,6 @@
         @include('layouts.breadcrumbs', ['crumbs' => [['label' => 'Regulamin']]])
 
         <div class="lc-section-head">
-            <p class="lc-eyebrow">Dokumenty</p>
             <h1>Regulamin serwisu</h1>
             <p>
                 Zasady korzystania z serwisu languageCourses.
@@ -35,7 +34,8 @@
 
         {{-- Table of contents: lets keyboard and screen reader users jump
              straight to a clause instead of walking the whole document. --}}
-        <nav class="lc-form-card lc-toc mb-5" aria-labelledby="toc-heading">
+        <div class="lc-split lc-split--toc">
+        <nav class="lc-toc" aria-labelledby="toc-heading">
             <h2 id="toc-heading">Spis treści</h2>
             <ol class="lc-meta-list">
                 <li><a href="#rozdzial-1">1. Rejestracja</a></li>
@@ -121,9 +121,10 @@
                 </ul>
             </section>
         </div>
+        </div>
     </div>
 </main>
 
-@include('layouts.footer', ['fixedBottom' => false])
+@include('layouts.footer')
 </body>
 </html>

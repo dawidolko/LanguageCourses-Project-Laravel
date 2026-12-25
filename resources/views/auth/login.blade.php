@@ -74,7 +74,7 @@
     </div>
 </main>
 
-@include('layouts.footer', ['fixedBottom' => false])
+@include('layouts.footer')
 
 <script>
     // Client-side pre-check. Server-side validation remains authoritative; this
@@ -124,8 +124,8 @@
                 setError(email, null);
             }
 
-            if (password.value.length < 8) {
-                setError(password, 'Hasło musi mieć co najmniej 8 znaków.');
+            if (password.value === '') {
+                setError(password, 'Wpisz hasło.');
                 firstInvalid = firstInvalid || password;
             } else {
                 setError(password, null);
