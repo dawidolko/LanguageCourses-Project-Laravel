@@ -31,6 +31,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - The application sends the security headers itself, not only the demo container. The development containers listen on this computer only.
 
 ### Fixed
+- After an update, a browser that had visited before could show the new pages with the old stylesheet. The addresses of styles and scripts now change with their content.
 - Names with Polish letters, a hyphen or an apostrophe can be saved in the settings.
 - The course list no longer fails on an address like `?name[]=a`, and `%` or `_` in the search is an ordinary character.
 - Polish plural forms: "2 lekcje", "3 kursy".

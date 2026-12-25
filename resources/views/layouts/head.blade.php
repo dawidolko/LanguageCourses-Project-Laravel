@@ -70,10 +70,10 @@
     <link rel="preload" href="{{ asset('fonts/lexend-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/literata-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/coursesStyle.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('css/coursesStyle.css') }}">
 
-    <script defer src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+    <script defer src="{{ \App\Support\Assets::url('js/bootstrap.bundle.min.js') }}"></script>
 
     {{-- Structured data. Views pass a single schema array or a list of them.
 
@@ -86,5 +86,5 @@
             <script type="application/ld+json">{!! \App\Support\Seo::jsonLd($schema) !!}</script>
         @endforeach
     @endisset
-    <script src="/a11y/a11y-panel.js" data-accent="#2f3fbf" defer></script>
+    <script src="{{ \App\Support\Assets::url('a11y/a11y-panel.js') }}" data-accent="#2f3fbf" defer></script>
 </head>
