@@ -8,6 +8,7 @@
       $pageTitle        - required, the <title>
       $metaDescription  - unique description for this page
       $metaImage        - absolute or relative URL of the social sharing image
+      $metaImageAlt     - what the social image shows, for a page with its own image
       $canonical        - override the canonical URL (defaults to current URL)
       $robots           - e.g. 'noindex, nofollow' for private pages
       $jsonLd           - an array (or array of arrays) rendered as JSON-LD
@@ -17,7 +18,8 @@
     $metaTitle = $pageTitle ?? $siteName;
     $metaDescription = $metaDescription
         ?? 'Kursy językowe online w languageCourses: plan lekcji i lektor znani przed zapisem, a datę rozpoczęcia wybierasz sam. Zapisz się online.';
-    $metaImageUrl = isset($metaImage) ? url($metaImage) : asset('storage/img/logo.png');
+    $metaImageUrl = isset($metaImage) ? url($metaImage) : asset('og-image.jpg');
+    $metaImageUrlAlt = $metaImageAlt ?? (isset($metaImage) ? $metaTitle : 'Strona główna languageCourses: hasło „Naucz się języka, którego naprawdę użyjesz” obok kartek z powitaniami w trzech językach');
     $canonicalUrl = $canonical ?? url()->current();
     $metaRobots = config('demo.enabled') && ! config('demo.index') ? 'noindex, nofollow' : ($robots ?? 'index, follow');
 @endphp
@@ -44,12 +46,19 @@
     <meta property="og:description" content="{{ $metaDescription }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:image" content="{{ $metaImageUrl }}">
+    @empty($metaImage)
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+    @endempty
+    <meta property="og:image:alt" content="{{ $metaImageUrlAlt }}">
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $metaTitle }}">
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $metaImageUrl }}">
+    <meta name="twitter:image:alt" content="{{ $metaImageUrlAlt }}">
 
     {{-- A 64 px copy of the logo: the original is 1024 px and about 700 kB,
          which every page downloaded just for the tab icon. --}}

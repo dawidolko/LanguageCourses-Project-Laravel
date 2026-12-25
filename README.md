@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://languagecourses.dawidolko.pl/"><img src="docs/readme/share-banner.jpg" alt="Language Courses: the home page with cards that greet in three languages, above a band with the name and languagecourses.dawidolko.pl" width="100%"></a>
+</p>
+
+<p align="center">
   <a href="https://youtu.be/Rjnw00AN1Xw"><img src="docs/readme/banner.webp" alt="Language Courses: the flags of the languages in the course catalogue" width="100%"></a>
 </p>
 

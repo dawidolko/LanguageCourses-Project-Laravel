@@ -7,6 +7,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 ### Added
 - `deploy/`: a public demo in one small container with SQLite, reset to the sample data every night.
 - Demo mode: a one-click sample account, no registration, and no visitor's text or file is stored.
+- Shared links show a picture of the site above a band with the logo, the name and the address, instead of the plain logo.
 - Sign-in is limited to five tries a minute for one account.
 
 ### Changed
