@@ -29,7 +29,7 @@
                          binding here must use "name" as well. --}}
                     <div class="lc-field">
                         <label for="name">Imię i nazwisko</label>
-                        <input id="name" name="name" type="text" autocomplete="name"
+                        <input id="name" name="name" type="text" maxlength="100" autocomplete="name"
                                class="form-control @error('name') is-invalid @enderror"
                                value="{{ old('name') }}" required
                                @error('name') aria-invalid="true" aria-describedby="name-error" @enderror>
@@ -40,7 +40,7 @@
 
                     <div class="lc-field">
                         <label for="email">Adres e-mail</label>
-                        <input id="email" name="email" type="email" autocomplete="email"
+                        <input id="email" name="email" type="email" maxlength="255" autocomplete="email"
                                class="form-control @error('email') is-invalid @enderror"
                                value="{{ old('email') }}" required
                                @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
@@ -51,7 +51,7 @@
 
                     <div class="lc-field">
                         <label for="password">Hasło</label>
-                        <input id="password" name="password" type="password" autocomplete="new-password"
+                        <input id="password" name="password" type="password" maxlength="72" autocomplete="new-password"
                                class="form-control @error('password') is-invalid @enderror" required
                                aria-describedby="password-hint @error('password') password-error @enderror">
                         {{-- Stating the rules up front (WCAG 3.3.2) rather than
@@ -66,7 +66,7 @@
 
                     <div class="lc-field">
                         <label for="password_confirmation">Potwierdź hasło</label>
-                        <input id="password_confirmation" name="password_confirmation" type="password"
+                        <input id="password_confirmation" name="password_confirmation" type="password" maxlength="72"
                                autocomplete="new-password" class="form-control" required
                                aria-describedby="password-confirmation-hint">
                         <span class="lc-hint" id="password-confirmation-hint">Wpisz ponownie to samo hasło.</span>

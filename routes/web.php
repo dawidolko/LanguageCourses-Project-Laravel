@@ -5,10 +5,12 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CoursesController;
 use App\Http\Controllers\DemoController;
+use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PagesController;
+use App\Http\Controllers\PlacementController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\UsersController;
-
 use App\Http\Middleware\IsAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +24,20 @@ Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 Route::get('/courses', [CoursesController::class, 'index'])->name('courses.index');
 Route::get('/courses/{id}', [CoursesController::class, 'show'])->whereNumber('id')->name('courses.show');
+
+Route::controller(PagesController::class)->group(function () {
+    Route::get('/poziomy', 'levels')->name('levels');
+    Route::get('/lektorzy', 'teachers')->name('teachers');
+    Route::get('/rozmowki', 'phrases')->name('phrases');
+    Route::get('/autorzy-zdjec', 'credits')->name('credits');
+});
+
+/* The placement test only reads: the answers are in the address and nothing is saved. */
+Route::controller(PlacementController::class)->prefix('test-poziomujacy')->group(function () {
+    Route::get('/', 'index')->name('placement.index');
+    Route::get('/{slug}', 'show')->where('slug', '[a-z]+')->name('placement.show');
+    Route::get('/{slug}/wynik', 'result')->where('slug', '[a-z]+')->name('placement.result');
+});
 
 Route::controller(AuthController::class)->group(function () {
     Route::get('/auth/login', 'login')->name('login');
@@ -38,6 +54,12 @@ Route::post('/demo/login', [DemoController::class, 'login'])->name('demo.login')
 Route::middleware(['auth'])->group(function () {
     Route::get('/user/settings', [UsersController::class, 'showSettings'])->name('user.settings');
     Route::get('/profile', [UsersController::class, 'showProfile'])->name('user.profile');
+    Route::controller(EnrollmentController::class)->prefix('profile/zapisy/{id}')->whereNumber('id')->group(function () {
+        Route::get('/', 'show')->name('user.enrollment');
+        Route::get('/potwierdzenie', 'confirmation')->name('user.enrollment.confirmation');
+        Route::get('/plan.ics', 'calendar')->name('user.enrollment.calendar');
+        Route::delete('/', 'cancel')->name('user.enrollment.cancel');
+    });
     Route::get('/cart', [CartController::class, 'showCart'])->name('user.cart');
     Route::post('/cart/add/{course_id}', [CartController::class, 'addToCart'])->name('cart.add');
     Route::post('/cart/update/{course_id}', [CartController::class, 'updateCart'])->name('cart.update');
@@ -55,11 +77,17 @@ Route::middleware(['auth', IsAdmin::class])->group(function () {
     Route::delete('/admin/users/{id}', [AdminController::class, 'deleteUser'])->name('admin.users.delete');
 
     Route::get('/admin/courses', [AdminController::class, 'courses'])->name('admin.courses');
+    Route::get('/admin/courses/create', [AdminController::class, 'createCourse'])->name('admin.createCourse');
+    Route::get('/admin/courses/{id}/edit', [AdminController::class, 'editCourse'])->name('admin.editCourse');
     Route::post('/admin/courses', [AdminController::class, 'addCourse'])->name('admin.addCourse');
     Route::put('/admin/courses/{id}', [AdminController::class, 'updateCourse'])->name('admin.updateCourse');
     Route::delete('/admin/courses/{id}', [AdminController::class, 'deleteCourse'])->name('admin.deleteCourse');
     Route::post('/admin/lessons', [AdminController::class, 'addLesson'])->name('admin.addLesson');
+    Route::put('/admin/lessons/{id}', [AdminController::class, 'updateLesson'])->name('admin.updateLesson');
+    Route::delete('/admin/lessons/{id}', [AdminController::class, 'deleteLesson'])->name('admin.deleteLesson');
+    Route::get('/admin/teachers', [AdminController::class, 'teachers'])->name('admin.teachers');
     Route::post('/admin/teachers', [AdminController::class, 'addTeacher'])->name('admin.addTeacher');
+    Route::put('/admin/teachers/{id}', [AdminController::class, 'updateTeacher'])->name('admin.updateTeacher');
 
     Route::get('/admin/enrollments', [AdminController::class, 'enrollments'])->name('admin.enrollment');
     Route::get('/admin/enrollments/{id}/edit', [AdminController::class, 'editEnrollment'])->name('admin.enrollments.edit');

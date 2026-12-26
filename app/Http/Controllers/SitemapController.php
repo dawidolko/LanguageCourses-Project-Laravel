@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Support\PlacementTest;
 use Illuminate\Http\Response;
 
 /**
@@ -13,7 +14,7 @@ use Illuminate\Http\Response;
 class SitemapController extends Controller
 {
     /** Keep in step with the "Ostatnia aktualizacja" date in regulamin.blade.php. */
-    private const TERMS_UPDATED = '2024-01-01';
+    private const TERMS_UPDATED = '2026-12-26';
 
     /**
      * XML sitemap covering the public pages plus every course detail page.
@@ -38,6 +39,18 @@ class SitemapController extends Controller
                 'priority' => '0.9',
                 'lastmod' => $catalogueUpdated,
             ],
+            ...array_map(fn (string $page) => [
+                'loc' => route($page),
+                'changefreq' => 'monthly',
+                'priority' => '0.6',
+                'lastmod' => $catalogueUpdated,
+            ], ['placement.index', 'levels', 'teachers', 'phrases', 'credits']),
+            ...array_map(fn (string $slug) => [
+                'loc' => route('placement.show', $slug),
+                'changefreq' => 'yearly',
+                'priority' => '0.5',
+                'lastmod' => $catalogueUpdated,
+            ], array_keys(PlacementTest::languages())),
             [
                 'loc' => route('regulamin'),
                 'changefreq' => 'yearly',

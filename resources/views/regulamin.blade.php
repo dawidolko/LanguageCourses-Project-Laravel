@@ -28,7 +28,7 @@
             <h1>Regulamin serwisu</h1>
             <p>
                 Zasady korzystania z serwisu languageCourses.
-                Ostatnia aktualizacja: <time datetime="2024-01-01">1 stycznia 2024</time>.
+                Ostatnia aktualizacja: <time datetime="2026-12-26">26 grudnia 2026</time>.
             </p>
         </div>
 
@@ -62,17 +62,17 @@
             <section aria-labelledby="rozdzial-2">
                 <h2 id="rozdzial-2">2. Wybór kursów</h2>
                 <ul>
-                    <li>Użytkownicy mają dostęp do szerokiej oferty darmowych kursów językowych dostępnych na platformie languageCourses.</li>
-                    <li>Kursy mogą być dodawane do koszyka w celu późniejszego zapisania się.</li>
+                    <li>Strona kursu podaje poziom, program, liczbę godzin, lektora i cenę.</li>
+                    <li>Kurs można dodać do koszyka i wrócić do niego później, zanim potwierdzi się zapis.</li>
                 </ul>
             </section>
 
             <section aria-labelledby="rozdzial-3">
                 <h2 id="rozdzial-3">3. Zapis na kurs i uczestnictwo</h2>
                 <ul>
-                    <li>Zapis na kurs jest możliwy przez skompletowanie zamówienia i potwierdzenie zapisu.</li>
-                    <li>Po zapisaniu się na kurs, użytkownik otrzymuje potwierdzenie wraz z szczegółami dotyczącymi terminu rozpoczęcia kursu.</li>
-                    <li>Maksymalny czas uczestnictwa w jednym kursie wynosi 6 miesięcy, chyba że określono inaczej.</li>
+                    <li>Zapis powstaje po potwierdzeniu koszyka. Serwis pokazuje cenę kursu, ale nie pobiera płatności.</li>
+                    <li>Po zapisie uczestnik znajduje w swoim panelu plan lekcji z datami i potwierdzenie do wydruku.</li>
+                    <li>Kurs można zacząć najpóźniej sześć miesięcy od dnia zapisu.</li>
                 </ul>
             </section>
 
@@ -102,7 +102,7 @@
             <section aria-labelledby="rozdzial-7">
                 <h2 id="rozdzial-7">7. Zakończenie uczestnictwa</h2>
                 <ul>
-                    <li>Użytkownik może zakończyć uczestnictwo w kursie w dowolnym momencie, informując o tym administrację languageCourses.</li>
+                    <li>Zapis, który czeka na zatwierdzenie, uczestnik wycofuje sam w swoim panelu. Później rezygnację zgłasza lektorowi.</li>
                 </ul>
             </section>
 

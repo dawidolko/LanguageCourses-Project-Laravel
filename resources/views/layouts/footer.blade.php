@@ -10,14 +10,36 @@
             <div>
                 <h2>languageCourses</h2>
                 <p>Kursy językowe online. Plan lekcji i lektora poznajesz przed zapisem, a datę rozpoczęcia wybierasz sam.</p>
+                <p>Szkoła, lektorzy i zapisy są zmyślone. To projekt programistyczny Dawida Olko z otwartym kodem.</p>
             </div>
 
             <div>
-                <h2>Serwis</h2>
+                <h2>Kursy</h2>
                 <ul>
-                    <li><a href="{{ route('home') }}">Strona główna</a></li>
                     <li><a href="{{ route('courses.index') }}">Wszystkie kursy</a></li>
+                    <li><a href="{{ route('home') }}#starty">Najbliższe starty</a></li>
+                    <li><a href="{{ route('placement.index') }}">Test poziomujący</a></li>
+                    <li><a href="{{ route('levels') }}">Poziomy od A1 do C1</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2>Szkoła</h2>
+                <ul>
+                    <li><a href="{{ route('teachers') }}">Lektorzy</a></li>
+                    <li><a href="{{ route('phrases') }}">Rozmówki</a></li>
+                    <li><a href="{{ route('home') }}#pytania">Pytania i odpowiedzi</a></li>
                     <li><a href="{{ route('regulamin') }}">Regulamin</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2>Projekt</h2>
+                <ul>
+                    <li><a href="https://github.com/dawidolko/LanguageCourses-Project-Laravel" rel="noopener">Kod źródłowy na GitHubie</a></li>
+                    <li><a href="{{ route('credits') }}">Autorzy zdjęć i licencje</a></li>
+                    <li><a href="https://github.com/sponsors/dawidolko" rel="noopener">Wesprzyj przez GitHub Sponsors</a></li>
+                    <li><a href="https://buycoffee.to/dawidolko" rel="noopener">Postaw kawę na buycoffee.to</a></li>
                 </ul>
             </div>
 
@@ -55,20 +77,7 @@
         </div>
 
         <div class="lc-footer-bottom">
-            <p>&copy; {{ date('Y') }} languageCourses. Wszelkie prawa zastrzeżone.</p>
-            <p><a href="{{ route('regulamin') }}">Regulamin serwisu</a></p>
+            <p>Autor: <a href="https://dawidolko.pl" rel="noopener">Dawid Olko</a>. Kod na licencji MIT, zdjęcia na <a href="{{ route('credits') }}">licencjach autorów</a>.</p>
         </div>
     </div>
 </footer>
-
-<script>
-    // Show any server-rendered toasts once Bootstrap's bundle has parsed.
-    document.addEventListener('DOMContentLoaded', function () {
-        if (typeof bootstrap === 'undefined') {
-            return;
-        }
-        document.querySelectorAll('.toast').forEach(function (toastEl) {
-            new bootstrap.Toast(toastEl).show();
-        });
-    });
-</script>

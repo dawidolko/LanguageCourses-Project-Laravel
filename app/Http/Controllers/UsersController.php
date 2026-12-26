@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Enrollment;
+use App\Support\Timetable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-
 
 class UsersController extends Controller
 {
@@ -23,9 +23,14 @@ class UsersController extends Controller
     public function showProfile()
     {
         $user = Auth::user();
-        $enrollments = Enrollment::where('user_id', $user->id)->with('lessons.course.teacher')->get();
+        $enrollments = $user->enrollments()->with('lessons.course.teacher')->latest('lesson_date')->latest('id')->paginate(10);
+        $plans = $enrollments->getCollection()->mapWithKeys(fn (Enrollment $enrollment) => [$enrollment->id => $enrollment->plan()]);
+        $upcoming = $user->enrollments()->open()->with('lessons.course')->latest('id')->limit(30)->get()
+            ->flatMap(fn (Enrollment $enrollment) => array_map(fn (array $entry) => $entry + ['enrollment' => $enrollment], $enrollment->plan()))
+            ->filter(fn (array $entry) => $entry['end']->gt(Timetable::now()))
+            ->sortBy(fn (array $entry) => $entry['start']->getTimestamp())->take(6)->values();
 
-        return view('user.profile', compact('user', 'enrollments'));
+        return view('user.profile', compact('user', 'enrollments', 'plans', 'upcoming'));
     }
 
     public function updateName(Request $request)

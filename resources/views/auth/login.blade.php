@@ -36,7 +36,7 @@
 
                     <div class="lc-field">
                         <label for="email">Adres e-mail</label>
-                        <input id="email" name="email" type="email" autocomplete="email"
+                        <input id="email" name="email" type="email" maxlength="255" autocomplete="email"
                                class="form-control @error('email') is-invalid @enderror"
                                value="{{ old('email') }}" required {{ config('demo.enabled') ? '' : 'autofocus' }}
                                @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
@@ -47,7 +47,7 @@
 
                     <div class="lc-field">
                         <label for="password">Hasło</label>
-                        <input id="password" name="password" type="password" autocomplete="current-password"
+                        <input id="password" name="password" type="password" maxlength="255" autocomplete="current-password"
                                class="form-control @error('password') is-invalid @enderror" required
                                @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
                         @error('password')

@@ -28,8 +28,8 @@
             @if (empty($cartItems))
                 <div class="lc-empty">
                     <h2>Twój koszyk jest pusty</h2>
-                    <p>Nie dodałeś jeszcze żadnego kursu. Przejrzyj ofertę i wybierz coś dla siebie.</p>
-                    <a href="{{ route('courses.index') }}" class="btn custom-btn">Przeglądaj kursy</a>
+                    <p>Otwórz stronę kursu, wybierz termin i dodaj go tutaj.</p>
+                    <a href="{{ route('courses.index') }}" class="btn custom-btn">Zobacz kursy</a>
                 </div>
             @else
                 <div class="table-responsive lc-table-stack">
@@ -39,6 +39,7 @@
                             <tr>
                                 <th scope="col">Kurs</th>
                                 <th scope="col">Data rozpoczęcia</th>
+                                <th scope="col">Cena</th>
                                 <th scope="col">Akcje</th>
                             </tr>
                         </thead>
@@ -48,12 +49,13 @@
                                 <tr>
                                     <th scope="row" class="lc-row-title">
                                         <span class="lc-who">
-                                            <img class="lc-flag" src="{{ asset('storage/img/' . $item['course']->path) }}" alt="" width="96" height="64" loading="lazy">
+                                            <x-course-picture :course="$item['course']" class="lc-thumb" sizes="96px" />
                                             <span>
                                                 <a href="{{ route('courses.show', $courseId) }}">{{ $item['course']->name }}</a>
                                                 @if ($item['course']->teacher)
-                                                    <span class="lc-who-note">Prowadzi: {{ $item['course']->teacher->name }}</span>
+                                                    <span class="lc-who-note">Prowadzi {{ $item['course']->teacher->name }}</span>
                                                 @endif
+                                                <span class="lc-who-note">{{ \App\Support\Polish::lessons($item['course']->lessons->count()) }}, {{ \App\Support\Polish::hours($item['course']->minutes()) }}</span>
                                             </span>
                                         </span>
                                     </th>
@@ -69,7 +71,16 @@
                                                data-save="{{ route('cart.update', ['course_id' => $courseId]) }}"
                                                @error($field) aria-invalid="true" aria-describedby="{{ $field }}-error" @enderror>
                                         <span class="lc-field-error" id="{{ $field }}-error" @unless ($errors->has($field)) hidden @endunless>{{ $errors->first($field) }}</span>
+                                        <span class="lc-hint" id="{{ $field }}-first" role="status">{{ $item['first_lesson'] ?? '' }}</span>
+                                        @if ($item['starts'])
+                                            <span class="lc-date-chips">
+                                                @foreach ($item['starts'] as $start)
+                                                    <button type="button" class="lc-chip" data-set-date="{{ $start->toDateString() }}" aria-controls="{{ $field }}" hidden><span class="lc-visually-hidden">Ustaw start: </span>{{ $start->locale('pl')->isoFormat('D MMMM') }}</button>
+                                                @endforeach
+                                            </span>
+                                        @endif
                                     </td>
+                                    <td data-label="Cena" class="lc-price">{{ \App\Support\Polish::price($item['course']->price) }}</td>
                                     <td class="lc-row-actions-cell">
                                         <form method="POST" action="{{ route('cart.remove', ['course_id' => $courseId]) }}">
                                             @csrf
@@ -87,10 +98,13 @@
 
                 <form id="checkout-form" class="lc-checkout" action="{{ route('cart.checkout') }}" method="POST">
                     @csrf
-                    <p id="cart-status" role="status">Zapis potwierdzisz jednym przyciskiem dla wszystkich kursów w koszyku.</p>
+                    <div>
+                        <p class="lc-checkout-total">Razem <strong>{{ \App\Support\Polish::price($total) }}</strong></p>
+                        <p id="cart-status" role="status">To cena kursów. Serwis nie pobiera płatności.</p>
+                    </div>
                     <div class="lc-row-actions">
-                        <a href="{{ route('courses.index') }}" class="btn lc-btn-secondary">Dodaj kolejny kurs</a>
-                        <button type="submit" class="btn custom-btn">Zapisz się</button>
+                        <a href="{{ route('courses.index') }}" class="btn lc-btn-secondary">Dodaj następny kurs</a>
+                        <button type="submit" class="btn custom-btn">Potwierdź zapis</button>
                     </div>
                 </form>
             @endif
@@ -114,7 +128,9 @@
                     return;
                 }
 
-                var message = answer.ok ? '' : Object.values((await answer.json()).errors)[0][0];
+                var data = await answer.json();
+                var message = answer.ok ? '' : Object.values(data.errors)[0][0];
+                document.getElementById(input.id + '-first').textContent = answer.ok ? data.first_lesson : '';
                 error.textContent = message;
                 error.hidden = !message;
                 input.classList.toggle('is-invalid', Boolean(message));

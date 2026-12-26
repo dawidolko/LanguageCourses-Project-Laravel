@@ -4,15 +4,31 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Course;
 use App\Models\User;
 
 class AuthController extends Controller
 {
-    public function login()
+    /**
+     * A visitor who chose a course (kurs) and a start (termin) comes back to that course after signing in. The address
+     * is built here from a number and a date, so it can never lead to another site.
+     */
+    public function login(Request $request)
     {
-        if (Auth::check()) {
-            return redirect()->route('home');
+        $course = $request->query('kurs');
+        $date = $request->query('termin');
+        $back = null;
+        if (is_string($course) && ctype_digit($course) && Course::whereKey($course)->exists()) {
+            $chosen = is_string($date) && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date) ? ['termin' => $date] : [];
+            $back = route('courses.show', ['id' => (int) $course] + $chosen);
         }
+        if (Auth::check()) {
+            return redirect()->to($back ?? route('home'));
+        }
+        if ($back) {
+            redirect()->setIntendedUrl($back);
+        }
+
         return view('auth.login');
     }
 

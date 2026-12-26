@@ -17,5 +17,6 @@ return [
         'demo.login',
         'logout',
         'cart.*',
+        'user.enrollment.cancel',
     ],
 ];

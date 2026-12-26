@@ -1,9 +1,7 @@
 {{--
-    Admin dashboard (/admin).
-
-    Totals for courses, users and enrolments, a link to each admin section and
-    the five newest enrolments. Uses the same shell, cards and table styles as
-    the other admin screens.
+    Admin dashboard (/admin): the totals, each linking to its section, the
+    enrolments that wait for a decision, with the button that makes it, and the
+    newest of the others.
 --}}
 @include('layouts.html')
 
@@ -20,123 +18,59 @@
     <div class="lc-shell">
         @include('layouts.breadcrumbs', ['crumbs' => [['label' => 'Panel administratora']]])
 
-        <div class="lc-section-head">
-            <h1>Panel administratora</h1>
-            <p>Kursy, użytkownicy i zapisy w liczbach.</p>
-        </div>
+        <h1>Panel administratora</h1>
 
+        @include('layouts.demo-readonly')
         @include('layouts.session-error')
 
-        <section aria-labelledby="admin-stats-heading">
-            <h2 id="admin-stats-heading" class="lc-visually-hidden">Liczby</h2>
-            <dl class="lc-admin-stats">
-                <div class="lc-admin-stat">
-                    <dt>Kursy</dt>
-                    <dd>
-                        <span class="lc-admin-stat-value">{{ $stats['courses'] }}</span>
-                        <span class="lc-hint">Lektorów: {{ $stats['teachers'] }}</span>
-                    </dd>
-                </div>
-                <div class="lc-admin-stat">
-                    <dt>Użytkownicy</dt>
-                    <dd>
-                        <span class="lc-admin-stat-value">{{ $stats['users'] }}</span>
-                        <span class="lc-hint">Konta z dostępem do serwisu</span>
-                    </dd>
-                </div>
-                <div class="lc-admin-stat">
-                    <dt>Zapisy</dt>
-                    <dd>
-                        <span class="lc-admin-stat-value">{{ $stats['enrollments'] }}</span>
-                        <span class="lc-hint">Oczekujące: {{ $stats['pending'] }}</span>
-                    </dd>
-                </div>
-            </dl>
-        </section>
+        <ul class="lc-totals" aria-label="Sekcje panelu">
+            @foreach ([
+                ['admin.enrollment', $stats['enrollments'], ['zapis', 'zapisy', 'zapisów'], 'Czekają na decyzję: '.$stats['pending']],
+                ['admin.courses', $stats['courses'], ['kurs', 'kursy', 'kursów'], \App\Support\Polish::lessons($stats['lessons']).' w programach'],
+                ['admin.teachers', $stats['teachers'], ['lektor', 'lektorów', 'lektorów'], 'Dane i opisy na stronie'],
+                ['admin.users', $stats['users'], ['konto', 'konta', 'kont'], 'Dane i uprawnienia'],
+            ] as [$route, $count, $words, $note])
+                <li>
+                    <a href="{{ route($route) }}"><b>{{ $count }}</b> {{ \App\Support\Polish::plural($count, ...$words) }}</a>
+                    <span>{{ $note }}</span>
+                </li>
+            @endforeach
+        </ul>
 
-        <section class="lc-admin-block" aria-labelledby="admin-sections-heading">
-            <h2 id="admin-sections-heading">Sekcje panelu</h2>
-            <ul class="lc-admin-links">
-                <li>
-                    <a href="{{ route('admin.courses') }}" class="lc-admin-link">
-                        <span class="lc-feature-icon" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
-                        <span>
-                            <strong>Oferta</strong>
-                            <span>Dodawaj kursy, lekcje i lektorów, zmieniaj opisy i zdjęcia.</span>
-                        </span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.users') }}" class="lc-admin-link">
-                        <span class="lc-feature-icon" aria-hidden="true"><i class="bi bi-person"></i></span>
-                        <span>
-                            <strong>Użytkownicy</strong>
-                            <span>Zmieniaj dane kont i nadawaj uprawnienia administratora.</span>
-                        </span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.enrollment') }}" class="lc-admin-link">
-                        <span class="lc-feature-icon" aria-hidden="true"><i class="bi bi-calendar2-check"></i></span>
-                        <span>
-                            <strong>Zapisy</strong>
-                            <span>Przeglądaj zapisy na kursy, zmieniaj ich status i terminy.</span>
-                        </span>
-                    </a>
-                </li>
-            </ul>
-        </section>
-
-        <section class="lc-admin-block" aria-labelledby="admin-latest-heading">
-            <h2 id="admin-latest-heading">Najnowsze zapisy</h2>
-            @if ($latestEnrollments->isEmpty())
-                <div class="lc-empty">
-                    <h3>Brak zapisów</h3>
-                    <p>Nikt nie zapisał się jeszcze na żaden kurs.</p>
-                </div>
+        <section class="lc-section" aria-labelledby="admin-pending-heading">
+            <h2 id="admin-pending-heading">Czekają na decyzję</h2>
+            @if ($pendingEnrollments->isEmpty())
+                <p>Wszystkie zapisy są rozpatrzone.</p>
             @else
-                <div class="table-responsive lc-table-stack">
-                    <table class="table">
-                        <caption>Pięć ostatnio utworzonych zapisów na kursy.</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Zapis</th>
-                                <th scope="col">Użytkownik</th>
-                                <th scope="col">Kurs</th>
-                                <th scope="col">Data rozpoczęcia</th>
-                                <th scope="col">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($latestEnrollments as $enrollment)
-                                @php
-                                    $course = optional($enrollment->lessons->first())->course;
-                                    $lessonDate = $enrollment->lesson_date
-                                        ? \Carbon\Carbon::parse($enrollment->lesson_date)
-                                        : null;
-                                @endphp
-                                <tr>
-                                    <th scope="row" class="lc-row-title">
-                                        <a href="{{ route('admin.enrollments.edit', $enrollment->id) }}">
-                                            Zapis #{{ $enrollment->id }}
-                                            <span class="lc-visually-hidden">(edytuj zapis)</span>
-                                        </a>
-                                    </th>
-                                    <td data-label="Użytkownik"><span class="lc-who"><x-avatar :user="$enrollment->user" /><span>{{ $enrollment->user->name ?? 'Konto usunięte' }}</span></span></td>
-                                    <td data-label="Kurs">{{ $course->name ?? 'Kurs niedostępny' }}</td>
-                                    <td data-label="Data rozpoczęcia">
-                                        @if ($lessonDate)
-                                            <time datetime="{{ $lessonDate->toDateString() }}">{{ $lessonDate->format('d.m.Y') }}</time>
-                                        @else
-                                            Brak terminu
-                                        @endif
-                                    </td>
-                                    <td data-label="Status"><span class="lc-status">{{ __('status_'.$enrollment->status) }}</span></td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                <ul class="lc-decisions">
+                    @foreach ($pendingEnrollments as $enrollment)
+                        <li>
+                            <x-avatar :user="$enrollment->user" />
+                            <div>
+                                <strong>{{ $enrollment->user->name ?? 'Konto usunięte' }}</strong>
+                                <span>{{ $enrollment->course()->name ?? 'Kurs niedostępny' }}, od {{ $enrollment->lesson_date->format('d.m.Y') }}</span>
+                            </div>
+                            <div class="lc-row-actions">
+                                <form method="POST" action="{{ route('admin.enrollments.update', $enrollment->id) }}">
+                                    @csrf
+                                    @method('PUT')
+                                    <input type="hidden" name="status" value="approved">
+                                    <button type="submit" class="btn btn-info btn-sm">Zatwierdź<span class="lc-visually-hidden"> zapis {{ $enrollment->id }}</span></button>
+                                </form>
+                                <a class="btn lc-btn-secondary btn-sm" href="{{ route('admin.enrollments.edit', $enrollment->id) }}">Szczegóły<span class="lc-visually-hidden"> zapisu {{ $enrollment->id }}</span></a>
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </section>
+
+        <section class="lc-section" aria-labelledby="admin-latest-heading">
+            <h2 id="admin-latest-heading">Ostatnio rozpatrzone</h2>
+            @if ($latestEnrollments->isEmpty())
+                <p>Nie ma jeszcze rozpatrzonych zapisów.</p>
+            @else
+                @include('admin.enrollments-table', ['enrollments' => $latestEnrollments, 'caption' => 'Najnowsze zapisy, o których już zdecydowano.', 'actions' => false])
                 <p><a href="{{ route('admin.enrollment') }}">Zobacz wszystkie zapisy</a></p>
             @endif
         </section>

@@ -7,6 +7,7 @@
     "demo_login_text": "The demo has no sign-up. Enter with one click as a sample student.",
     "demo_login_button": "Enter the demo account",
     "demo_settings": "Account data cannot be changed in the demo.",
+    "demo_readonly": "In the demo the panel is read-only. Changes are not saved.",
     "login_throttled": "Too many sign-in attempts. Wait a minute and try again.",
     "status_pending": "Pending",
     "status_approved": "Approved",

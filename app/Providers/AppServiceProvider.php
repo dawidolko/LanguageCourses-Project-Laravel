@@ -57,11 +57,12 @@ class AppServiceProvider extends ServiceProvider
         });
 
         /*
-         * The course list of the header. It has its own name, because a shared
-         * `$courses` used to replace the paginator of the course page.
+         * The languages of the header menu and the number of courses in the cart. They have names of their own, because
+         * a shared `$courses` used to replace the paginator of the course page.
          */
         ViewFacade::composer('layouts.navbar', function ($view) {
-            $view->with('navCourses', Course::query()->orderBy('name')->get(['id', 'name']));
+            $view->with('navLanguages', Course::query()->selectRaw('language, count(*) as total')->groupBy('language')->orderBy('language')->pluck('total', 'language'));
+            $view->with('cartCount', count(session('cart', [])));
         });
     }
 }

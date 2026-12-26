@@ -7,6 +7,7 @@
     "demo_login_text": "W wersji pokazowej nie zakłada się kont. Wejdź jednym kliknięciem jako przykładowa kursantka.",
     "demo_login_button": "Wejdź na konto pokazowe",
     "demo_settings": "W wersji pokazowej danych konta nie można zmieniać.",
+    "demo_readonly": "W wersji pokazowej panel jest tylko do oglądania. Zmiany nie zostaną zapisane.",
     "login_throttled": "Za dużo prób logowania. Odczekaj minutę i spróbuj ponownie.",
     "status_pending": "Oczekuje",
     "status_approved": "Zatwierdzony",

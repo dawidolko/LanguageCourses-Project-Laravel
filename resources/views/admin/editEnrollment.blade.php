@@ -1,7 +1,7 @@
 @include('layouts.html')
 
 @include('layouts.head', [
-    'pageTitle' => 'Edycja zapisu #' . $enrollment->id . ' - panel administratora | languageCourses',
+    'pageTitle' => 'Edycja zapisu ' . $enrollment->id . ' - panel administratora | languageCourses',
     'metaDescription' => 'Panel administratora: edycja statusu zapisu na kurs.',
     'robots' => 'noindex, nofollow',
 ])
@@ -14,15 +14,16 @@
         @include('layouts.breadcrumbs', ['crumbs' => [
             ['label' => 'Panel administratora', 'url' => route('admin.index')],
             ['label' => 'Zapisy', 'url' => route('admin.enrollment')],
-            ['label' => 'Zapis #' . $enrollment->id],
+            ['label' => 'Zapis ' . $enrollment->id],
         ]])
 
-        <h1>Edytuj zapis #{{ $enrollment->id }}</h1>
+        <h1>Edytuj zapis {{ $enrollment->id }}</h1>
 
+        @include('layouts.demo-readonly')
         @include('layouts.session-error')
         @include('layouts.validation-error')
 
-        @php $course = $enrollment->lessons->first()?->course; @endphp
+        @php $course = $enrollment->course(); @endphp
         <div class="lc-columns">
         <section class="lc-form-card" aria-labelledby="enrollment-facts">
             <h2 id="enrollment-facts">Kto i na co</h2>
@@ -37,7 +38,15 @@
                 </div>
                 <div>
                     <dt>Data rozpoczęcia</dt>
-                    <dd>{{ $enrollment->lesson_date ? \Carbon\Carbon::parse($enrollment->lesson_date)->format('d.m.Y') : 'Brak terminu' }}</dd>
+                    <dd>{{ $enrollment->lesson_date->format('d.m.Y') }}</dd>
+                </div>
+                <div>
+                    <dt>Lekcje</dt>
+                    <dd>{{ $enrollment->lessons->count() }}</dd>
+                </div>
+                <div>
+                    <dt>Cena</dt>
+                    <dd>{{ \App\Support\Polish::price($enrollment->price) }}</dd>
                 </div>
             </dl>
         </section>
@@ -59,7 +68,7 @@
                             </option>
                         @endforeach
                     </select>
-                    <span class="lc-hint" id="status-hint">Zmiana statusu jest widoczna w profilu użytkownika.</span>
+                    <span class="lc-hint" id="status-hint">Zmianę statusu widać od razu na liście kursów tej osoby.</span>
                     @error('status')
                         <span class="invalid-feedback" id="status-error">{{ $message }}</span>
                     @enderror

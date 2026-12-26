@@ -15,79 +15,28 @@
 
         <h1>Zapisy na kursy</h1>
 
+        @include('layouts.demo-readonly')
         @include('layouts.session-error')
         @include('layouts.validation-error')
 
+        <nav class="lc-tabs" aria-label="Status zapisów">
+            <a href="{{ route('admin.enrollment') }}" @if (! $status) aria-current="page" @endif>Wszystkie ({{ $counts->sum() }})</a>
+            @foreach (\App\Models\Enrollment::STATUSES as $option)
+                <a href="{{ route('admin.enrollment', ['status' => $option]) }}" @if ($status === $option) aria-current="page" @endif>{{ __('status_'.$option) }} ({{ $counts[$option] ?? 0 }})</a>
+            @endforeach
+        </nav>
+
         @if ($enrollments->isEmpty())
             <div class="lc-empty">
-                <h2>Brak zapisów</h2>
-                <p>Nikt nie zapisał się jeszcze na żaden kurs.</p>
-                <a href="{{ route('admin.courses') }}" class="btn custom-btn">Przejdź do kursów</a>
+                <h2>Nie ma takich zapisów</h2>
+                <p>{{ $status ? 'Wybierz inny status powyżej.' : 'Nikt nie zapisał się jeszcze na żaden kurs.' }}</p>
             </div>
         @else
-            <div class="table-responsive lc-table-stack">
-                <table class="table">
-                    <caption>Wszystkie zapisy na kursy wraz z datą rozpoczęcia i statusem.</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Zapis</th>
-                            <th scope="col">Użytkownik</th>
-                            <th scope="col">Kurs</th>
-                            <th scope="col">Data rozpoczęcia</th>
-                            <th scope="col">Status</th>
-                            <th scope="col">Akcje</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($enrollments as $enrollment)
-                            @php
-                                $course = optional($enrollment->lessons->first())->course;
-                                $lessonDate = $enrollment->lesson_date
-                                    ? \Carbon\Carbon::parse($enrollment->lesson_date)
-                                    : null;
-                            @endphp
-                            <tr>
-                                <th scope="row" class="lc-row-title">#{{ $enrollment->id }}</th>
-                                <td data-label="Użytkownik"><span class="lc-who"><x-avatar :user="$enrollment->user" /><span>{{ $enrollment->user->name ?? 'Konto usunięte' }}</span></span></td>
-                                <td data-label="Kurs">{{ $course->name ?? 'Kurs niedostępny' }}</td>
-                                <td data-label="Data rozpoczęcia">
-                                    @if ($lessonDate)
-                                        <time datetime="{{ $lessonDate->toDateString() }}">
-                                            {{ $lessonDate->format('d.m.Y') }}
-                                        </time>
-                                    @else
-                                        Brak terminu
-                                    @endif
-                                </td>
-                                <td data-label="Status"><span class="lc-status">{{ __('status_'.$enrollment->status) }}</span></td>
-                                <td class="lc-row-actions-cell">
-                                    <div class="lc-row-actions">
-                                        <a href="{{ route('admin.enrollments.edit', $enrollment->id) }}"
-                                           class="btn btn-info btn-sm">
-                                            Edytuj
-                                            <span class="lc-visually-hidden">zapis numer {{ $enrollment->id }}</span>
-                                        </a>
-                                        <form action="{{ route('admin.enrollments.delete', $enrollment->id) }}"
-                                              method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm"
-                                                    onclick="return confirm('Czy na pewno chcesz usunąć ten zapis?')">
-                                                Usuń
-                                                <span class="lc-visually-hidden">zapis numer {{ $enrollment->id }}</span>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
+            @include('admin.enrollments-table', ['caption' => 'Zapisy od najnowszego, z datą rozpoczęcia i statusem.', 'actions' => true])
 
             @if ($enrollments->hasPages())
                 <nav aria-label="Paginacja listy zapisów">
-                    {{ $enrollments->onEachSide(1)->withQueryString()->links('vendor.pagination.accessible') }}
+                    {{ $enrollments->onEachSide(1)->appends(array_filter(['status' => $status]))->links('vendor.pagination.accessible') }}
                 </nav>
             @endif
         @endif

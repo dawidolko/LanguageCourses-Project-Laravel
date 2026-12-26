@@ -12,7 +12,7 @@
 <main id="main-content">
     <div class="lc-shell">
         @include('layouts.breadcrumbs', ['crumbs' => [
-            ['label' => 'Mój profil', 'url' => route('user.profile')],
+            ['label' => 'Moje kursy', 'url' => route('user.profile')],
             ['label' => 'Ustawienia'],
         ]])
 
@@ -38,7 +38,7 @@
 
                         <div class="lc-field">
                             <label for="name">Imię i nazwisko</label>
-                            <input @disabled(config('demo.enabled')) id="name" name="name" type="text" autocomplete="name"
+                            <input @disabled(config('demo.enabled')) id="name" name="name" type="text" maxlength="100" autocomplete="name"
                                    class="form-control @error('name') is-invalid @enderror"
                                    value="{{ old('name', Auth::user()->name) }}" required
                                    aria-describedby="name-hint @error('name') name-error @enderror">
@@ -57,7 +57,7 @@
                     <h2 id="avatar-heading">Awatar</h2>
                     <p class="lc-who">
                         <x-avatar :user="Auth::user()" size="lg" />
-                        <span>Widać go w nagłówku i w Twoim profilu.</span>
+                        <span>Widać go w nagłówku i na liście twoich kursów.</span>
                     </p>
 
                     <form method="POST" action="{{ route('user.update_avatar') }}"
@@ -94,7 +94,7 @@
 
                         <div class="lc-field">
                             <label for="current_password">Obecne hasło</label>
-                            <input @disabled(config('demo.enabled')) id="current_password" name="current_password" type="password"
+                            <input @disabled(config('demo.enabled')) id="current_password" name="current_password" type="password" maxlength="255"
                                    autocomplete="current-password"
                                    class="form-control @error('current_password') is-invalid @enderror" required
                                    @error('current_password') aria-invalid="true" aria-describedby="current-password-error" @enderror>
@@ -105,7 +105,7 @@
 
                         <div class="lc-field">
                             <label for="new_password">Nowe hasło</label>
-                            <input @disabled(config('demo.enabled')) id="new_password" name="new_password" type="password"
+                            <input @disabled(config('demo.enabled')) id="new_password" name="new_password" type="password" maxlength="72"
                                    autocomplete="new-password"
                                    class="form-control @error('new_password') is-invalid @enderror" required
                                    aria-describedby="new-password-hint @error('new_password') new-password-error @enderror">
@@ -119,7 +119,7 @@
 
                         <div class="lc-field">
                             <label for="new_password_confirmation">Potwierdzenie nowego hasła</label>
-                            <input @disabled(config('demo.enabled')) id="new_password_confirmation" name="new_password_confirmation" type="password"
+                            <input @disabled(config('demo.enabled')) id="new_password_confirmation" name="new_password_confirmation" type="password" maxlength="72"
                                    autocomplete="new-password" class="form-control" required
                                    aria-describedby="new-password-confirmation-hint">
                             <span class="lc-hint" id="new-password-confirmation-hint">

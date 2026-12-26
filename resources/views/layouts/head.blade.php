@@ -19,7 +19,7 @@
     $metaDescription = $metaDescription
         ?? 'Kursy językowe online w languageCourses: plan lekcji i lektor znani przed zapisem, a datę rozpoczęcia wybierasz sam. Zapisz się online.';
     $metaImageUrl = isset($metaImage) ? url($metaImage) : asset('og-image.jpg');
-    $metaImageUrlAlt = $metaImageAlt ?? (isset($metaImage) ? $metaTitle : 'Strona główna languageCourses: hasło „Naucz się języka, którego naprawdę użyjesz” obok kartek z powitaniami w trzech językach');
+    $metaImageUrlAlt = $metaImageAlt ?? (isset($metaImage) ? $metaTitle : 'Strona główna languageCourses: hasło „Naucz się języka, którego naprawdę użyjesz” obok zdjęcia brukowanej uliczki w Kioto');
     $canonicalUrl = $canonical ?? url()->current();
     $metaRobots = config('demo.enabled') && ! config('demo.index') ? 'noindex, nofollow' : ($robots ?? 'index, follow');
 @endphp
@@ -33,10 +33,19 @@
     <meta name="description" content="{{ $metaDescription }}">
     <meta name="robots" content="{{ $metaRobots }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
-    {{-- The site has a light and a dark theme that follow the system setting. --}}
+    {{-- Light and dark: the choice made with the switch in the header, otherwise the system setting. It is set before
+         the styles load, so no page flashes in the other theme. public/js/site.js does the switching. --}}
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#FAFBFF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#11142A" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#FAFBFF">
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('lc-theme'); } catch (e) { /* A blocked store means the system setting. */ }
+            var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            document.querySelector('meta[name="theme-color"]').content = dark ? '#11142A' : '#FAFBFF';
+        })();
+    </script>
 
     {{-- Open Graph --}}
     <meta property="og:type" content="website">
@@ -74,6 +83,7 @@
     <link rel="stylesheet" href="{{ \App\Support\Assets::url('css/coursesStyle.css') }}">
 
     <script defer src="{{ \App\Support\Assets::url('js/bootstrap.bundle.min.js') }}"></script>
+    <script defer src="{{ \App\Support\Assets::url('js/site.js') }}"></script>
 
     {{-- Structured data. Views pass a single schema array or a list of them.
 

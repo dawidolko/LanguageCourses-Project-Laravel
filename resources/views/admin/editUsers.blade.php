@@ -18,6 +18,7 @@
 
         <h1>Użytkownicy</h1>
 
+        @include('layouts.demo-readonly')
         @include('layouts.session-error')
         @include('layouts.validation-error')
 
@@ -97,13 +98,13 @@
                                             <div class="lc-field">
                                                 <label for="name-{{ $user->id }}">Imię i nazwisko</label>
                                                 <input type="text" class="form-control" id="name-{{ $user->id }}"
-                                                       name="name" required value="{{ $user->name }}">
+                                                       name="name" maxlength="255" required value="{{ $user->name }}">
                                             </div>
 
                                             <div class="lc-field">
-                                                <label for="email-{{ $user->id }}">Email</label>
+                                                <label for="email-{{ $user->id }}">E-mail</label>
                                                 <input type="email" class="form-control" id="email-{{ $user->id }}"
-                                                       name="email" required value="{{ $user->email }}">
+                                                       name="email" maxlength="255" required value="{{ $user->email }}">
                                             </div>
 
                                             <div class="form-check lc-field">
