@@ -2,7 +2,9 @@
 
 What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
 
-## Unreleased
+## 2.0.0 (2026-12-26)
+
+A new catalogue with a photograph and a programme for every course, a placement quiz, a student panel, and a public demo.
 
 ### Added
 - A photograph for every course, taken where its language is spoken, with a sentence you could say there and its translation. Authors and licences are on the page "Autorzy zdjęć i licencje" and in `CREDITS.md`.
@@ -50,6 +52,10 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - Polish plural forms: "2 lekcje", "3 kursy".
 - Expired forms and too many tries show a page of the site instead of a bare message.
 - The cart no longer makes the whole page scroll sideways on a phone, and table captions are not cut off.
+
+**Live demo:** https://languagecourses.dawidolko.pl
+
+**Full changelog:** https://github.com/dawidolko/LanguageCourses-Project-Laravel/compare/ver1.1...v2.0.0
 
 ## 1.1 (2026-12-07)
 

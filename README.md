@@ -17,7 +17,7 @@
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**Video:** [youtu.be/Rjnw00AN1Xw](https://youtu.be/Rjnw00AN1Xw)
+**Live demo:** [languagecourses.dawidolko.pl](https://languagecourses.dawidolko.pl) · **Video of version 1:** [youtu.be/Rjnw00AN1Xw](https://youtu.be/Rjnw00AN1Xw)
 
 ## 📋 Description
 
@@ -329,7 +329,9 @@ php artisan serve
 
 ## 🌍 Live Demo
 
-The project video demonstration is available on YouTube:
+The application runs at [languagecourses.dawidolko.pl](https://languagecourses.dawidolko.pl): one button signs in as a sample student, and the data is reset every night.
+
+The video on YouTube shows version 1, before the new look:
 
 [![Video of the application: the home page with the course tiles, click to watch on YouTube](image/youtube.png)](https://youtu.be/Rjnw00AN1Xw)
 
