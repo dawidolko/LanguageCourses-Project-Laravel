@@ -5,12 +5,24 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 ## Unreleased
 
 ### Added
+- A photograph for every course, taken where its language is spoken, with a sentence you could say there and its translation. Authors and licences are on the page "Autorzy zdjęć i licencje" and in `CREDITS.md`.
+- A full programme for every sample course: level, 6 to 10 lessons with their topics, hours, what you can do after the course, phrases, a placement hint, the teacher and related courses.
+- Filters by level, price and length and sorting, all kept in the address of the page.
+- Placement quiz for English, German and Spanish. It suggests a level and courses, explains every answer and stores nothing.
+- Dates to start on the course page and in the cart. They follow the days of the course and skip Polish holidays.
+- Student panel with the next lessons and the progress, a lesson plan with a calendar file and a printable confirmation marked as a sample. An enrolment that waits for approval can be withdrawn.
+- Pages about the levels, the teachers and the phrases of all courses.
+- Dark theme with a switch in the header. Until it is used, the theme follows the system.
 - `deploy/`: a public demo in one small container with SQLite, reset to the sample data every night.
 - Demo mode: a one-click sample account, no registration, and no visitor's text or file is stored.
 - Shared links show a picture of the site above a band with the logo, the name and the address, instead of the plain logo.
 - Sign-in is limited to five tries a minute for one account.
 
 ### Changed
+- The home page opens with a finder for courses and a photograph of Kyoto instead of drawn cards; it lists the languages, the next starts and a question from the quiz.
+- The course list and the student panel are rows with photographs instead of tiles with a flag. The flag stays as a small mark.
+- The admin panel starts with the enrolments that wait for a decision, filters enrolments by status and edits a course with its lessons on one page. In the demo it says that it is read-only.
+- The footer links to every part of the site, the source code, the photo credits and the ways to support the project.
 - A guest sees "Zaloguj się" with an icon in the header instead of a cartoon face. A signed-in person has one avatar everywhere: their picture, or initials on a colour that comes from the name.
 - Course cards show the title, the language, the number of lessons and the teacher in one order, and the course list shows whole flags instead of narrow strips.
 - The cart, the profile and the admin tables turn into blocks on phones and tablets. A date chosen in the cart is saved at once.
@@ -22,6 +34,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - Enrolment statuses are shown in Polish.
 
 ### Security
+- A lesson plan, a confirmation and a calendar file open only for their owner; another person's enrolment answers as if it did not exist.
 - Packages with known vulnerabilities updated (Laravel, Symfony, axios, Vite and others).
 - Signing out needs a POST with a CSRF token, so no link or picture on another site can do it.
 - A new password signs the other browsers out. Registration and password changes are limited to six tries a minute.

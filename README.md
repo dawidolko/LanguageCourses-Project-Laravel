@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://languagecourses.dawidolko.pl/"><img src="docs/readme/share-banner.jpg" alt="Language Courses: the home page with cards that greet in three languages, above a band with the name and languagecourses.dawidolko.pl" width="100%"></a>
+  <a href="https://languagecourses.dawidolko.pl/"><img src="docs/readme/share-banner.jpg" alt="Language Courses: the home page with a finder for courses beside a photograph of a street in Kyoto, above a band with the name and languagecourses.dawidolko.pl" width="100%"></a>
 </p>
 
 <p align="center">
@@ -85,6 +85,16 @@ For more Docker commands and troubleshooting, see [Docker Documentation](.tools/
 
 ---
 
+## 🖼️ Screenshots
+
+![Home page: the finder for courses beside a photograph of Kyoto with a sentence in Japanese and its translation](docs/screenshots/home.webp)
+
+| | |
+| --- | --- |
+| ![Course list with filters for language, level, price and length](docs/screenshots/courses.webp) | ![Course page: photograph, price, days and dates to start](docs/screenshots/course.webp) |
+| ![Result of the placement quiz: the level, the score per level and suggested courses](docs/screenshots/placement-result.webp) | ![Student panel: enrolments with progress beside the next lessons](docs/screenshots/student-panel.webp) |
+| ![Course page in the dark theme](docs/screenshots/course-dark.webp) | ![Home page, course page and student panel on a phone](docs/screenshots/phone.webp) |
+
 ## 📁 Repository Structure
 
 ```
@@ -94,7 +104,10 @@ LanguageCourses-Project-Laravel/
 │   │   ├── Controllers/
 │   │   │   ├── HomeController.php      # Landing page and terms
 │   │   │   ├── CoursesController.php   # Catalogue and course page
+│   │   │   ├── PlacementController.php # Placement quiz, stateless
+│   │   │   ├── PagesController.php     # Levels, teachers, phrases, photo credits
 │   │   │   ├── CartController.php      # Cart and checkout, which creates enrollments
+│   │   │   ├── EnrollmentController.php # Lesson plan, confirmation, calendar file, cancelling
 │   │   │   ├── UsersController.php     # Profile, avatar, password
 │   │   │   ├── AdminController.php     # Courses, lessons, teachers, users, enrollments
 │   │   │   ├── AuthController.php      # Registration and sign-in
@@ -102,13 +115,15 @@ LanguageCourses-Project-Laravel/
 │   │   └── Middleware/                 # IsAdmin, DemoMode, SecurityHeaders
 │   ├── 📦 Models/                      # Eloquent ORM models
 │   ├── Policies/, Providers/           # Authorization and service providers
-│   └── 🔧 Support/                     # SEO, avatars, Polish plurals, SQLite search
+│   └── 🔧 Support/                     # Timetable, placement levels, filters, photos, SEO, Polish plurals
 ├── 📁 database/
+│   ├── data/catalogue.php              # The sample school: teachers, courses, lessons, phrases
 │   ├── 🌱 seeders/                     # Database seeders
 │   ├── 🔄 migrations/                  # Database migrations
 │   └── 🏭 factories/                   # Model factories
 ├── 📁 resources/
-│   ├── 📄 views/                       # Blade templates: courses, user, admin, auth, errors, layouts
+│   ├── 📄 views/                       # Blade templates: courses, placement, pages, user, admin, auth, errors, layouts
+│   ├── data/placement.php              # Questions of the placement quiz
 │   ├── 🎨 css/                         # Stylesheets
 │   └── 💻 js/                          # JavaScript assets
 ├── 📁 routes/
@@ -116,7 +131,8 @@ LanguageCourses-Project-Laravel/
 │   └── ⚙️ console.php                  # Console commands
 ├── 📁 image/                           # Course images, avatars, logo
 ├── 📁 public/                          # Public assets and entry point
-├── 📁 config/                          # Application configuration
+├── 📁 config/                          # Application configuration, photos.php with authors and licences
+├── 📁 docs/                            # Pictures of this README
 ├── 📁 .tools/docker/                   # Dockerfile, compose file, nginx, entrypoint
 ├── ⚙️ .env.example                     # Environment configuration template
 ├── 📦 composer.json                    # PHP dependencies
@@ -131,7 +147,7 @@ User ──< Enrollment >──< Lesson >── Course >── Teacher
               (enrollment_lesson)
 ```
 
-An enrollment is the center of the application. It belongs to a user, points at a course through its lessons, carries the date the student picked and moves through a status (`pending`, `approved`, `completed`). `Role` is a table of its own, so a user can be promoted without a migration.
+An enrollment is the center of the application. It belongs to a user, points at a course through its lessons, carries the date the student picked and moves through a status (`pending`, `approved`, `completed`). A course has a level, the days and the hour of its lessons, what the student can do after it and a few phrases. The number of lessons, the hours, the dates and the progress are counted from the lessons and the start date, never stored, so they always agree. `Role` is a table of its own, so a user can be promoted without a migration.
 
 ## 🚀 Getting Started
 
@@ -246,16 +262,25 @@ php artisan serve
 
 - Secure registration and authentication system
 - Personal user dashboard with profile management
-- Profile with the enrolled courses, their dates and statuses
+- Student panel with the next lessons, the enrolled courses, their progress and statuses
+- Lesson plan of every enrollment with a calendar file (`.ics`) and a printable confirmation marked as a sample
+- An enrollment that waits for approval can be withdrawn
 - Change of name, password and avatar in the settings
 - One avatar everywhere: the person's picture, or initials on a colour that comes from the name
 - A new password signs the other browsers out; sign-out is a POST with a CSRF token
 
 ### **📚 Course Catalog**
 
-- Comprehensive listing of language courses
-- Course page with the description, the lesson plan and the teacher
-- Search by name and filtering by language, with pagination
+- 27 sample courses in 15 languages, each with its own photograph, level (A1 to C1) and a programme of 6 to 10 lessons
+- Course page with the programme, the skills after the course, phrases with a translation and, where the script needs it, a reading, a placement hint, the teacher and related courses
+- Search by name and filters by language, level, price and length, kept in the address, with sorting and pagination
+- Upcoming start dates that follow the days of the course and skip Polish holidays
+
+### **🧭 Placement and Reading**
+
+- Placement quiz for English, German and Spanish: 12 questions, a suggested level with courses and an explanation of every answer; nothing is stored
+- Description of the levels, a page of the teachers and a phrase book of all courses
+- Photo credits with the author, licence and source of every photograph
 - `sitemap.xml` and `robots.txt` generated from the current catalogue
 
 ### **🛒 Cart and Checkout**
@@ -276,13 +301,15 @@ php artisan serve
 
 - Complete course management (CRUD operations)
 - Management of users, and of lessons and teachers
-- Overview and correction of enrollments
+- Overview of enrollments by status, with the ones that wait for a decision first
+- Lesson days, hour, skills and phrases of a course edited in one form
 - Course pictures and avatars in JPG, PNG or WEBP up to 2 MB, under random names
 - Access guarded by the `IsAdmin` middleware; administrators cannot delete or demote their own account
 
 ### **📱 Responsive Design**
 
 - Fully optimized for desktop, tablet, and mobile devices
+- Light and dark theme: the one of the system at first, then the one chosen with the switch in the header
 - Modern Bootstrap 5 UI components
 - Intuitive navigation and user experience
 - Tables turn into blocks on phones and tablets
