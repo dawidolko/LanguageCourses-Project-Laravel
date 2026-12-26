@@ -13,6 +13,7 @@ class Teacher extends Model
         'name',
         'email',
         'phone',
+        'bio',
     ];
 
     public function courses() {

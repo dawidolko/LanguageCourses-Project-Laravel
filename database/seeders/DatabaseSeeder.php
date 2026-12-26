@@ -18,7 +18,6 @@ class DatabaseSeeder extends Seeder
             CoursesSeeder::class,
             LessonsSeeder::class,
             EnrollmentsSeeder::class,
-            EnrollmentLessonSeeder::class,
         ]);
     }
 }
