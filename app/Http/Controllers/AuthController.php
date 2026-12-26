@@ -1,5 +1,8 @@
 <?php
 
+/* login: A visitor who chose a course (kurs) and a start (termin) comes back to that course after signing in.
+   The address is built here from a number and a date, so it can never lead to another site. */
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -9,10 +12,6 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    /**
-     * A visitor who chose a course (kurs) and a start (termin) comes back to that course after signing in. The address
-     * is built here from a number and a date, so it can never lead to another site.
-     */
     public function login(Request $request)
     {
         $course = $request->query('kurs');

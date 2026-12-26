@@ -1,3 +1,6 @@
+{{-- Client-side pre-check. Server-side validation remains authoritative; this only saves a round trip and reports
+     problems through the same aria-invalid / aria-describedby wiring the server-rendered errors use.
+     Move focus to the first problem so the error is announced. --}}
 @include('layouts.html')
 
 @include('layouts.head', [
@@ -77,9 +80,6 @@
 @include('layouts.footer')
 
 <script>
-    // Client-side pre-check. Server-side validation remains authoritative; this
-    // only saves a round trip and reports problems through the same aria-invalid
-    // / aria-describedby wiring the server-rendered errors use.
     document.addEventListener('DOMContentLoaded', function () {
         var form = document.getElementById('loginForm');
         if (!form) {
@@ -133,7 +133,6 @@
 
             if (firstInvalid) {
                 event.preventDefault();
-                // Move focus to the first problem so the error is announced.
                 firstInvalid.focus();
             }
         });

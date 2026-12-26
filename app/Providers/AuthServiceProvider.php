@@ -13,13 +13,9 @@ class AuthServiceProvider extends ServiceProvider
      * @var array
      */
     protected $policies = [
-        //
     ];
     
 
-    /**
-     * Register any authentication and authorization services.
-     */
     public function boot()
     {
         $this->registerPolicies();

@@ -27,7 +27,6 @@ class TimetableTest extends TestCase
         return array_map(fn (int $number) => new Lesson(['title' => "Lekcja $number", 'minutes' => 90]), range(1, $count));
     }
 
-    /** @return array<string, array{string, bool}> */
     public static function days(): array
     {
         return [

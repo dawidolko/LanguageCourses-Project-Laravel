@@ -8,18 +8,18 @@ namespace App\Support;
  *
  * A level is passed with two right answers out of three. The course to start
  * with is at the first level that was not passed, or at C1 when all were.
+ * answers: The answers of an address: question number => index. Anything that is not an answer counts as "I
+ * do not know".
  */
 final class PlacementTest
 {
     private const TO_PASS = 2;
 
-    /** @return array<string, string> slug => language label */
     public static function languages(): array
     {
         return array_map(fn (array $test) => $test['language'], self::data());
     }
 
-    /** @return list<array{level: string, sentence: string, answers: list<string>, right: int, why: string}> */
     public static function questions(string $slug): array
     {
         $questions = [];
@@ -32,11 +32,6 @@ final class PlacementTest
         return $questions;
     }
 
-    /**
-     * The answers of an address: question number => index. Anything that is not an answer counts as "I do not know".
-     *
-     * @return array<int, int>
-     */
     public static function answers(string $slug, array $query): array
     {
         $answers = [];
@@ -50,10 +45,6 @@ final class PlacementTest
         return $answers;
     }
 
-    /**
-     * @param  array<int, int>  $answers
-     * @return array{level: string, right: int, total: int, scores: array<string, array{right: int, total: int, passed: bool}>}
-     */
     public static function result(string $slug, array $answers): array
     {
         $scores = [];

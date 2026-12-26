@@ -1,5 +1,10 @@
 <?php
 
+/* Route: The placement test only reads: the answers are in the address and nothing is saved.
+   Route: Both addresses take only a POST with the CSRF token, so no link or picture elsewhere can sign
+   anybody out.
+   Route: An unknown address goes through the session as well, so the 404 page knows who is signed in. */
+
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
@@ -15,7 +20,6 @@ use App\Http\Middleware\IsAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-/* One address for the home page: /home used to serve the same page. */
 Route::permanentRedirect('/home', '/');
 Route::get('/regulamin', [HomeController::class, 'regulamin'])->name('regulamin');
 
@@ -32,7 +36,6 @@ Route::controller(PagesController::class)->group(function () {
     Route::get('/autorzy-zdjec', 'credits')->name('credits');
 });
 
-/* The placement test only reads: the answers are in the address and nothing is saved. */
 Route::controller(PlacementController::class)->prefix('test-poziomujacy')->group(function () {
     Route::get('/', 'index')->name('placement.index');
     Route::get('/{slug}', 'show')->where('slug', '[a-z]+')->name('placement.show');
@@ -44,7 +47,6 @@ Route::controller(AuthController::class)->group(function () {
     Route::post('/auth/login', 'authenticate')->middleware('throttle:login')->name('login.authenticate');
     Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:6,1');
-    /* Both addresses take only a POST with the CSRF token, so no link or picture elsewhere can sign anybody out. */
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::post('/auth/logout', [AuthController::class, 'logout']);
 });
@@ -95,5 +97,4 @@ Route::middleware(['auth', IsAdmin::class])->group(function () {
     Route::delete('/admin/enrollments/{id}', [AdminController::class, 'deleteEnrollment'])->name('admin.enrollments.delete');
 });
 
-/* An unknown address goes through the session as well, so the 404 page knows who is signed in. */
 Route::any('{path}', fn () => abort(404))->where('path', '.*')->fallback();

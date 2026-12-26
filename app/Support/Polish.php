@@ -10,10 +10,11 @@ use Carbon\CarbonInterface;
  * Polish has three forms: one (1 kurs), few (2-4, 22-24... kursy) and many
  * (0, 5-21, 25... kursów). The copy is written in Polish in the views, and
  * this helper keeps it correct whatever locale the deployment sets.
+ * price: A price in whole zlotys; a course without one costs nothing.
+ * day: The day a lesson falls on: wtorek, 5 stycznia (with the year when asked for).
  */
 final class Polish
 {
-    /** The number with the right form of the word: 2 lekcje. */
     public static function count(int $count, string $one, string $few, string $many): string
     {
         return $count.' '.self::plural($count, $one, $few, $many);
@@ -24,7 +25,6 @@ final class Polish
         return self::count($count, 'lekcja', 'lekcje', 'lekcji');
     }
 
-    /** The length of a course or a lesson plan: 12 godzin, 13,5 godziny. */
     public static function hours(int $minutes): string
     {
         if ($minutes % 60 === 0) {
@@ -34,13 +34,11 @@ final class Polish
         return rtrim(rtrim(number_format($minutes / 60, 2, ',', ''), '0'), ',').' godziny';
     }
 
-    /** A price in whole zlotys; a course without one costs nothing. */
     public static function price(int $zlotys): string
     {
         return $zlotys === 0 ? 'Bezpłatnie' : number_format($zlotys, 0, ',', "\u{00A0}")."\u{00A0}zł";
     }
 
-    /** The day a lesson falls on: wtorek, 5 stycznia (with the year when asked for). */
     public static function day(CarbonInterface $date, bool $year = false): string
     {
         return $date->copy()->locale('pl')->isoFormat($year ? 'dddd, D MMMM YYYY' : 'dddd, D MMMM');

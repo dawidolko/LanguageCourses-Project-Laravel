@@ -12,6 +12,16 @@
       $canonical        - override the canonical URL (defaults to current URL)
       $robots           - e.g. 'noindex, nofollow' for private pages
       $jsonLd           - an array (or array of arrays) rendered as JSON-LD
+     Light and dark: the choice made with the switch in the header, otherwise the system setting. It is set
+     before the styles load, so no page flashes in the other theme. public/js/site.js does the switching.
+     A 64 px copy of the logo: the original is 1024 px and about 700 kB, which every page downloaded just for
+     the tab icon.
+     Fonts are self-hosted (public/fonts, declared in coursesStyle.css). Preload only the latin subsets of the
+     two faces in the first view: Lexend for the interface text, Literata for the page title.
+     Structured data. Views pass a single schema array or a list of them. Seo::jsonLd sets JSON_HEX_TAG and
+     its siblings: the payload is printed unescaped, and admin-editable content (course names, descriptions)
+     flows into it, so a literal "</script>" must not be able to close the tag. tests/Feature/SeoTest.php
+     holds that line.
 --}}
 @php
     $siteName = 'languageCourses';
@@ -28,13 +38,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    {{-- Primary SEO --}}
     <title>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     <meta name="robots" content="{{ $metaRobots }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
-    {{-- Light and dark: the choice made with the switch in the header, otherwise the system setting. It is set before
-         the styles load, so no page flashes in the other theme. public/js/site.js does the switching. --}}
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#FAFBFF">
     <script>
@@ -47,7 +54,6 @@
         })();
     </script>
 
-    {{-- Open Graph --}}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ $siteName }}">
     <meta property="og:locale" content="pl_PL">
@@ -62,20 +68,14 @@
     @endempty
     <meta property="og:image:alt" content="{{ $metaImageUrlAlt }}">
 
-    {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $metaTitle }}">
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $metaImageUrl }}">
     <meta name="twitter:image:alt" content="{{ $metaImageUrlAlt }}">
 
-    {{-- A 64 px copy of the logo: the original is 1024 px and about 700 kB,
-         which every page downloaded just for the tab icon. --}}
     <link rel="icon" href="{{ asset('storage/img/logo-64.png') }}" type="image/png" sizes="64x64">
 
-    {{-- Fonts are self-hosted (public/fonts, declared in coursesStyle.css).
-         Preload only the latin subsets of the two faces in the first view:
-         Lexend for the interface text, Literata for the page title. --}}
     <link rel="preload" href="{{ asset('fonts/lexend-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/literata-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 
@@ -85,12 +85,6 @@
     <script defer src="{{ \App\Support\Assets::url('js/bootstrap.bundle.min.js') }}"></script>
     <script defer src="{{ \App\Support\Assets::url('js/site.js') }}"></script>
 
-    {{-- Structured data. Views pass a single schema array or a list of them.
-
-         Seo::jsonLd sets JSON_HEX_TAG and its siblings: the payload is printed
-         unescaped, and admin-editable content (course names, descriptions)
-         flows into it, so a literal "</script>" must not be able to close the
-         tag. tests/Feature/SeoTest.php holds that line. --}}
     @isset($jsonLd)
         @foreach ((array_is_list($jsonLd) ? $jsonLd : [$jsonLd]) as $schema)
             <script type="application/ld+json">{!! \App\Support\Seo::jsonLd($schema) !!}</script>

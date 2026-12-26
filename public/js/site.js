@@ -1,6 +1,7 @@
 /*
  * Small behaviour shared by every page: the theme switch, toasts, the date chips of the cart, the print button and
  * the short addresses of the filters. Every page works without it.
+ * Fields left empty stay out of the address, so a filtered list has a short one.
  */
 (function () {
   var root = document.documentElement;
@@ -61,7 +62,6 @@
     });
   });
 
-  /* Fields left empty stay out of the address, so a filtered list has a short one. */
   document.querySelectorAll('form[data-skip-empty]').forEach(function (form) {
     form.addEventListener('formdata', function (event) {
       Array.from(event.formData.entries()).forEach(function (entry) {
@@ -70,7 +70,6 @@
     });
   });
 
-  /* The filters start open where there is room for them and closed on a phone. */
   var filters = document.querySelector('details[data-open-wide]');
   if (filters && matchMedia('(max-width: 991.98px)').matches && !filters.hasAttribute('data-keep-open')) {
     filters.open = false;

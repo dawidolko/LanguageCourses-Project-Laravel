@@ -1,6 +1,7 @@
 <?php
 
-// Inicjalizacja GD
+/* Inicjalizacja GD
+   Generate only if the file does not exist */
 $courses = [
     ['name' => 'English', 'file' => 'english.jpg', 'color' => [66, 133, 244]],
     ['name' => 'German', 'file' => 'german.jpg', 'color' => [52, 168, 83]],
@@ -21,9 +22,6 @@ $courses = [
 
 $baseDir = '/var/www/html/storage/app/public/img/courses';
 
-/*
- * Create directories if they do not exist
- */
 if (!is_dir($baseDir)) {
     mkdir($baseDir, 0755, true);
 }
@@ -31,58 +29,28 @@ if (!is_dir($baseDir)) {
 foreach ($courses as $course) {
     $filePath = $baseDir . '/' . $course['file'];
     
-    /*
-     * Generate only if the file does not exist
-     */
     if (!file_exists($filePath)) {
-        /*
-         * Create an 800x600 image
-         */
         $image = imagecreatetruecolor(800, 600);
         
-        /*
-         * Fill with the background colour
-         */
         $bgColor = imagecolorallocate($image, $course['color'][0], $course['color'][1], $course['color'][2]);
         imagefill($image, 0, 0, $bgColor);
         
-        /*
-         * Add text (white)
-         */
         $textColor = imagecolorallocate($image, 255, 255, 255);
         
-        /*
-         * Gradient effect: rectangle at the bottom
-         */
         $overlayColor = imagecolorallocatealpha($image, 0, 0, 0, 50);
         imagefilledrectangle($image, 0, 450, 800, 600, $overlayColor);
         
-        /*
-         * Language name (large font), using imagestring for simplicity
-         */
         $text = strtoupper($course['name']);
-        /*
-         * Centre the text (approximate width)
-         */
         $textX = (800 - (strlen($text) * 18)) / 2;
         $textY = 500;
         
-        /*
-         * Draw the text 3 times for a bold effect
-         */
         imagestring($image, 5, $textX, $textY, $text, $textColor);
         imagestring($image, 5, $textX + 1, $textY, $text, $textColor);
         imagestring($image, 5, $textX, $textY + 1, $text, $textColor);
         
-        /*
-         * Book icon (simple symbol)
-         */
         $iconColor = imagecolorallocatealpha($image, 255, 255, 255, 30);
         imagefilledrectangle($image, 300, 200, 500, 380, $iconColor);
         
-        /*
-         * Save the image
-         */
         imagejpeg($image, $filePath, 90);
         
         imagedestroy($image);

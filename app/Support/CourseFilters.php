@@ -9,12 +9,12 @@ use Illuminate\Http\Request;
  * The filters of the catalogue, read from the address. A value that is not on
  * the list (or not plain text) is no filter, so any address opens the page and
  * the form always shows what is really applied.
+ * active: The filters that narrow the list; the order does not.
  */
 final class CourseFilters
 {
     public const EMPTY = ['name' => '', 'language' => '', 'level' => '', 'price' => 0, 'length' => '', 'sort' => 'name'];
 
-    /** @return array{name: string, language: string, level: string, price: int, length: string, sort: string} */
     public static function from(Request $request): array
     {
         $text = fn (string $key) => is_string($request->query($key)) ? trim($request->query($key)) : '';
@@ -30,7 +30,6 @@ final class CourseFilters
         ];
     }
 
-    /** The filters that narrow the list; the order does not. */
     public static function active(array $filters): array
     {
         return array_filter(array_diff_key($filters, ['sort' => true]));

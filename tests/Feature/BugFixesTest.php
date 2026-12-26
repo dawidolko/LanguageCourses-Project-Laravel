@@ -70,8 +70,6 @@ class BugFixesTest extends TestCase
         return $course;
     }
 
-    // Routes -----------------------------------------------------------------
-
     public function test_every_route_name_is_unique_so_route_cache_works(): void
     {
         $names = collect(Route::getRoutes()->getRoutes())
@@ -80,8 +78,6 @@ class BugFixesTest extends TestCase
 
         $this->assertSame([], $names->duplicates()->values()->all());
     }
-
-    // Cart -------------------------------------------------------------------
 
     public function test_course_page_form_posts_to_the_real_cart_route(): void
     {
@@ -120,8 +116,6 @@ class BugFixesTest extends TestCase
             ->post('/cart/add?course_id='.$course->id)
             ->assertNotFound();
     }
-
-    // Start date validation ----------------------------------------------------
 
     private function cartWith(Course $course, ?string $date): array
     {
@@ -223,8 +217,6 @@ class BugFixesTest extends TestCase
             ->assertSee('min="2026-12-05" max="2027-06-05"', false);
     }
 
-    // Admin dashboard ----------------------------------------------------------
-
     public function test_admin_dashboard_shows_counts_and_section_links(): void
     {
         $course = $this->course();
@@ -258,8 +250,6 @@ class BugFixesTest extends TestCase
         $this->get('/admin')->assertRedirect(route('login'));
     }
 
-    // Language labels ----------------------------------------------------------
-
     public function test_seeded_language_labels_are_polish(): void
     {
         $this->seed([TeachersSeeder::class, CoursesSeeder::class]);
@@ -284,8 +274,6 @@ class BugFixesTest extends TestCase
 
         $this->assertSame('Koreański', $course->fresh()->language);
     }
-
-    // Footer -------------------------------------------------------------------
 
     public function test_footer_has_no_placeholder_social_links(): void
     {

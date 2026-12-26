@@ -11,6 +11,8 @@ use Illuminate\Support\Collection;
 
 /**
  * The catalogue with its filters and the page of one course.
+ * related: Three courses to look at next: the same language first, from the nearest level up, then the same
+ * level in another language.
  */
 class CoursesController extends Controller
 {
@@ -36,12 +38,6 @@ class CoursesController extends Controller
         return view('courses.show', compact('course', 'lessons', 'teacher', 'starts', 'chosen', 'enrollment', 'related'));
     }
 
-    /**
-     * Three courses to look at next: the same language first, from the nearest level up, then the same level in
-     * another language.
-     *
-     * @return Collection<int, Course>
-     */
     private function related(Course $course): Collection
     {
         $same = Course::query()->forList()->where('language', $course->language)->whereKeyNot($course->id)->limit(20)->get()

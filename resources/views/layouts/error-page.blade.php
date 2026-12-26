@@ -3,6 +3,7 @@
 
     Expects: $code, $heading, $text. The number is decoration next to the
     heading, so it is not announced twice.
+     The message helps while developing and must never show in production.
 --}}
 @include('layouts.html')
 
@@ -28,7 +29,6 @@
                     <a href="{{ route('home') }}" class="btn lc-btn-secondary">Strona główna</a>
                 </div>
 
-                {{-- The message helps while developing and must never show in production. --}}
                 @if (App::environment('local') && isset($exception) && $exception->getMessage())
                     <details class="lc-error-detail">
                         <summary>Szczegóły techniczne (tylko środowisko lokalne)</summary>

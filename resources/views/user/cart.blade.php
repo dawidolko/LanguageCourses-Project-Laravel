@@ -1,3 +1,5 @@
+{{-- A chosen date is kept at once, so it is still there after a visit to another page. Without scripts the dates
+     go with the checkout form. --}}
 @include('layouts.html')
 
 @include('layouts.head', [
@@ -114,8 +116,6 @@
     @include('layouts.footer')
 
     <script>
-        /* A chosen date is kept at once, so it is still there after a visit to another page.
-           Without scripts the dates go with the checkout form. */
         document.querySelectorAll('[data-save]').forEach(function (input) {
             input.addEventListener('change', async function () {
                 var error = document.getElementById(input.id + '-error');

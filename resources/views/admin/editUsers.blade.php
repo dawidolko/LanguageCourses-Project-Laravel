@@ -1,3 +1,7 @@
+{{-- A real <button> rather than an <a href="#">: it toggles a panel, so it needs button semantics plus
+     aria-expanded and aria-controls for screen reader users.
+     willOpen: Using the [hidden] attribute keeps the row out of the accessibility tree while collapsed, which
+     display:none alone on a <tr> did not do reliably across the previous inline-style toggling. --}}
 @include('layouts.html')
 
 @include('layouts.head', [
@@ -60,9 +64,6 @@
                                 </td>
                                 <td class="lc-row-actions-cell">
                                     <div class="lc-row-actions">
-                                        {{-- A real <button> rather than an <a href="#">: it toggles a
-                                             panel, so it needs button semantics plus aria-expanded
-                                             and aria-controls for screen reader users. --}}
                                         <button type="button" class="btn btn-info btn-sm"
                                                 aria-expanded="false"
                                                 aria-controls="edit-panel-{{ $user->id }}"
@@ -148,9 +149,6 @@
             return;
         }
 
-        // Using the [hidden] attribute keeps the row out of the accessibility
-        // tree while collapsed, which display:none alone on a <tr> did not do
-        // reliably across the previous inline-style toggling.
         var willOpen = panel.hidden;
         panel.hidden = !willOpen;
 
@@ -165,7 +163,6 @@
                 firstField.focus();
             }
         } else if (toggle) {
-            // Return focus to the control that opened the panel.
             toggle.focus();
         }
     }

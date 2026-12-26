@@ -36,7 +36,6 @@ final class Levels
         ],
     ];
 
-    /** @return list<string> */
     public static function codes(): array
     {
         return array_keys(self::ALL);
@@ -47,7 +46,6 @@ final class Levels
         return self::ALL[$code]['name'] ?? null;
     }
 
-    /** How many steps lie between two levels; an unknown level is the farthest. */
     public static function distance(?string $from, ?string $to): int
     {
         $codes = array_flip(self::codes());

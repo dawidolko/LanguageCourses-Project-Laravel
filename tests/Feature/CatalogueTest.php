@@ -58,7 +58,6 @@ class CatalogueTest extends TestCase
         $course->lessons->each(fn ($lesson) => $page->assertSee($lesson->title));
     }
 
-    /** @return array<string, array{array<string, string>, \Closure(Course): bool}> */
     public static function filters(): array
     {
         return [
@@ -93,7 +92,6 @@ class CatalogueTest extends TestCase
         $this->get(route('courses.index', ['sort' => 'length']))->assertOk();
     }
 
-    /** @return array<string, array{string}> */
     public static function strangeAddresses(): array
     {
         return [

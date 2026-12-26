@@ -1,5 +1,13 @@
 <?php
 
+/* Asset URLs are built from APP_URL, not from the request header. In the container nginx listens on port 80 and
+   8000/8001 are only Docker mappings, so PHP sees "localhost" without a port and `asset()` generated links to
+   http://localhost/css/..., which lead nowhere. The result: the page loaded without any styles.
+   RateLimiter: Five tries a minute for one account and twenty for one address; the form says so instead of a
+   bare 429 page.
+   ViewFacade: The languages of the header menu and the number of courses in the cart. They have names of
+   their own, because a shared `$courses` used to replace the paginator of the course page. */
+
 namespace App\Providers;
 
 use App\Models\Course;
@@ -15,27 +23,13 @@ use Illuminate\Support\Facades\View as ViewFacade;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         $this->app->bind('db.connector.sqlite', SqliteConnector::class);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        /*
-         * Asset URLs are built from APP_URL, not from the request header.
-         *
-         * In the container nginx listens on port 80 and 8000/8001 are only Docker
-         * mappings, so PHP sees "localhost" without a port and `asset()` generated
-         * links to http://localhost/css/..., which lead nowhere. The result: the page
-         * loaded without any styles.
-         */
         if ($url = config('app.url')) {
             URL::forceRootUrl($url);
 
@@ -46,7 +40,6 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('is-admin', fn (User $user) => $user->isAdmin());
 
-        /* Five tries a minute for one account and twenty for one address; the form says so instead of a bare 429 page. */
         RateLimiter::for('login', function (Request $request) {
             $refuse = fn () => back()->withErrors(['email' => __('login_throttled')])->onlyInput('email');
 
@@ -56,10 +49,6 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
 
-        /*
-         * The languages of the header menu and the number of courses in the cart. They have names of their own, because
-         * a shared `$courses` used to replace the paginator of the course page.
-         */
         ViewFacade::composer('layouts.navbar', function ($view) {
             $view->with('navLanguages', Course::query()->selectRaw('language, count(*) as total')->groupBy('language')->orderBy('language')->pluck('total', 'language'));
             $view->with('cartCount', count(session('cart', [])));

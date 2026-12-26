@@ -74,7 +74,6 @@ class EnrollmentController extends Controller
         return ['enrollment' => $enrollment, 'course' => $course, 'plan' => $enrollment->plan()];
     }
 
-    /** A text property, escaped and folded at 75 bytes as RFC 5545 asks. */
     private function calendarText(string $name, string $text): string
     {
         $line = $name.':'.str_replace(['\\', ';', ',', "\r\n", "\n", "\r"], ['\\\\', '\;', '\,', '\n', '\n', ''], $text);

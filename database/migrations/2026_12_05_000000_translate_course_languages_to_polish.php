@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    /** English seed name => Polish label. */
     private const LABELS = [
         'English' => 'Angielski',
         'German' => 'Niemiecki',

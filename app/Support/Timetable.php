@@ -12,6 +12,11 @@ use Carbon\CarbonInterface;
  * lesson_time) and never stored: the starts a visitor can choose from and the
  * day of every lesson after a chosen start. Lessons skip Polish public
  * holidays. A course without a rhythm meets once a week on the day it started.
+ * DAYS_OF_NOTICE: A new group starts every second week; the first one leaves two days to get ready.
+ * plan: The day of every lesson of a course that starts on the given day or on the first lesson day after it.
+ * rhythm: When the lessons are: wtorki, 18:00.
+ * easter: Easter Sunday of the Gregorian calendar (Meeus); the calendar extension of PHP is not in every
+ * image.
  */
 final class Timetable
 {
@@ -19,14 +24,8 @@ final class Timetable
 
     private const DAYS = [1 => 'poniedziałki', 2 => 'wtorki', 3 => 'środy', 4 => 'czwartki', 5 => 'piątki', 6 => 'soboty', 7 => 'niedziele'];
 
-    /** A new group starts every second week; the first one leaves two days to get ready. */
     private const DAYS_OF_NOTICE = 2;
 
-    /**
-     * The nearest starts of a course.
-     *
-     * @return list<CarbonImmutable>
-     */
     public static function starts(Course $course, int $count = 4): array
     {
         $days = $course->lessonDays();
@@ -48,12 +47,6 @@ final class Timetable
         return $starts;
     }
 
-    /**
-     * The day of every lesson of a course that starts on the given day or on the first lesson day after it.
-     *
-     * @param  iterable<Lesson>  $lessons
-     * @return list<array{lesson: Lesson, start: CarbonImmutable, end: CarbonImmutable}>
-     */
     public static function plan(Course $course, iterable $lessons, CarbonInterface $from): array
     {
         $day = CarbonImmutable::parse($from->toDateString(), self::ZONE);
@@ -72,7 +65,6 @@ final class Timetable
         return $plan;
     }
 
-    /** When the lessons are: wtorki, 18:00. */
     public static function rhythm(Course $course): ?string
     {
         $days = array_map(fn (int $day) => self::DAYS[$day], $course->lessonDays());
@@ -88,7 +80,6 @@ final class Timetable
         return CarbonImmutable::now(self::ZONE);
     }
 
-    /** Fixed public holidays, Easter Monday and Corpus Christi; Easter and Whitsun are Sundays. */
     public static function isHoliday(CarbonInterface $day): bool
     {
         if (in_array($day->format('m-d'), ['01-01', '01-06', '05-01', '05-03', '08-15', '11-01', '11-11', '12-24', '12-25', '12-26'], true)) {
@@ -99,7 +90,6 @@ final class Timetable
         return in_array($day->toDateString(), array_map(fn (int $after) => $easter->addDays($after)->toDateString(), [0, 1, 49, 60]), true);
     }
 
-    /** Easter Sunday of the Gregorian calendar (Meeus); the calendar extension of PHP is not in every image. */
     private static function easter(int $year): CarbonImmutable
     {
         $century = intdiv($year, 100);

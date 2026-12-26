@@ -1,5 +1,7 @@
 <?php
 
+/* A new remember token and session: whoever was signed in elsewhere has to sign in again. */
+
 namespace App\Http\Controllers;
 
 use App\Models\Enrollment;
@@ -12,7 +14,6 @@ use Illuminate\Support\Str;
 
 class UsersController extends Controller
 {
-    /** Uploaded avatars live apart from the pictures that belong to the project. */
     private const AVATARS = 'uploads/avatars';
 
     public function showSettings()
@@ -68,7 +69,6 @@ class UsersController extends Controller
             return back()->withErrors(['current_password' => 'Obecne hasło jest nieprawidłowe']);
         }
 
-        /* A new remember token and session: whoever was signed in elsewhere has to sign in again. */
         $user->password = $request->new_password;
         $user->setRememberToken(Str::random(60));
         $user->save();

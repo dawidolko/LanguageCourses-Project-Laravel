@@ -145,7 +145,6 @@ class SecurityTest extends TestCase
         $this->assertSame(2, (int) User::where('email', 'ola@example.com')->value('role_id'));
     }
 
-    /** @return array<string, array{UploadedFile}> */
     public static function refusedPictures(): array
     {
         $svg = '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>';

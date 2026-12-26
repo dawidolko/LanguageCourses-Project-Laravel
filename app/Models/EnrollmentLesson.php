@@ -8,9 +8,6 @@ class EnrollmentLesson extends Pivot
 {
     protected $table = 'enrollment_lesson';
 
-    /**
-     * The attributes that are mass assignable.
-     */
     protected $fillable = [
         'enrollment_id',
         'lesson_id',

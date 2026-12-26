@@ -18,6 +18,12 @@ use Illuminate\Support\Facades\Validator;
  * The cart lives in the session as course id => chosen date. The courses are
  * read from the database each time, so a changed name or a removed course
  * shows at once.
+ * $selectedDate: The course page offers dates but one may also be chosen later, in the cart. Whatever arrives
+ * has to be inside the booking window.
+ * foreach: The dates come with the form; the ones already saved in the cart fill the gaps.
+ * $dates: Every course needs a start date inside the booking window before any enrolment is saved: the limits
+ * of the date field are only a hint.
+ * refusal: Why a person cannot take a course now, or null when they can.
  */
 class CartController extends Controller
 {
@@ -43,7 +49,6 @@ class CartController extends Controller
         return view('user.cart', compact('cartItems', 'total'));
     }
 
-    /** The day and hour of the first lesson, in the words of the page. */
     private function firstLesson(Course $course, string $date): string
     {
         $first = Timetable::plan($course, $course->lessons->take(1), Carbon::parse($date))[0]['start'] ?? null;
@@ -60,8 +65,6 @@ class CartController extends Controller
             return redirect()->route('courses.show', $course->id)->with('error', $refusal);
         }
 
-        /* The course page offers dates but one may also be chosen later, in the cart. Whatever arrives has to be
-           inside the booking window. */
         $selectedDate = null;
         if ($request->filled('selected_date')) {
             $selectedDate = $this->validatedDate($request->input('selected_date'), $courseId);
@@ -112,13 +115,10 @@ class CartController extends Controller
             return redirect()->route('user.cart')->with('error', 'Koszyk jest pusty.');
         }
 
-        // The dates come with the form; the ones already saved in the cart fill the gaps.
         foreach ($cartItems as $courseId => $item) {
             $cartItems[$courseId]['selected_date'] = $request->input('dates.' . $courseId, $item['selected_date'] ?? null);
         }
 
-        // Every course needs a start date inside the booking window before any
-        // enrolment is saved: the limits of the date field are only a hint.
         $dates = [];
         $rules = [];
         $messages = [];
@@ -158,7 +158,6 @@ class CartController extends Controller
         return redirect()->route('user.profile')->with('success', 'Zapis przyjęty. Plan lekcji i potwierdzenie znajdziesz przy kursie poniżej.');
     }
 
-    /** Why a person cannot take a course now, or null when they can. */
     private function refusal(User $user, Course $course): ?string
     {
         if ($course->lessons()->doesntExist()) {
@@ -170,11 +169,6 @@ class CartController extends Controller
             : null;
     }
 
-    /**
-     * Checks one start date against the booking window and returns it.
-     * The error key matches the date input's id in the cart, so the
-     * validation summary links straight to the field.
-     */
     private function validatedDate(mixed $date, $courseId): string
     {
         $field = 'date-' . $courseId;

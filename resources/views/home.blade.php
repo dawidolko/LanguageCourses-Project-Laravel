@@ -1,3 +1,8 @@
+{{-- HERO: squared notebook paper with a red margin line, and a photograph with the sentence one would say in that
+     very place.
+     Counted in the database, so the numbers are always true.
+     PLACEMENT: one real question of the test; the answer goes with the visitor to the test itself.
+     WHAT YOU KNOW BEFORE YOU ENROL, shown on a real course --}}
 @include('layouts.html')
 
 @php
@@ -63,8 +68,6 @@
     @include('layouts.navbar')
 
     <main id="main-content">
-        {{-- HERO: squared notebook paper with a red margin line, and a photograph
-             with the sentence one would say in that very place. --}}
         <section class="lc-hero">
             <div class="lc-hero-paper">
                 <div class="lc-hero-copy">
@@ -96,7 +99,6 @@
                         <button type="submit" class="btn custom-btn"><i class="bi bi-search" aria-hidden="true"></i>Pokaż kursy</button>
                     </form>
 
-                    {{-- Counted in the database, so the numbers are always true. --}}
                     @if ($stats['courses'] > 0)
                         <p class="lc-hero-note">
                             W ofercie {{ \App\Support\Polish::count($stats['courses'], 'kurs', 'kursy', 'kursów') }}
@@ -117,7 +119,6 @@
             </figure>
         </section>
 
-        {{-- LANGUAGES --}}
         <section class="lc-section" aria-labelledby="languages-heading">
             <div class="lc-shell">
                 <div class="lc-section-head">
@@ -150,7 +151,6 @@
             </div>
         </section>
 
-        {{-- NEAREST STARTS --}}
         @if ($starting->isNotEmpty())
             @php $first = $starting->first(); @endphp
             <section class="lc-section" id="starty" aria-labelledby="starts-heading">
@@ -196,7 +196,6 @@
             </section>
         @endif
 
-        {{-- PLACEMENT: one real question of the test; the answer goes with the visitor to the test itself. --}}
         <section class="lc-section" aria-labelledby="placement-heading">
             <div class="lc-band lc-paper-grid">
                 <div class="lc-shell lc-band-inner">
@@ -224,7 +223,6 @@
             </div>
         </section>
 
-        {{-- WHAT YOU KNOW BEFORE YOU ENROL, shown on a real course --}}
         @if ($example)
             <section class="lc-section" aria-labelledby="before-heading">
                 <div class="lc-shell lc-before">
@@ -249,7 +247,6 @@
             </section>
         @endif
 
-        {{-- FAQ --}}
         <section class="lc-section" id="pytania" aria-labelledby="faq-heading">
             <div class="lc-shell lc-split">
                 <div class="lc-section-head">

@@ -26,7 +26,6 @@ final class Photos
         return implode(', ', array_map(fn (int $width) => self::url($key, $width)." {$width}w", self::WIDTHS));
     }
 
-    /** @return array{place: string, alt: string, title: string, author: string, licence: string, licence_url: string, source: string} */
     public static function info(string $key): array
     {
         return config("photos.$key");

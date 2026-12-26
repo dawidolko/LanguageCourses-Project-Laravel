@@ -10,20 +10,18 @@ use Illuminate\Http\Response;
  * Serves the SEO discovery endpoints: an XML sitemap of the publicly indexable
  * pages, and a robots.txt whose Sitemap directive resolves to an absolute URL
  * for the current environment (a static file cannot do that).
+ * TERMS_UPDATED: Keep in step with the "Ostatnia aktualizacja" date in regulamin.blade.php.
+ * index: XML sitemap covering the public pages plus every course detail page.
+ * $catalogueUpdated: The home page and the list change whenever a course does; the terms carry the date
+ * printed on the page itself.
  */
 class SitemapController extends Controller
 {
-    /** Keep in step with the "Ostatnia aktualizacja" date in regulamin.blade.php. */
     private const TERMS_UPDATED = '2026-12-26';
 
-    /**
-     * XML sitemap covering the public pages plus every course detail page.
-     */
     public function index(): Response
     {
         $courses = Course::all();
-        /* The home page and the list change whenever a course does; the terms
-           carry the date printed on the page itself. */
         $catalogueUpdated = optional($courses->max('updated_at'))->toAtomString();
 
         $urls = [
@@ -73,9 +71,6 @@ class SitemapController extends Controller
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
 
-    /**
-     * robots.txt with an absolute Sitemap URL.
-     */
     public function robots(): Response
     {
         $lines = [

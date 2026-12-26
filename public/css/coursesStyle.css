@@ -14,13 +14,49 @@
 
   Every text and boundary pair was checked for WCAG 2.2 AA in both the light
   and the dark theme (axe, 0 serious or critical issues).
-\*-----------------------------------------------------------------------------*/
+\*-----------------------------------------------------------------------------
+  @font-face: Metric-matched fallbacks (values from @capsizecss/metrics), so the swap to the web font does not
+  move the layout.
+  @font-face: Bootstrap Icons, subset to the 34 glyphs the views use (2 kB instead of the 130 kB font plus 85
+  kB stylesheet from a CDN).
+  --lc-gap-section: clamp(2.5rem: The one gap between two sections of a page, and before the footer.
+  Height of a field label plus its gap: lets a label-less button line up with the inputs in a form row.
+  min-height: 100vh: Footer stays at the bottom of short pages.
+  hyphens: auto: Only a word as long as "Średniozaawansowanych" may be split.
+  .btn:focus: Bootstrap draws its own :focus glow; ours is the only ring.
+  .lc-stack: Cards inside keep one gap, whatever their number.
+  .lc-split > .lc-split-side: The test: the way it works stays beside the questions.
+  .lc-header .nav-link[aria-current="page"]: Current page: a highlighter stroke under the label, plus
+  aria-current, so the state is not carried by colour alone (WCAG 1.4.1).
+  Light text on yellow fails contrast, so the stroke sits below the text.
+  .lc-header .admin-nav: Admin links: same control shape as the main nav, grouped behind a quiet label rule
+  instead of a coloured box.
+  .lc-user-menu: Account control: a sign-in link for a guest, the avatar with the name and the menu for a
+  signed-in person. Both keep one height and one shape.
+  .lc-avatar: The avatar of a person: a picture or initials on the colour of the name (App\Support\Avatar).
+  White on every colour is 4.5:1 or more.
+  @media (max-width: 1199.98px): Collapsed menu (below 1200px, where the admin links would not fit on one
+  row): stacked links with full-width targets.
+  .lc-header-tools: The tools stay on the brand row, before the menu button.
+  @media (max-width: 419.98px): On the narrowest screens the name of the site takes two lines, so the words of
+  the account control stay.
+  @media (max-width: 359.98px): The cart is also in the menu of the account, so here it leaves the row.
+  .disabled-btn: The disabled checkout button reads as unavailable through the dashed border and the status
+  text above it, not through a strike-through.
+  .lc-lesson-list: Lesson plan: a real sequence, so it gets numbers.
+  .lc-facts--open: On the page itself the values follow their labels, without a card.
+  .form-select: Selects: room on the right for a visible chevron, so no option is truncated under it.
+  .form-control[type="file"]: File inputs: the picker button matches the secondary button.
+  Date input: the picker icon follows color-scheme; keep its hit area.
+  .lc-cart .date-input: Cart: the column heading names the date on a wide screen, the label on a narrow one; a
+  screen reader always gets the label.
+  @media (max-width: 999.98px): Below 1000px a row becomes a block: the title first, then every value with its
+  own label (data-label), the actions last.
+  .lc-mark: The flag is only a small mark beside the name of the language.
+  .lc-postcard: A photograph of a place with, under it, the sentence one would say there.
+  .lc-ruled: The vocabulary page of a notebook: the phrase on the left, the red margin line, the translation
+  on the right. */
 
-/*-----------------------------------*\
-  #FONTS
-\*-----------------------------------*/
-
-/* Lexend, variable 100-900. Latin first, then latin-ext for Polish letters. */
 @font-face {
   font-family: "Lexend";
   font-style: normal;
@@ -39,7 +75,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Literata, variable 200-900. */
 @font-face {
   font-family: "Literata";
   font-style: normal;
@@ -58,8 +93,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Metric-matched fallbacks (values from @capsizecss/metrics), so the swap to
-   the web font does not move the layout. */
 @font-face {
   font-family: "Lexend Fallback";
   font-display: swap;
@@ -80,8 +113,6 @@
   line-gap-override: 0%;
 }
 
-/* Bootstrap Icons, subset to the 34 glyphs the views use (2 kB instead of
-   the 130 kB font plus 85 kB stylesheet from a CDN). */
 @font-face {
   font-family: "bootstrap-icons";
   font-display: block;
@@ -138,31 +169,26 @@
 .bi-twitter::before { content: "\f5ef"; }
 .bi-x-lg::before { content: "\f659"; }
 
-/*-----------------------------------*\
-  #TOKENS
-\*-----------------------------------*/
-
 :root {
   color-scheme: light;
 
-  /* Palette */
-  --lc-paper: #FAFBFF;          /* page */
-  --lc-surface: #FFFFFF;        /* cards, inputs */
-  --lc-surface-2: #F0F3FC;      /* tinted panels, table heads */
-  --lc-grid: #DFE6F6;           /* notebook squares */
-  --lc-ink: #1C2238;            /* headings */
-  --lc-text: #3A4260;           /* body copy */
-  --lc-muted: #586180;          /* hints, meta */
+  --lc-paper: #FAFBFF;
+  --lc-surface: #FFFFFF;
+  --lc-surface-2: #F0F3FC;
+  --lc-grid: #DFE6F6;
+  --lc-ink: #1C2238;
+  --lc-text: #3A4260;
+  --lc-muted: #586180;
   --lc-border: #D9DFEE;
-  --lc-border-strong: #7A84A6;  /* control boundaries, 3:1+ on white */
-  --lc-pen: #2F3FBF;            /* fountain-pen blue: links, primary */
+  --lc-border-strong: #7A84A6;
+  --lc-pen: #2F3FBF;
   --lc-pen-hover: #23309A;
-  --lc-pen-ink: #FFFFFF;        /* text on pen */
-  --lc-pen-soft: #E7EAFC;       /* chips, icon tiles */
+  --lc-pen-ink: #FFFFFF;
+  --lc-pen-soft: #E7EAFC;
   --lc-pen-soft-ink: #2A379F;
-  --lc-marker: #FFE45E;         /* highlighter */
+  --lc-marker: #FFE45E;
   --lc-marker-ink: #2A2300;
-  --lc-margin: #E0474C;         /* notebook margin line, decorative only */
+  --lc-margin: #E0474C;
   --lc-focus: #2F3FBF;
 
   --lc-danger: #B42318;
@@ -177,10 +203,8 @@
 
   --lc-footer-bg: #EEF1FA;
 
-  /* Select chevron, drawn in --lc-muted. */
   --lc-chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23586180' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
 
-  /* Type: two families, six sizes. */
   --lc-font-display: "Literata", "Literata Fallback", Georgia, serif;
   --lc-font-body: "Lexend", "Lexend Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
@@ -201,7 +225,6 @@
   --lc-fw-semibold: 600;
   --lc-fw-bold: 700;
 
-  /* Spacing, 4px base. */
   --lc-space-1: 0.25rem;
   --lc-space-2: 0.5rem;
   --lc-space-3: 0.75rem;
@@ -210,16 +233,13 @@
   --lc-space-6: 2rem;
   --lc-space-7: 3rem;
   --lc-space-8: 4.5rem;
-  /* The one gap between two sections of a page, and before the footer. */
   --lc-gap-section: clamp(2.5rem, 1.75rem + 2.5vw, 4.5rem);
 
-  /* Radii: controls are tighter than containers. */
   --lc-radius-sm: 6px;
   --lc-radius-md: 10px;
   --lc-radius-lg: 16px;
   --lc-radius-pill: 999px;
 
-  /* Elevation: a hairline plus a soft blue-tinted drop, like paper on a desk. */
   --lc-shadow-sm: 0 1px 2px rgba(28, 34, 80, 0.06);
   --lc-shadow-md: 0 1px 2px rgba(28, 34, 80, 0.06), 0 10px 28px -12px rgba(28, 34, 120, 0.22);
   --lc-shadow-lg: 0 2px 4px rgba(28, 34, 80, 0.06), 0 24px 48px -20px rgba(28, 34, 120, 0.32);
@@ -230,16 +250,8 @@
   --lc-control-h: 44px;
   --lc-target-min: 24px;
   --lc-header-h: 4rem;
-  /* Height of a field label plus its gap: lets a label-less button line up
-     with the inputs in a form row. */
   --lc-label-h: calc(var(--lc-fs-sm) * var(--lc-lh-snug) + var(--lc-space-2));
 }
-
-/*-----------------------------------*\
-  #DARK THEME
-  The head sets data-theme before the first paint: the choice made with the
-  switch, otherwise the system setting. Without a script the page is light.
-\*-----------------------------------*/
 
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -282,10 +294,6 @@
   --lc-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
 }
 
-/*-----------------------------------*\
-  #BASE
-\*-----------------------------------*/
-
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -304,7 +312,6 @@ body {
   font-size: var(--lc-fs-base);
   font-weight: var(--lc-fw-normal);
   line-height: var(--lc-lh-normal);
-  /* Footer stays at the bottom of short pages. */
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -331,7 +338,6 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 0;
   text-wrap: balance;
   overflow-wrap: break-word;
-  /* Only a word as long as "Średniozaawansowanych" may be split. */
   hyphens: auto;
   hyphenate-limit-chars: 16 6 5;
 }
@@ -366,10 +372,6 @@ hr {
   color: var(--lc-marker-ink);
 }
 
-/*-----------------------------------*\
-  #FOCUS  (WCAG 2.4.7 / 2.4.11)
-\*-----------------------------------*/
-
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -389,7 +391,6 @@ summary:focus-visible,
   box-shadow: none;
 }
 
-/* Bootstrap draws its own :focus glow; ours is the only ring. */
 .btn:focus,
 .form-control:focus,
 .form-select:focus,
@@ -399,10 +400,6 @@ summary:focus-visible,
   box-shadow: none;
   border-color: var(--lc-pen);
 }
-
-/*-----------------------------------*\
-  #SKIP LINK  (WCAG 2.4.1)
-\*-----------------------------------*/
 
 .lc-skip-link {
   position: absolute;
@@ -425,10 +422,6 @@ summary:focus-visible,
   color: var(--lc-marker-ink);
   outline: 3px solid var(--lc-ink);
 }
-
-/*-----------------------------------*\
-  #LAYOUT
-\*-----------------------------------*/
 
 .lc-shell {
   width: 100%;
@@ -457,22 +450,18 @@ summary:focus-visible,
 .lc-section-head h1 + p,
 .lc-section-head h2 + p { margin-top: calc(-1 * var(--lc-space-2)); }
 
-/* Cards inside keep one gap, whatever their number. */
 .lc-stack { display: grid; gap: var(--lc-space-5); align-content: start; }
 
 .lc-prose.lc-stack { gap: var(--lc-space-6); }
 
-/* A short heading or a list of contents beside a long column. */
 .lc-split { display: grid; gap: 0 var(--lc-space-7); }
 
-/* The test: the way it works stays beside the questions. */
 .lc-split > .lc-split-side { align-self: start; }
 
 @media (min-width: 900px) {
   .lc-split > .lc-split-side { position: sticky; top: calc(var(--lc-header-h) + var(--lc-space-5)); }
 }
 
-/* Two form cards side by side, one under the other on a phone. */
 .lc-columns { display: grid; gap: var(--lc-space-5); align-items: start; }
 
 @media (min-width: 900px) {
@@ -480,10 +469,6 @@ summary:focus-visible,
   .lc-split--toc { grid-template-columns: 19rem minmax(0, 1fr); }
   .lc-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-/*-----------------------------------*\
-  #HEADER
-\*-----------------------------------*/
 
 .lc-header.navbar {
   --bs-navbar-padding-y: 0;
@@ -528,8 +513,6 @@ summary:focus-visible,
 
 .lc-header .navbar-brand .lc-brand-mark { color: var(--lc-pen); }
 
-/* Brand tile: a pen-blue square with the translate glyph, reused on the
-   sign-in pages. */
 .lc-logo-tile {
   display: inline-grid;
   place-items: center;
@@ -564,8 +547,6 @@ summary:focus-visible,
   background-color: var(--lc-surface-2);
 }
 
-/* Current page: a highlighter stroke under the label, plus aria-current,
-   so the state is not carried by colour alone (WCAG 1.4.1). */
 .lc-header .nav-link[aria-current="page"] {
   color: var(--lc-ink);
   font-weight: var(--lc-fw-semibold);
@@ -575,7 +556,6 @@ summary:focus-visible,
   background-position: center calc(100% - 0.7rem);
 }
 
-/* Light text on yellow fails contrast, so the stroke sits below the text. */
 :root[data-theme="dark"] .lc-header .nav-link[aria-current="page"] {
   background-size: calc(100% - 1.25rem) 3px;
   background-position: center calc(100% - 0.45rem);
@@ -629,8 +609,6 @@ summary:focus-visible,
 
 .text-muted { color: var(--lc-muted) !important; }
 
-/* Admin links: same control shape as the main nav, grouped behind a quiet
-   label rule instead of a coloured box. */
 .lc-header .admin-nav {
   gap: var(--lc-space-1);
   align-items: center;
@@ -660,8 +638,6 @@ summary:focus-visible,
 
 :root[data-theme="dark"] .lc-header .navbar-toggler-icon { filter: invert(1) brightness(1.4); }
 
-/* Account control: a sign-in link for a guest, the avatar with the name and
-   the menu for a signed-in person. Both keep one height and one shape. */
 .lc-user-menu {
   display: inline-flex;
   align-items: center;
@@ -693,8 +669,6 @@ summary:focus-visible,
   background: var(--lc-surface-2);
 }
 
-/* The avatar of a person: a picture or initials on the colour of the name
-   (App\Support\Avatar). White on every colour is 4.5:1 or more. */
 .lc-avatar {
   --size: 2.125rem;
   display: inline-grid;
@@ -714,7 +688,6 @@ summary:focus-visible,
 
 .lc-avatar--lg { --size: 5rem; font-size: 1.75rem; }
 
-/* A picture or an avatar with the words that belong to it. */
 .lc-who { display: flex; align-items: center; gap: var(--lc-space-3); min-width: 0; }
 
 .lc-who > :last-child { min-width: 0; overflow-wrap: break-word; }
@@ -728,8 +701,6 @@ summary:focus-visible,
 
 p.lc-who { margin-bottom: var(--lc-space-5); }
 
-/* Collapsed menu (below 1200px, where the admin links would not fit on one
-   row): stacked links with full-width targets. */
 @media (max-width: 1199.98px) {
   .lc-header .navbar-collapse {
     order: 3;
@@ -753,7 +724,6 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
     background-position: 0.25rem center;
   }
 
-  /* The tools stay on the brand row, before the menu button. */
   .lc-header-tools { order: 1; margin-left: auto; }
   .lc-header .navbar-toggler { order: 2; }
 }
@@ -766,8 +736,6 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
   .lc-user-menu:not(.lc-user-menu--guest) { padding-right: var(--lc-space-2); }
 }
 
-/* On the narrowest screens the name of the site takes two lines, so the
-   words of the account control stay. */
 @media (max-width: 419.98px) {
   .lc-header .navbar-brand b { width: min-content; font-size: var(--lc-fs-base); }
 }
@@ -777,7 +745,6 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
   .lc-user-menu--guest .bi { display: none; }
 }
 
-/* The cart is also in the menu of the account, so here it leaves the row. */
 @media (max-width: 359.98px) {
   .lc-header-tools > .lc-icon-button[href] { display: none; }
   .lc-header .lc-header-inner,
@@ -785,10 +752,6 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
   .lc-user-menu:not(.lc-user-menu--guest) { padding-right: var(--lc-space-1); }
   .lc-header .lc-logo-tile { width: 2rem; height: 2rem; font-size: 1rem; }
 }
-
-/*-----------------------------------*\
-  #BREADCRUMBS
-\*-----------------------------------*/
 
 .lc-breadcrumb {
   padding-block: var(--lc-space-5) var(--lc-space-4);
@@ -837,11 +800,6 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
   font-weight: var(--lc-fw-medium);
 }
 
-/*-----------------------------------*\
-  #PAPER
-\*-----------------------------------*/
-
-/* Squared notebook paper: a 24px grid. */
 .lc-paper-grid {
   background-color: var(--lc-paper);
   background-image:
@@ -850,10 +808,6 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
   background-size: 24px 24px;
   background-position: -1px -1px;
 }
-
-/*-----------------------------------*\
-  #BUTTONS
-\*-----------------------------------*/
 
 .btn {
   --bs-btn-box-shadow: none;
@@ -888,7 +842,6 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
   cursor: not-allowed;
 }
 
-/* Primary action: pen blue. */
 .custom-btn,
 .btn-primary,
 .lc-btn-primary {
@@ -916,7 +869,6 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
   color: var(--lc-pen-ink) !important;
 }
 
-/* Secondary: outlined, same height and radius. */
 .lc-btn-secondary,
 .btn-secondary {
   background-color: var(--lc-surface);
@@ -934,7 +886,6 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
   color: var(--lc-ink) !important;
 }
 
-/* Row actions in tables. */
 .btn-info {
   background-color: var(--lc-pen-soft);
   border-color: var(--lc-pen-soft);
@@ -970,21 +921,14 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
   border-radius: var(--lc-radius-sm);
 }
 
-/* The disabled checkout button reads as unavailable through the dashed
-   border and the status text above it, not through a strike-through. */
 .disabled-btn { text-decoration: none; }
 
-/* Generic Bootstrap card, re-themed. */
 .card {
   background-color: var(--lc-surface);
   border: 1px solid var(--lc-border);
   border-radius: var(--lc-radius-lg);
   color: var(--lc-text);
 }
-
-/*-----------------------------------*\
-  #COURSE DETAIL
-\*-----------------------------------*/
 
 .lc-course-layout {
   display: grid;
@@ -1028,7 +972,6 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
 
 .lc-prose li::marker { color: var(--lc-pen); }
 
-/* Lesson plan: a real sequence, so it gets numbers. */
 .lc-lesson-list {
   list-style: none;
   counter-reset: lesson;
@@ -1115,14 +1058,9 @@ p.lc-who { margin-bottom: var(--lc-space-5); }
   overflow-wrap: anywhere;
 }
 
-/* On the page itself the values follow their labels, without a card. */
 .lc-facts--open { margin: 0; max-width: 34rem; }
 
 .lc-facts--open > div:first-child { padding-top: var(--lc-space-2); }
-
-/*-----------------------------------*\
-  #FORMS
-\*-----------------------------------*/
 
 .lc-form-card {
   background: var(--lc-surface);
@@ -1200,8 +1138,6 @@ textarea.form-control { min-height: 7rem; padding-block: var(--lc-space-3); }
   border-color: var(--lc-pen);
 }
 
-/* Selects: room on the right for a visible chevron, so no option is
-   truncated under it. */
 .form-select,
 select.form-control {
   appearance: none;
@@ -1215,7 +1151,6 @@ select.form-control {
 
 .form-select option { background: var(--lc-surface); color: var(--lc-ink); }
 
-/* File inputs: the picker button matches the secondary button. */
 .form-control[type="file"] {
   padding: 0;
   overflow: hidden;
@@ -1243,7 +1178,6 @@ select.form-control {
   color: var(--lc-pen-soft-ink);
 }
 
-/* Date input: the picker icon follows color-scheme; keep its hit area. */
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
   padding: 4px;
@@ -1259,7 +1193,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: not-allowed;
 }
 
-/* Error state: thicker border, an icon and the message text. */
 .form-control.is-invalid,
 .form-select.is-invalid,
 .is-invalid {
@@ -1335,8 +1268,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
-/* Cart: the column heading names the date on a wide screen, the label on a
-   narrow one; a screen reader always gets the label. */
 .lc-cart .date-input { max-width: 13rem; }
 
 @media (min-width: 1000px) {
@@ -1350,7 +1281,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
-/* As a block: the course on top, the date and the button on one line. */
 @media (max-width: 999.98px) {
   .lc-table-stack .table.lc-cart tbody tr { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
 
@@ -1372,10 +1302,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .lc-checkout p { margin: 0; max-width: 46ch; }
-
-/*-----------------------------------*\
-  #ALERTS
-\*-----------------------------------*/
 
 .alert {
   border: 1px solid transparent;
@@ -1406,10 +1332,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-weight: var(--lc-fw-semibold);
 }
 
-/*-----------------------------------*\
-  #EMPTY STATES
-\*-----------------------------------*/
-
 .lc-empty {
   grid-column: 1 / -1;
   text-align: center;
@@ -1434,10 +1356,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .lc-empty .btn { margin-inline: auto; }
-
-/*-----------------------------------*\
-  #TABLES
-\*-----------------------------------*/
 
 .table-responsive {
   position: relative;
@@ -1515,8 +1433,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: var(--lc-ink);
 }
 
-/* Below 1000px a row becomes a block: the title first, then every value
-   with its own label (data-label), the actions last. */
 @media (max-width: 999.98px) {
   .lc-table-stack { border: 0; background: transparent; overflow: visible; }
 
@@ -1565,7 +1481,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
-/* Edit rows that open under a record. */
 .table tr[id^="edit-panel"] > td {
   background: var(--lc-paper) !important;
   padding: var(--lc-space-5);
@@ -1590,7 +1505,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .table .lc-row-actions { flex-wrap: nowrap; }
 
-/* Enrolment state pill. */
 .lc-status {
   display: inline-block;
   padding: 0.15rem var(--lc-space-3);
@@ -1602,10 +1516,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-radius: var(--lc-radius-pill);
   white-space: nowrap;
 }
-
-/*-----------------------------------*\
-  #PAGINATION
-\*-----------------------------------*/
 
 .pagination {
   display: flex;
@@ -1656,10 +1566,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: not-allowed;
 }
 
-/*-----------------------------------*\
-  #FAQ
-\*-----------------------------------*/
-
 .lc-faq {
   display: grid;
   border-top: 1px solid var(--lc-border);
@@ -1708,10 +1614,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .lc-faq .lc-faq-body p:last-child { margin-bottom: 0; }
 
-/*-----------------------------------*\
-  #AUTH
-\*-----------------------------------*/
-
 .lc-auth {
   position: relative;
   display: grid;
@@ -1720,7 +1622,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   isolation: isolate;
 }
 
-/* A patch of squared paper behind the card, fading out at the edges. */
 .lc-auth::before {
   content: "";
   position: absolute;
@@ -1784,10 +1685,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: var(--lc-muted);
 }
 
-/*-----------------------------------*\
-  #PROFILE
-\*-----------------------------------*/
-
 .lc-toc { margin-bottom: var(--lc-space-6); }
 
 .lc-toc h2 { font-size: var(--lc-fs-md); margin-bottom: var(--lc-space-2); }
@@ -1806,10 +1703,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   min-height: 2rem;
   align-items: center;
 }
-
-/*-----------------------------------*\
-  #ERROR PAGES
-\*-----------------------------------*/
 
 .lc-error {
   display: grid;
@@ -1872,10 +1765,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   white-space: pre-wrap;
   word-break: break-word;
 }
-
-/*-----------------------------------*\
-  #FOOTER
-\*-----------------------------------*/
 
 footer.lc-footer {
   margin-top: var(--lc-gap-section);
@@ -1984,10 +1873,6 @@ footer.lc-footer {
   text-underline-offset: 0.2em;
 }
 
-/*-----------------------------------*\
-  #TOAST
-\*-----------------------------------*/
-
 .toast {
   --bs-toast-bg: var(--lc-surface);
   background: var(--lc-surface);
@@ -2011,10 +1896,6 @@ footer.lc-footer {
   gap: var(--lc-space-2);
   max-width: min(24rem, calc(100vw - 2rem));
 }
-
-/*-----------------------------------*\
-  #HEADER TOOLS
-\*-----------------------------------*/
 
 .lc-header-tools { display: flex; align-items: center; gap: var(--lc-space-2); }
 
@@ -2066,11 +1947,6 @@ footer.lc-footer {
   .lc-menu-languages.show { display: grid; grid-template-columns: repeat(2, minmax(13rem, 1fr)); max-height: none; }
 }
 
-/*-----------------------------------*\
-  #LANGUAGE MARKS AND PHRASES
-\*-----------------------------------*/
-
-/* The flag is only a small mark beside the name of the language. */
 .lc-mark {
   flex: none;
   display: inline-block;
@@ -2082,7 +1958,6 @@ footer.lc-footer {
   vertical-align: -0.125em;
 }
 
-/* The highlighter: a stroke through the lower half of a word. */
 .lc-marked {
   color: var(--lc-ink);
   background-image: linear-gradient(var(--lc-marker), var(--lc-marker));
@@ -2112,7 +1987,6 @@ footer.lc-footer {
 
 .lc-phrase-reading { color: var(--lc-muted); font-size: var(--lc-fs-sm); }
 
-/* A photograph of a place with, under it, the sentence one would say there. */
 .lc-postcard { margin: 0; }
 
 .lc-postcard img,
@@ -2141,8 +2015,6 @@ footer.lc-footer {
 
 .lc-strip-place { color: var(--lc-muted); font-size: var(--lc-fs-sm); }
 
-/* The vocabulary page of a notebook: the phrase on the left, the red margin
-   line, the translation on the right. */
 .lc-ruled { margin: 0; padding: 0 !important; list-style: none; border-block: 1px solid var(--lc-border); }
 
 .lc-ruled li { max-width: none !important; margin: 0 !important; }
@@ -2175,10 +2047,6 @@ footer.lc-footer {
   .lc-ruled .lc-phrase-text:nth-last-child(2) { grid-row: 1 / span 2; }
 }
 
-/*-----------------------------------*\
-  #HERO  (home)
-\*-----------------------------------*/
-
 .lc-hero { display: grid; border-bottom: 1px solid var(--lc-border); }
 
 .lc-hero-paper {
@@ -2193,7 +2061,6 @@ footer.lc-footer {
   background-position: -1px -1px;
 }
 
-/* The red margin line of the exercise book. */
 .lc-hero-copy { padding-left: var(--lc-space-5); border-left: 2px solid var(--lc-margin); }
 
 .lc-hero h1 {
@@ -2252,11 +2119,6 @@ footer.lc-footer {
   .lc-finder .btn { grid-column: auto; }
 }
 
-/*-----------------------------------*\
-  #HOME SECTIONS
-\*-----------------------------------*/
-
-/* The languages as an index at the back of a book. */
 .lc-languages {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
@@ -2286,7 +2148,6 @@ footer.lc-footer {
 
 .lc-price { color: var(--lc-ink); font-weight: var(--lc-fw-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* One leaf of a calendar. */
 .lc-date {
   display: grid;
   align-content: center;
@@ -2339,7 +2200,6 @@ footer.lc-footer {
   .lc-starts-list .lc-price { grid-column: 2; }
 }
 
-/* A sheet of squared paper across the page. */
 .lc-band { padding-block: var(--lc-gap-section); border-block: 1px solid var(--lc-border); }
 
 .lc-band-inner { display: grid; gap: var(--lc-space-6) var(--lc-space-7); align-items: center; }
@@ -2372,11 +2232,6 @@ footer.lc-footer {
 
 .lc-excerpt strong { display: block; font-family: var(--lc-font-display); }
 
-/*-----------------------------------*\
-  #CHOICES AND THE PLACEMENT TEST
-\*-----------------------------------*/
-
-/* A radio button or a check box with its words as one target. */
 .lc-answer {
   display: flex;
   align-items: center;
@@ -2545,10 +2400,6 @@ footer.lc-footer {
   .lc-review { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/*-----------------------------------*\
-  #COURSE LIST
-\*-----------------------------------*/
-
 .lc-catalogue { display: grid; gap: var(--lc-space-5) var(--lc-space-7); align-items: start; }
 
 .lc-catalogue > * { min-width: 0; }
@@ -2692,10 +2543,6 @@ footer.lc-footer {
 
 .lc-thumb { flex: none; width: 4.5rem; height: 3rem; object-fit: cover; border-radius: var(--lc-radius-sm); }
 
-/*-----------------------------------*\
-  #COURSE PAGE
-\*-----------------------------------*/
-
 .lc-sidecard-price { margin-bottom: var(--lc-space-4); color: var(--lc-ink); font-family: var(--lc-font-display); font-size: var(--lc-fs-2xl); font-weight: var(--lc-fw-semibold); line-height: 1.1; }
 
 .lc-sidecard-price span { margin-left: var(--lc-space-3); color: var(--lc-muted); font-family: var(--lc-font-body); font-size: var(--lc-fs-sm); font-weight: var(--lc-fw-normal); }
@@ -2737,10 +2584,6 @@ footer.lc-footer {
 .lc-cancel { margin-top: var(--lc-space-5); padding-top: var(--lc-space-4); border-top: 1px dashed var(--lc-border-strong); }
 
 .lc-cancel p { font-size: var(--lc-fs-sm); }
-
-/*-----------------------------------*\
-  #LEVELS, TEACHERS, PHRASES, CREDITS
-\*-----------------------------------*/
 
 .lc-level { display: grid; gap: var(--lc-space-2) var(--lc-space-6); padding-block: var(--lc-space-6); border-top: 1px solid var(--lc-border); }
 
@@ -2815,10 +2658,6 @@ footer.lc-footer {
 
 .lc-meta-list { display: grid; gap: var(--lc-space-1); margin: 0; padding: 0; list-style: none; }
 
-/*-----------------------------------*\
-  #STUDENT PANEL
-\*-----------------------------------*/
-
 .lc-panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lc-space-4) var(--lc-space-5); margin-bottom: var(--lc-space-6); }
 
 .lc-panel-head > div:not(.lc-row-actions) { flex: 1 1 14rem; min-width: 0; }
@@ -2881,7 +2720,6 @@ footer.lc-footer {
 
 .lc-status--completed { background: var(--lc-success-bg); border-color: var(--lc-success); color: var(--lc-success); }
 
-/* The confirmation: one sheet, on the screen and on paper. */
 .lc-sheet-actions { margin-bottom: var(--lc-space-5); }
 
 .lc-sheet,
@@ -2932,7 +2770,6 @@ footer.lc-footer {
   .lc-sheet-plan td:not(:last-child) { white-space: nowrap; }
 }
 
-/* Cart: suggested dates under the date field, the sum beside the button. */
 .lc-date-chips { display: flex; flex-wrap: wrap; gap: var(--lc-space-2); margin-top: var(--lc-space-2); }
 
 .lc-chip { min-height: 2rem; padding: var(--lc-space-1) var(--lc-space-3); background: var(--lc-surface); color: var(--lc-pen); font-size: var(--lc-fs-sm); border: 1px solid var(--lc-border-strong); border-radius: var(--lc-radius-sm); }
@@ -2942,10 +2779,6 @@ footer.lc-footer {
 .lc-checkout-total { color: var(--lc-ink); font-size: var(--lc-fs-md); }
 
 .lc-checkout-total strong { margin-left: var(--lc-space-2); font-family: var(--lc-font-display); font-size: var(--lc-fs-xl); }
-
-/*-----------------------------------*\
-  #ADMIN
-\*-----------------------------------*/
 
 .lc-admin-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--lc-space-3); margin-bottom: var(--lc-space-5); }
 
@@ -3009,10 +2842,6 @@ footer.lc-footer {
 
 .lc-add-lesson { margin-top: var(--lc-space-6); }
 
-/*-----------------------------------*\
-  #UTILITIES
-\*-----------------------------------*/
-
 .lc-visually-hidden,
 .visually-hidden {
   position: absolute !important;
@@ -3030,10 +2859,6 @@ footer.lc-footer {
 
 .text-muted { color: var(--lc-muted) !important; }
 
-/*-----------------------------------*\
-  #REDUCED MOTION
-\*-----------------------------------*/
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
@@ -3046,10 +2871,6 @@ footer.lc-footer {
     scroll-behavior: auto !important;
   }
 }
-
-/*-----------------------------------*\
-  #PRINT
-\*-----------------------------------*/
 
 @media print {
   :root,
@@ -3124,7 +2945,6 @@ footer.lc-footer {
   @page { margin: 1.6cm; }
 }
 
-/* The public demo: one quiet line under the header and the one-click sign-in. */
 .lc-demo-notice {
   margin: 0;
   max-width: none;

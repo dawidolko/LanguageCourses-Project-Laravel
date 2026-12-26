@@ -14,7 +14,6 @@ use Illuminate\Database\Seeder;
  */
 class EnrollmentsSeeder extends Seeder
 {
-    /** Account, course, status and the start in weeks from now. */
     private const ENROLLMENTS = [
         ['nowak@example.com', 'Angielski w pracy', 'completed', -16],
         ['wisniewska@example.com', 'Niemiecki od podstaw', 'approved', -5],

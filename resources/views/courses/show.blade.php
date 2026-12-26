@@ -1,3 +1,4 @@
+{{-- A guest takes the course and the date to the sign-in page and comes back here with them. --}}
 @include('layouts.html')
 
 @php
@@ -107,7 +108,6 @@
                     </figure>
                 </div>
 
-                {{-- Second on a phone, beside the text on a wide screen. --}}
                 <div class="lc-sidebar">
                     <section class="lc-sidecard" aria-labelledby="enrol-heading">
                         <h2 id="enrol-heading">Zapisz się na kurs</h2>
@@ -144,7 +144,6 @@
                         @elseif ($lessons->isEmpty())
                             <p>Zapisy ruszą, gdy będzie gotowy program.</p>
                         @else
-                            {{-- A guest takes the course and the date to the sign-in page and comes back here with them. --}}
                             <form action="{{ Auth::check() ? route('cart.add', ['course_id' => $course->id]) : route('login') }}" method="{{ Auth::check() ? 'POST' : 'GET' }}">
                                 @auth
                                     @csrf

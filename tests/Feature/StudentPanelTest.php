@@ -37,7 +37,6 @@ class StudentPanelTest extends TestCase
         return $this->anna()->enrollments()->where('status', $status)->firstOrFail();
     }
 
-    /** @return array<string, array{string, string}> */
     public static function ownPages(): array
     {
         return [

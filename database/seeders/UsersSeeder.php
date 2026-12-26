@@ -11,9 +11,6 @@ use Illuminate\Support\Str;
 
 class UsersSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $adminRoleId = Role::where('name', 'admin')->first()->id;

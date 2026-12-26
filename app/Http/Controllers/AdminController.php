@@ -17,18 +17,21 @@ use Illuminate\Validation\Rule;
 /**
  * The administration panel: courses with their programme, teachers, accounts
  * and enrolments. Every route stands behind IsAdmin (routes/web.php).
+ * PICTURES: Uploaded course pictures live apart from the ones that belong to the project; the path in the
+ * database starts at img/.
+ * index: Admin dashboard: totals that link to each managed area, the enrolments that wait for a decision and
+ * the newest of the others.
+ * courseRules: The rules of the course form, the same for a new course and an old one.
+ * courseFields: Turns the text areas and the boxes of the form into what the course keeps.
+ * deletePicture: Only a picture that came from this panel is deleted, never one of the project's own.
+ * deleteLesson: A lesson somebody is enrolled for stays: their timetable is made of it.
  */
 class AdminController extends Controller
 {
-    /** Uploaded course pictures live apart from the ones that belong to the project; the path in the database starts at img/. */
     private const PICTURES = 'uploads';
 
     private const PICTURE_RULES = 'file|image|mimes:jpeg,png,webp|max:2048|dimensions:max_width=4000,max_height=4000';
 
-    /**
-     * Admin dashboard: totals that link to each managed area, the enrolments that wait for a decision and the newest
-     * of the others.
-     */
     public function index() {
         $stats = [
             'courses' => Course::count(),
@@ -108,7 +111,6 @@ class AdminController extends Controller
         return Teacher::orderBy('name')->limit(500)->get(['id', 'name']);
     }
 
-    /** The rules of the course form, the same for a new course and an old one. */
     private function courseRules(): array
     {
         return [
@@ -135,7 +137,6 @@ class AdminController extends Controller
         ];
     }
 
-    /** Turns the text areas and the boxes of the form into what the course keeps. */
     private function courseFields(array $data): array
     {
         if (array_key_exists('days', $data)) {
@@ -157,7 +158,6 @@ class AdminController extends Controller
         return $data;
     }
 
-    /** @return list<string> */
     private function lines(string $text): array
     {
         return array_values(array_filter(array_map('trim', preg_split('/\R/u', $text) ?: []), fn (string $line) => $line !== ''));
@@ -203,7 +203,6 @@ class AdminController extends Controller
         return substr($request->file('image')->store('img/' . self::PICTURES, 'public'), strlen('img/'));
     }
 
-    /** Only a picture that came from this panel is deleted, never one of the project's own. */
     private function deletePicture(?string $path): void
     {
         if ($path && str_starts_with($path, self::PICTURES . '/')) {
@@ -230,7 +229,6 @@ class AdminController extends Controller
         return redirect()->to(route('admin.editCourse', $lesson->course_id).'#program')->with('success', 'Lekcja została zmieniona.');
     }
 
-    /** A lesson somebody is enrolled for stays: their timetable is made of it. */
     public function deleteLesson($id) {
         $lesson = Lesson::findOrFail($id);
         $back = redirect()->to(route('admin.editCourse', $lesson->course_id).'#program');

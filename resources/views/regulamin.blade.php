@@ -1,3 +1,5 @@
+{{-- Table of contents: lets keyboard and screen reader users jump straight to a clause instead of walking the
+     whole document. --}}
 @include('layouts.html')
 
 @include('layouts.head', [
@@ -32,8 +34,6 @@
             </p>
         </div>
 
-        {{-- Table of contents: lets keyboard and screen reader users jump
-             straight to a clause instead of walking the whole document. --}}
         <div class="lc-split lc-split--toc">
         <nav class="lc-toc" aria-labelledby="toc-heading">
             <h2 id="toc-heading">Spis treści</h2>

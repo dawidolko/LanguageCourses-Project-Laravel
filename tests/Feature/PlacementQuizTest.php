@@ -17,13 +17,11 @@ class PlacementQuizTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @return array<string, array{string}> */
     public static function slugs(): array
     {
         return ['English' => ['angielski'], 'German' => ['niemiecki'], 'Spanish' => ['hiszpanski']];
     }
 
-    /** The answers that pass the given levels and miss the others. */
     private function answers(string $slug, array $passed): array
     {
         $answers = [];

@@ -1,3 +1,5 @@
+{{-- Mirror the server's "letters, spaces, hyphen and apostrophe" rule inline, so the user is told next to the
+     field rather than through a blocking alert() dialog. --}}
 @include('layouts.html')
 
 @include('layouts.head', [
@@ -28,7 +30,6 @@
 
             <div class="lc-columns">
                 <div class="lc-stack">
-                {{-- NAME ---------------------------------------------------- --}}
                 <section class="lc-form-card" aria-labelledby="name-heading">
                     <h2 id="name-heading">Dane osobowe</h2>
 
@@ -52,7 +53,6 @@
                     </form>
                 </section>
 
-                {{-- AVATAR -------------------------------------------------- --}}
                 <section class="lc-form-card" aria-labelledby="avatar-heading">
                     <h2 id="avatar-heading">Awatar</h2>
                     <p class="lc-who">
@@ -84,7 +84,6 @@
 
                 </div>
 
-                {{-- PASSWORD ------------------------------------------------ --}}
                 <section class="lc-form-card" aria-labelledby="password-heading">
                     <h2 id="password-heading">Zmiana hasła</h2>
 
@@ -144,8 +143,6 @@
 @include('layouts.footer')
 
 <script>
-    // Mirror the server's "letters, spaces, hyphen and apostrophe" rule inline, so the user is
-    // told next to the field rather than through a blocking alert() dialog.
     document.addEventListener('DOMContentLoaded', function () {
         var form = document.getElementById('nameForm');
         if (!form) {

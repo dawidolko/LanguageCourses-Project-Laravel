@@ -12,6 +12,13 @@ use Illuminate\Support\Carbon;
 /**
  * One person on one course. The status, the chosen start and the price of that
  * day are stored; the timetable and the progress are counted from them.
+ * BOOKING_WINDOW_MONTHS: How far ahead a start date may be chosen ("up to six months" in the UI).
+ * course: An enrolment always points at a course through its lessons; null only when an administrator removed
+ * them.
+ * scopeOpen: The course is still ahead or under way.
+ * canBeCancelled: Only an enrolment nobody has confirmed yet can be taken back by the learner.
+ * plan: Every lesson with its day and whether it is behind the learner. A pending enrolment has no lesson
+ * behind it, a completed one has them all.
  */
 class Enrollment extends Model
 {
@@ -19,26 +26,18 @@ class Enrollment extends Model
 
     const STATUSES = ['pending', 'approved', 'completed'];
 
-    /** How far ahead a start date may be chosen ("up to six months" in the UI). */
     const BOOKING_WINDOW_MONTHS = 6;
 
-    /** The first start date a learner may choose: today. */
     public static function earliestLessonDate(): Carbon
     {
         return Carbon::today();
     }
 
-    /** The last start date a learner may choose: six months from today. */
     public static function latestLessonDate(): Carbon
     {
         return Carbon::today()->addMonthsNoOverflow(self::BOOKING_WINDOW_MONTHS);
     }
 
-    /**
-     * Validation rules for a chosen start date, shared by the cart and checkout.
-     *
-     * @return array<int, string>
-     */
     public static function lessonDateRules(): array
     {
         return [
@@ -49,11 +48,6 @@ class Enrollment extends Model
         ];
     }
 
-    /**
-     * Polish messages for the start date rules.
-     *
-     * @return array<string, string>
-     */
     public static function lessonDateMessages(string $field): array
     {
         $earliest = self::earliestLessonDate()->format('d.m.Y');
@@ -67,9 +61,6 @@ class Enrollment extends Model
         ];
     }
 
-    /**
-     * The attributes that are mass assignable.
-     */
     protected $fillable = [
         'status',
         'lesson_date',
@@ -79,17 +70,11 @@ class Enrollment extends Model
 
     protected $casts = ['price' => 'integer', 'lesson_date' => 'datetime'];
 
-    /**
-     * Get the user that owns the enrollment.
-     */
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * The lessons that belong to the enrollment.
-     */
     public function lessons()
     {
         return $this->belongsToMany(Lesson::class, 'enrollment_lesson')
@@ -97,36 +82,26 @@ class Enrollment extends Model
             ->orderBy('lessons.id');
     }
 
-    /** An enrolment always points at a course through its lessons; null only when an administrator removed them. */
     public function course(): ?Course
     {
         return $this->lessons->first()?->course;
     }
 
-    /** The course is still ahead or under way. */
     public function scopeOpen(Builder $query): void
     {
         $query->where('status', '!=', 'completed');
     }
 
-    /** The open enrolments that lead to the given course. */
     public function scopeToCourse(Builder $query, int $courseId): void
     {
         $query->whereHas('lessons', fn (Builder $lessons) => $lessons->where('course_id', $courseId));
     }
 
-    /** Only an enrolment nobody has confirmed yet can be taken back by the learner. */
     public function canBeCancelled(): bool
     {
         return $this->status === self::STATUSES[0];
     }
 
-    /**
-     * Every lesson with its day and whether it is behind the learner. A pending enrolment has no lesson behind it, a
-     * completed one has them all.
-     *
-     * @return list<array{lesson: Lesson, start: CarbonImmutable, end: CarbonImmutable, done: bool}>
-     */
     public function plan(): array
     {
         $course = $this->course();

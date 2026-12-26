@@ -1,3 +1,4 @@
+{{-- FILTERS: a plain GET form, so the choice stays in the address and can be sent to somebody. --}}
 @include('layouts.html')
 
 @php
@@ -66,7 +67,6 @@
             </div>
 
             <div class="lc-catalogue">
-                {{-- FILTERS: a plain GET form, so the choice stays in the address and can be sent to somebody. --}}
                 <aside class="lc-filters" aria-labelledby="filter-heading">
                     <details open data-open-wide>
                         <summary><i class="bi bi-sliders" aria-hidden="true"></i><span id="filter-heading">Filtry</span>@if ($hasFilters)<span class="lc-badge">{{ count($active) }}<span class="lc-visually-hidden"> włączone</span></span>@endif</summary>
@@ -132,7 +132,6 @@
                     <p class="lc-filters-help">Nie wiesz, jaki poziom wybrać? <a href="{{ route('placement.index') }}">Zrób test</a> albo <a href="{{ route('levels') }}">przeczytaj opis poziomów</a>.</p>
                 </aside>
 
-                {{-- RESULTS --}}
                 <section aria-labelledby="results-heading">
                     <h2 id="results-heading" class="lc-visually-hidden">Wyniki wyszukiwania</h2>
 

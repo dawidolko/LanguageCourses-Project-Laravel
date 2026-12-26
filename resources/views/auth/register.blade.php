@@ -1,3 +1,7 @@
+{{-- The controller validates the "name" field, so the error binding here must use "name" as well.
+     Stating the rules up front (WCAG 3.3.2) rather than only failing after submit.
+     Confirm the two password fields match before the round trip. The message is rendered as text next to the
+     field, not just as a red border. --}}
 @include('layouts.html')
 
 @include('layouts.head', [
@@ -25,8 +29,6 @@
                 <form method="POST" action="{{ route('register') }}" id="registerForm" novalidate>
                     @csrf
 
-                    {{-- The controller validates the "name" field, so the error
-                         binding here must use "name" as well. --}}
                     <div class="lc-field">
                         <label for="name">Imię i nazwisko</label>
                         <input id="name" name="name" type="text" maxlength="100" autocomplete="name"
@@ -54,8 +56,6 @@
                         <input id="password" name="password" type="password" maxlength="72" autocomplete="new-password"
                                class="form-control @error('password') is-invalid @enderror" required
                                aria-describedby="password-hint @error('password') password-error @enderror">
-                        {{-- Stating the rules up front (WCAG 3.3.2) rather than
-                             only failing after submit. --}}
                         <span class="lc-hint" id="password-hint">
                             Minimum 8 znaków, w tym mała i wielka litera, cyfra oraz znak specjalny (@$!%*#?&).
                         </span>
@@ -86,8 +86,6 @@
 @include('layouts.footer')
 
 <script>
-    // Confirm the two password fields match before the round trip. The message
-    // is rendered as text next to the field, not just as a red border.
     document.addEventListener('DOMContentLoaded', function () {
         var form = document.getElementById('registerForm');
         if (!form) {
